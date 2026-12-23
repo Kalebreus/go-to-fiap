@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "ENEM 2022 — interpretação de texto e inferência",
+      "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2023 — leitura de dados e porcentagens",
       "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
@@ -75,6 +83,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2022 — interpretação de texto e inferência",
+      "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "type": "Provas",
+      "id": "inep-enem-2022-inferencia",
+      "s": "por"
+    },
     {
       "title": "ENEM 2023 — leitura de dados e porcentagens",
       "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
