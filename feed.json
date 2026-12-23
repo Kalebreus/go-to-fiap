@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "ENEM 2024 — questão 163: otimização de área",
+      "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf#page=27",
+      "source": "Inep",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
       "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
@@ -43,6 +51,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2024 — questão 163: otimização de área",
+      "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf#page=27",
+      "source": "Inep",
+      "date": "2026-12-23",
+      "type": "Provas",
+      "id": "enem-2024-cd6-q163",
+      "s": "mat"
+    },
     {
       "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
       "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP. Treino autoral: 'Embora o aplicativo seja rápido, alguns usuários preferem o atendimento presencial.' Qual relação a palavra 'embora' estabelece? Resolução: concessão; o benefício da rapidez não elimina a preferência de alguns usuários.",
