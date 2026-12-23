@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
+    {
+      "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
+      "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
+      "source": "Inep",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
     {
       "title": "Porcentagem — teoria e exercícios resolvidos",
       "desc": "Módulo com videoaulas, material teórico e dezenas de exercícios explicados. Ideal para a aula de porcentagens.",
@@ -11,7 +19,7 @@
     },
     {
       "title": "Vestibular 2027: edital e calendário",
-      "desc": "Prova online em 30/01/2027, às 10h. Inscrições até 28/01/2027. Verifique a disponibilidade do seu curso e modalidade no site oficial.",
+      "desc": "Prova online em 30/01/2027, das 10h às 13h (Brasília). Inscrições até 28/01/2027. Resultado previsto para 02/02 às 10h; matrículas de 02 a 05/02. Confira curso e modalidade no site oficial.",
       "url": "https://www.fiap.com.br/graduacao/vestibular/",
       "source": "FIAP",
       "date": "2026-12-22",
@@ -19,7 +27,7 @@
     },
     {
       "title": "Formato da avaliação confirmado",
-      "desc": "O manual descreve um desafio de solução de problemas e questões objetivas de interpretação de texto, raciocínio lógico e matemática.",
+      "desc": "O manual confirma duas partes: desafio de solução de problemas e questões objetivas de interpretação de texto, raciocínio lógico e matemática. É necessário obter pelo menos 50% na avaliação geral e 50% no desafio.",
       "url": "https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf",
       "source": "Manual FIAP 2027",
       "date": "2026-12-22",
@@ -35,6 +43,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
+      "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP. Treino autoral: 'Embora o aplicativo seja rápido, alguns usuários preferem o atendimento presencial.' Qual relação a palavra 'embora' estabelece? Resolução: concessão; o benefício da rapidez não elimina a preferência de alguns usuários.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
+      "source": "Inep",
+      "date": "2026-12-23",
+      "type": "Provas",
+      "id": "inep-enem-2026-linguagens",
+      "s": "por"
+    },
     {
       "title": "Porcentagem — teoria e exercícios resolvidos",
       "desc": "Módulo com videoaulas, material teórico e dezenas de exercícios explicados. Ideal para a aula de porcentagens.",
@@ -54,6 +72,16 @@
       "type": "Apostila",
       "id": "obmep-fracao-percentual",
       "s": "mat"
+    },
+    {
+      "id": "fiap-manual-candidato-2027-ps4",
+      "title": "Manual do Candidato FIAP 2027",
+      "desc": "Consulte o calendário, formato da prova, duração, instruções de acesso e critérios de classificação. Priorize o desafio, que também exige aproveitamento mínimo de 50%.",
+      "url": "https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf",
+      "source": "FIAP",
+      "date": "2026-12-23",
+      "type": "Oficial",
+      "s": "todos"
     }
   ]
 }
