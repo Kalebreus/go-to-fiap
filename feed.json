@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "ENEM 2023 — leitura de dados e porcentagens",
+      "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2025 — acervo e treino de solução de problemas",
       "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
@@ -67,6 +75,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2023 — leitura de dados e porcentagens",
+      "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "type": "Provas",
+      "id": "inep-enem-2023-percentuais",
+      "s": "mat"
+    },
     {
       "title": "ENEM 2025 — acervo e treino de solução de problemas",
       "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
