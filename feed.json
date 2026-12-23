@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "Lógica matemática — implicação e contrapositiva",
+      "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
+      "source": "IMPA / OBMEP",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2024 — questão 163: otimização de área",
       "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
       "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf#page=27",
@@ -51,6 +59,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Lógica matemática — implicação e contrapositiva",
+      "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
+      "source": "IMPA / OBMEP",
+      "date": "2026-12-23",
+      "id": "obmep-logica-contrapositiva",
+      "type": "Vídeo",
+      "s": "log"
+    },
     {
       "title": "ENEM 2024 — questão 163: otimização de área",
       "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
