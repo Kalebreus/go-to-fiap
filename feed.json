@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "ENEM 2025 — acervo e treino de solução de problemas",
+      "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "Lógica matemática — implicação e contrapositiva",
       "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
@@ -59,6 +67,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2025 — acervo e treino de solução de problemas",
+      "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-23",
+      "id": "inep-enem-2025-desafio",
+      "type": "Provas",
+      "s": "des"
+    },
     {
       "title": "Lógica matemática — implicação e contrapositiva",
       "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
