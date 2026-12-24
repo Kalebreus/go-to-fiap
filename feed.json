@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "Probabilidade — eventos complementares",
+      "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2019 — interpretação de conectivos",
       "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
@@ -107,6 +115,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Probabilidade — eventos complementares",
+      "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Apostila",
+      "id": "obmep-probabilidade-complemento",
+      "s": "log"
+    },
     {
       "title": "ENEM 2019 — interpretação de conectivos",
       "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
