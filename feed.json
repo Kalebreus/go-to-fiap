@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "Função afim — comparação de planos",
+      "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "FGV 2025 — raciocínio lógico por eliminação",
       "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
       "url": "https://conhecimento.fgv.br/concursos/seappr25",
@@ -139,6 +147,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Função afim — comparação de planos",
+      "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Apostila",
+      "id": "obmep-funcao-afim-planos",
+      "s": "mat"
+    },
     {
       "title": "FGV 2025 — raciocínio lógico por eliminação",
       "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
