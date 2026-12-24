@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "ENEM 2016 — questão 137: área, densidade e taxas",
+      "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_06_CINZA.pdf#page=17",
+      "source": "Inep",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "Desafio — priorização de soluções com orçamento limitado",
       "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
@@ -123,6 +131,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2016 — questão 137: área, densidade e taxas",
+      "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_06_CINZA.pdf#page=17",
+      "source": "Inep",
+      "date": "2026-12-24",
+      "type": "Provas",
+      "id": "enem-2016-cd6-q137",
+      "s": "mat"
+    },
     {
       "title": "Desafio — priorização de soluções com orçamento limitado",
       "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
