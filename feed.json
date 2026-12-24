@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "Desafio — priorização de soluções com orçamento limitado",
+      "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "Probabilidade — eventos complementares",
       "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
@@ -115,6 +123,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Desafio — priorização de soluções com orçamento limitado",
+      "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Provas",
+      "id": "inep-enem-2017-desafio-orcamento",
+      "s": "des"
+    },
     {
       "title": "Probabilidade — eventos complementares",
       "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
