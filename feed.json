@@ -2,6 +2,14 @@
   "updated": "2026-12-23",
   "items": [
     {
+      "title": "Princípio multiplicativo — contagem de possibilidades",
+      "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/crfd0k3f2sggg.pdf#page=2",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-23",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2022 — interpretação de texto e inferência",
       "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
@@ -83,6 +91,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Princípio multiplicativo — contagem de possibilidades",
+      "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/crfd0k3f2sggg.pdf#page=2",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-23",
+      "type": "Apostila",
+      "id": "obmep-contagem-codigos",
+      "s": "log"
+    },
     {
       "title": "ENEM 2022 — interpretação de texto e inferência",
       "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
