@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "FGV 2025 — raciocínio lógico por eliminação",
+      "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
+      "url": "https://conhecimento.fgv.br/concursos/seappr25",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2016 — questão 137: área, densidade e taxas",
       "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
       "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_06_CINZA.pdf#page=17",
@@ -131,6 +139,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "FGV 2025 — raciocínio lógico por eliminação",
+      "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
+      "url": "https://conhecimento.fgv.br/concursos/seappr25",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Provas",
+      "id": "fgv-seappr25-ordenacao-autoral",
+      "s": "log"
+    },
     {
       "title": "ENEM 2016 — questão 137: área, densidade e taxas",
       "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
