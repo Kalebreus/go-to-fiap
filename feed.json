@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "title": "Estatística básica — média e frequência",
+      "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/9qz47th3e7ksc.pdf#page=2",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
     {
       "title": "Princípio multiplicativo — contagem de possibilidades",
       "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
@@ -91,6 +99,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Estatística básica — média e frequência",
+      "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/9qz47th3e7ksc.pdf#page=2",
+      "source": "IMPA / OBMEP; treino autoral",
+      "date": "2026-12-24",
+      "type": "Apostila",
+      "id": "obmep-estatistica-frequencia",
+      "s": "mat"
+    },
     {
       "title": "Princípio multiplicativo — contagem de possibilidades",
       "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
