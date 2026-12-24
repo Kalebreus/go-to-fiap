@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "ENEM 2019 — interpretação de conectivos",
+      "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "Estatística básica — média e frequência",
       "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
       "url": "https://portaldaobmep.impa.br/uploads/material_teorico/9qz47th3e7ksc.pdf#page=2",
@@ -99,6 +107,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2019 — interpretação de conectivos",
+      "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Provas",
+      "id": "inep-enem-2019-conectivos",
+      "s": "por"
+    },
     {
       "title": "Estatística básica — média e frequência",
       "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
