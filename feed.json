@@ -2,6 +2,14 @@
   "updated": "2026-12-25",
   "items": [
     {
+      "title": "ENEM 2010 — interpretação de indicadores",
+      "desc": "Nível intermediário. Treine a distinção entre quantidade absoluta e proporção para interpretar notícias. Treino autoral, não questão oficial: uma escola passou de 100 para 200 alunos e de 20 para 30 atrasos registrados. O número de atrasos aumentou, mas a razão de atrasos por aluno diminuiu? Reserve 4 minutos. Pista: compare 20/100 e 30/200. Resolução: sim, a razão caiu de 0,20 para 0,15, redução relativa de 25%. Erro comum: concluir que o indicador piorou apenas pelo aumento absoluto. Se errar, revise razões e porcentagens; se acertar, explique por que esses dados não informam quantos alunos distintos se atrasaram. Pratique também com os cadernos oficiais do ENEM 2010.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-25",
+      "type": "Material"
+    },
+    {
       "title": "Senado 2022 — lógica de condições simultâneas",
       "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
       "url": "https://conhecimento.fgv.br/concursos/senado22/1",
@@ -163,6 +171,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2010 — interpretação de indicadores",
+      "desc": "Nível intermediário. Treine a distinção entre quantidade absoluta e proporção para interpretar notícias. Treino autoral, não questão oficial: uma escola passou de 100 para 200 alunos e de 20 para 30 atrasos registrados. O número de atrasos aumentou, mas a razão de atrasos por aluno diminuiu? Reserve 4 minutos. Pista: compare 20/100 e 30/200. Resolução: sim, a razão caiu de 0,20 para 0,15, redução relativa de 25%. Erro comum: concluir que o indicador piorou apenas pelo aumento absoluto. Se errar, revise razões e porcentagens; se acertar, explique por que esses dados não informam quantos alunos distintos se atrasaram. Pratique também com os cadernos oficiais do ENEM 2010.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-25",
+      "type": "Provas",
+      "id": "inep-enem-2010-indicadores",
+      "s": "por"
+    },
     {
       "title": "Senado 2022 — lógica de condições simultâneas",
       "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
