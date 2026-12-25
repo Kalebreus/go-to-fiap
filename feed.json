@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "items": [
+    {
+      "title": "Senado 2022 — lógica de condições simultâneas",
+      "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
+      "url": "https://conhecimento.fgv.br/concursos/senado22/1",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-25",
+      "type": "Material"
+    },
     {
       "title": "FGV TJRS 2025 — interpretação de ressalvas",
       "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
@@ -155,6 +163,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Senado 2022 — lógica de condições simultâneas",
+      "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
+      "url": "https://conhecimento.fgv.br/concursos/senado22/1",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-25",
+      "type": "Provas",
+      "id": "fgv-senado22-condicoes",
+      "s": "log"
+    },
     {
       "title": "FGV TJRS 2025 — interpretação de ressalvas",
       "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
