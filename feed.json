@@ -2,6 +2,14 @@
   "updated": "2026-12-24",
   "items": [
     {
+      "title": "FGV TJRS 2025 — interpretação de ressalvas",
+      "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
+      "url": "https://conhecimento.fgv.br/concursos/tjrs25",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Material"
+    },
+    {
       "title": "Função afim — comparação de planos",
       "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
@@ -147,6 +155,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "FGV TJRS 2025 — interpretação de ressalvas",
+      "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
+      "url": "https://conhecimento.fgv.br/concursos/tjrs25",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-24",
+      "type": "Provas",
+      "id": "fgv-tjrs25-ressalvas",
+      "s": "por"
+    },
     {
       "title": "Função afim — comparação de planos",
       "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
