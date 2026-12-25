@@ -2,6 +2,14 @@
   "updated": "2026-12-25",
   "items": [
     {
+      "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
+      "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/cb53y0v48kgk4.pdf#page=2",
+      "source": "IMPA/OBMEP; treino autoral",
+      "date": "2026-12-25",
+      "type": "Material"
+    },
+    {
       "title": "Sistemas de equações — planejamento de capacidade",
       "desc": "Nível básico a intermediário. Treine a transformação de restrições em equações, útil para resolver problemas de planejamento. Treino autoral: uma oficina precisa montar 18 kits, alguns com 2 peças e outros com 5 peças, usando exatamente 63 peças. Quantos kits de cada tipo? Reserve 5 minutos. Pista: chame as quantidades de x e y; escreva x+y=18 e 2x+5y=63. Resolução: subtraia duas vezes a primeira equação da segunda: 3y=27, logo y=9 e x=9. Erro comum: confundir quantidade de kits com quantidade de peças. Se errar, revise o método da eliminação; se acertar, descubra as quantidades usando 69 peças. Consulte as videoaulas e exercícios resolvidos do IMPA/OBMEP.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24",
@@ -179,6 +187,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
+      "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
+      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/cb53y0v48kgk4.pdf#page=2",
+      "source": "IMPA/OBMEP; treino autoral",
+      "date": "2026-12-25",
+      "id": "obmep-contagem-casos-disjuntos",
+      "type": "Apostila",
+      "s": "log"
+    },
     {
       "title": "Sistemas de equações — planejamento de capacidade",
       "desc": "Nível básico a intermediário. Treine a transformação de restrições em equações, útil para resolver problemas de planejamento. Treino autoral: uma oficina precisa montar 18 kits, alguns com 2 peças e outros com 5 peças, usando exatamente 63 peças. Quantos kits de cada tipo? Reserve 5 minutos. Pista: chame as quantidades de x e y; escreva x+y=18 e 2x+5y=63. Resolução: subtraia duas vezes a primeira equação da segunda: 3y=27, logo y=9 e x=9. Erro comum: confundir quantidade de kits com quantidade de peças. Se errar, revise o método da eliminação; se acertar, descubra as quantidades usando 69 peças. Consulte as videoaulas e exercícios resolvidos do IMPA/OBMEP.",
