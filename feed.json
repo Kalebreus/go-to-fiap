@@ -2,6 +2,14 @@
   "updated": "2026-12-26",
   "items": [
     {
+      "title": "ENEM 2011 — desafio de avaliação de soluções",
+      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-26",
+      "type": "Material"
+    },
+    {
       "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
       "desc": "Treino autoral (não é questão da FGV), nível intermediário, 4 minutos. Treine dedução e ordenação para eliminar alternativas. Três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não pode ser a primeira nem a última. Qual é a ordem? Pista: comece pela restrição mais forte. Resolução: B ocupa o segundo horário; A precisa anteceder C, logo A-B-C. Erro comum: tratar 'antes' como 'imediatamente antes'. Se errar, revise ordenação e condições necessárias; se acertar, acrescente D depois de B e conte as ordens possíveis. O acervo da FGV oferece provas por tipo e gabarito definitivo publicado em 29/01/2024 para prática complementar.",
       "url": "https://conhecimento.fgv.br/concursos/pbhadministrativo23",
@@ -195,6 +203,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2011 — desafio de avaliação de soluções",
+      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-26",
+      "type": "Provas",
+      "id": "inep-enem-2011-avaliacao-solucoes",
+      "s": "des"
+    },
     {
       "id": "fgv-pbh-2023-ordenacao",
       "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
