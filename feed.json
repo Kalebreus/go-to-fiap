@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "items": [
+    {
+      "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
+      "desc": "Treino autoral (não é questão da FGV), nível intermediário, 4 minutos. Treine dedução e ordenação para eliminar alternativas. Três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não pode ser a primeira nem a última. Qual é a ordem? Pista: comece pela restrição mais forte. Resolução: B ocupa o segundo horário; A precisa anteceder C, logo A-B-C. Erro comum: tratar 'antes' como 'imediatamente antes'. Se errar, revise ordenação e condições necessárias; se acertar, acrescente D depois de B e conte as ordens possíveis. O acervo da FGV oferece provas por tipo e gabarito definitivo publicado em 29/01/2024 para prática complementar.",
+      "url": "https://conhecimento.fgv.br/concursos/pbhadministrativo23",
+      "source": "FGV",
+      "date": "2026-12-26",
+      "type": "Material"
+    },
     {
       "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
       "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
@@ -187,6 +195,16 @@
     }
   ],
   "resources": [
+    {
+      "id": "fgv-pbh-2023-ordenacao",
+      "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
+      "desc": "Treino autoral (não é questão da FGV), nível intermediário, 4 minutos. Treine dedução e ordenação para eliminar alternativas. Três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não pode ser a primeira nem a última. Qual é a ordem? Pista: comece pela restrição mais forte. Resolução: B ocupa o segundo horário; A precisa anteceder C, logo A-B-C. Erro comum: tratar 'antes' como 'imediatamente antes'. Se errar, revise ordenação e condições necessárias; se acertar, acrescente D depois de B e conte as ordens possíveis. O acervo da FGV oferece provas por tipo e gabarito definitivo publicado em 29/01/2024 para prática complementar.",
+      "url": "https://conhecimento.fgv.br/concursos/pbhadministrativo23",
+      "source": "FGV",
+      "date": "2026-12-26",
+      "type": "Provas",
+      "s": "log"
+    },
     {
       "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
       "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
