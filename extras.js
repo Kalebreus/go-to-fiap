@@ -10,6 +10,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"identidade-2026-12-27",date:"2026-12-27",title:"Identidade Clever Dolphin",desc:"Radar renomeado e mensagem inicial dedicada à aprendizagem com compreensão, mentoria comentada e revisão de dificuldades. A plataforma continua independente da FIAP.",route:"#radar",section:"Plataforma"},
   {id:"mentor-2026-12-27",date:"2026-12-27",title:"Mentoria em cada resposta",desc:"Correções didáticas para todas as 84 questões preexistentes e exercícios gerados, tanto para acertos como para erros. Resoluções, pegadinhas, exemplos de transferência e fontes de concordância. A plataforma também recebeu a identidade Clever Dolphin.",route:"#pratica",section:"Plataforma"},
   {id:"journey-launch-2026-12-27", date:"2026-12-27", title:"Jornada para iniciantes",desc:"Uma trilha de 15 missões em quatro etapas, com teoria curta, exercícios guiados, feedback imediato, XP e sequência de dias. Progresso salvo neste navegador.",route:"#primeiros-passos",section:"Plataforma"},
   {id:"updates-launch-2026-12-27", date:"2026-12-27", title:"Histórico de atualizações",desc:"Nova página que reúne materiais, treinos, fontes oficiais e melhorias por data. As novas entradas do feed aparecem automaticamente após a publicação.",route:"#novidades",section:"Plataforma"}
