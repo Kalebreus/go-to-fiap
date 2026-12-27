@@ -1,5 +1,6 @@
 /* Clever Dolphin — jornada inicial e histórico de novidades. */
 const journeyGroups = [
+  {name:"Fundamentos numéricos", subtitle:"Aprenda a somar e subtrair com calma e por partes.", color:"mint", icon:"＋", ids:["mat-18","mat-19"]},
   {name:"Primeiros passos", subtitle:"Ganhe confiança com números, padrões e leitura.", color:"mint", icon:"✦", ids:["mat-1","log-1","por-1","mat-2"]},
   {name:"Conectando ideias", subtitle:"Reconheça relações e aprenda a pensar com clareza.", color:"violet", icon:"◇", ids:["mat-3","log-2","por-2","mat-4"]},
   {name:"Problemas do dia a dia", subtitle:"Transforme situações comuns em soluções.", color:"amber", icon:"☀", ids:["mat-5","por-3","des-1","mat-6"]},
@@ -10,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"adaptive-2026-12-27",date:"2026-12-27",title:"Aprendizagem personalizada e visual",desc:"Novo diagnóstico de 15 questões, plano adaptativo, revisão espaçada por tópico, professor virtual local e cinco experiências visuais. Duas aulas de cálculo mental foram adicionadas à trilha.",route:"#meu-plano",section:"Plataforma"},
   {id:"identidade-2026-12-27",date:"2026-12-27",title:"Identidade Clever Dolphin",desc:"Radar renomeado e mensagem inicial dedicada à aprendizagem com compreensão, mentoria comentada e revisão de dificuldades. A plataforma continua independente da FIAP.",route:"#radar",section:"Plataforma"},
   {id:"mentor-2026-12-27",date:"2026-12-27",title:"Mentoria em cada resposta",desc:"Correções didáticas para todas as 84 questões preexistentes e exercícios gerados, tanto para acertos como para erros. Resoluções, pegadinhas, exemplos de transferência e fontes de concordância. A plataforma também recebeu a identidade Clever Dolphin.",route:"#pratica",section:"Plataforma"},
   {id:"journey-launch-2026-12-27", date:"2026-12-27", title:"Jornada para iniciantes",desc:"Uma trilha de 15 missões em quatro etapas, com teoria curta, exercícios guiados, feedback imediato, XP e sequência de dias. Progresso salvo neste navegador.",route:"#primeiros-passos",section:"Plataforma"},
@@ -29,7 +31,7 @@ function journeySummary(){
   while(j.days[day]&&streak<370){streak++;day=addDays(day,-1)}
   return {done,xp,streak,next:journeyIds.find(id=>!journeyDone(id)),today:!!j.days[dateKey()]};
 }
-function journeyUnlocked(id){const n=journeyIds.indexOf(id);return n>=0&&(journeyDone(id)||n===0||journeyDone(journeyIds[n-1]))}
+function journeyUnlocked(id){const n=journeyIds.indexOf(id);return n>=0&&(journeyDone(id)||n===0||id==="mat-1"||journeyDone(journeyIds[n-1]))}
 function journeyLink(label,href,cls="journey-btn"){return '<a class="'+cls+'" href="'+safe(href)+'">'+safe(label)+'</a>'}
 function journeyButton(label,action,cls="journey-btn",disabled=false){return '<button type="button" class="'+cls+'" data-action="'+safe(action)+'" '+(disabled?'disabled':'')+'>'+safe(label)+'</button>'}
 function renderJourney(){
