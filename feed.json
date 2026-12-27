@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "items": [
+    {
+      "title": "ENEM 2009 — interpretação de quantificadores",
+      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-27",
+      "type": "Material"
+    },
     {
       "title": "ENEM 2011 — desafio de avaliação de soluções",
       "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
@@ -203,6 +211,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2009 — interpretação de quantificadores",
+      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
+      "source": "Inep (acervo); treino autoral",
+      "date": "2026-12-27",
+      "id": "inep-enem-2009-quantificadores",
+      "type": "Provas",
+      "s": "por"
+    },
     {
       "title": "ENEM 2011 — desafio de avaliação de soluções",
       "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
