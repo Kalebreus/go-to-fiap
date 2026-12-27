@@ -2,6 +2,14 @@
   "updated": "2026-12-27",
   "items": [
     {
+      "title": "Divisibilidade — distribuição em grupos iguais",
+      "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
+      "source": "IMPA/OBMEP; treino autoral",
+      "date": "2026-12-27",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2009 — interpretação de quantificadores",
       "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
@@ -211,6 +219,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "Divisibilidade — distribuição em grupos iguais",
+      "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
+      "source": "IMPA/OBMEP; treino autoral",
+      "date": "2026-12-27",
+      "id": "obmep-divisibilidade-kits",
+      "type": "Apostila",
+      "s": "mat"
+    },
     {
       "title": "ENEM 2009 — interpretação de quantificadores",
       "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
