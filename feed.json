@@ -2,6 +2,14 @@
   "updated": "2026-12-28",
   "items": [
     {
+      "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
+      "desc": "Nível intermediário — desafio de solução de problemas. Treine a comparação de alternativas com capacidades diferentes, habilidade útil para justificar decisões no vestibular. Abra a questão 140 do ENEM 2021, Inep, aplicação regular, segundo dia, caderno 5 amarelo, página 17. Reserve 4 minutos. Pista: some implantação e quatro anos de manutenção antes de dividir pela capacidade. Resolução comentada: A custa 180 + 4 × 60 = 420 mil reais, ou 4,2 mil por usuário; B custa 120 + 4 × 16 = 184 mil, ou 2,3 mil por usuário. A economia por usuário é 1,9 mil reais, alternativa B, conferida no gabarito oficial https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf. Erro comum: comparar apenas o custo inicial. Se errar, revise divisão e custo unitário; se acertar, descubra como a decisão muda com cinco anos de manutenção. Novo treino autoral complementar (28/12/2026): dois sistemas atendem 40 e 60 pessoas e custam respectivamente 800 e 1500 reais por mês. Em 2 minutos, compare os custos por pessoa. Pista: divida custo por capacidade. Resultado: 20 e 25 reais; o primeiro é 5 reais mais barato por pessoa. Não compare apenas os totais. Se errar, revise razão; se acertar, compare com ocupação de 50% no primeiro sistema.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf#page=17",
+      "source": "Inep — ENEM 2021",
+      "date": "2026-12-28",
+      "type": "Material"
+    },
+    {
       "title": "FGV ALEP 2024 — lógica de conjuntos",
       "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
       "url": "https://conhecimento.fgv.br/concursos/alep24/03",
@@ -235,6 +243,16 @@
     }
   ],
   "resources": [
+    {
+      "id": "enem-2021-cd5-q140",
+      "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
+      "desc": "Nível intermediário — desafio de solução de problemas. Treine a comparação de alternativas com capacidades diferentes, habilidade útil para justificar decisões no vestibular. Abra a questão 140 do ENEM 2021, Inep, aplicação regular, segundo dia, caderno 5 amarelo, página 17. Reserve 4 minutos. Pista: some implantação e quatro anos de manutenção antes de dividir pela capacidade. Resolução comentada: A custa 180 + 4 × 60 = 420 mil reais, ou 4,2 mil por usuário; B custa 120 + 4 × 16 = 184 mil, ou 2,3 mil por usuário. A economia por usuário é 1,9 mil reais, alternativa B, conferida no gabarito oficial https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf. Erro comum: comparar apenas o custo inicial. Se errar, revise divisão e custo unitário; se acertar, descubra como a decisão muda com cinco anos de manutenção. Novo treino autoral complementar (28/12/2026): dois sistemas atendem 40 e 60 pessoas e custam respectivamente 800 e 1500 reais por mês. Em 2 minutos, compare os custos por pessoa. Pista: divida custo por capacidade. Resultado: 20 e 25 reais; o primeiro é 5 reais mais barato por pessoa. Não compare apenas os totais. Se errar, revise razão; se acertar, compare com ocupação de 50% no primeiro sistema.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf#page=17",
+      "source": "Inep — ENEM 2021",
+      "date": "2026-12-28",
+      "type": "Provas",
+      "s": "des"
+    },
     {
       "title": "FGV ALEP 2024 — lógica de conjuntos",
       "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
