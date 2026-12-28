@@ -1,0 +1,1 @@
+{"name":"clever-dolphin-voice-server","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --check server.mjs"},"engines":{"node":">=22"},"dependencies":{"firebase-admin":"^13.6.0"}}

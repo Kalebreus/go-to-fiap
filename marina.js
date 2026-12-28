@@ -203,3 +203,35 @@ document.addEventListener("click",e=>{
  }
 });
 window.addEventListener("hashchange",()=>{if(route()!=="professor"){marinaStopVoice();marinaStopMic();marinaStatus=""}else requestAnimationFrame(marinaScroll)});
+
+/* React studio adapter. Existing curriculum and progress remain the source of truth. */
+window.CleverMarinaBridge={
+ snapshot(){
+  const l=learnPlan()[0];
+  return {messages:marinaChat.slice(-20),exercise:marinaExercise,context:marinaContext?{from:marinaContext.from}:null,
+   recommendation:l?{title:l.t,reason:"Baseado no seu plano adaptativo",id:l.id}:null,
+   stats:{...marinaProfile(),due:learnDue().length,total:state.attempts.length},
+   lessons:lessons.map(l=>({id:l.id,t:l.t,s:l.s,n:l.n,label:SUB[l.s]?.name||l.s}))};
+ },
+ ask(query,topic=""){
+  const q=String(query||"").trim().slice(0,500);if(!q)return null;
+  marinaExercise=null;marinaSaveMessage(q,marinaAnswer(q,topic));return marinaChat.at(-1);
+ },
+ practice(){
+  const previous=marinaExercise;if(previous&&previous.choice===null)return previous;
+  const lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid),bank=allQuestions();let pool;
+  if(previous){
+   const s=previous.q.s,ok=previous.choice===previous.q.c,n=ok?Math.min(previous.q.n+1,learnProfile(s).level):Math.max(1,previous.q.n-1);
+   pool=bank.filter(q=>q.s===s&&q.n===n&&!marinaUsed.has(q.id));
+   if(!ok){const same=pool.filter(q=>q.lid===previous.q.lid);if(same.length)pool=same}
+  }else if(l)pool=bank.filter(q=>q.lid===l.id&&!marinaUsed.has(q.id));
+  if(!pool?.length)pool=learnAdaptiveBank(l?.s||"todos",10).filter(q=>!marinaUsed.has(q.id));
+  if(!pool.length){marinaUsed.clear();pool=learnAdaptiveBank(l?.s||"todos",10)}
+  if(!pool[0])return null;marinaUsed.add(pool[0].id);marinaExercise={q:pool[0],choice:null};return marinaExercise;
+ },
+ choose(i){
+  const ex=marinaExercise;if(!ex||ex.choice!==null||!Number.isInteger(i)||i<0||i>=ex.q.a.length)return null;
+  const ok=record(ex.q,i,"marina");ex.choice=i;marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));
+  return {exercise:ex,message:marinaChat.at(-1),ok};
+ }
+};
