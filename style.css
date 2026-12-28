@@ -13,3 +13,6 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:Manrope,system-ui,sans-serif;letter-
 
 /* Offline app */
 .offline-button{font:inherit;font-weight:750;font-size:12px;white-space:nowrap;background:var(--bg);color:var(--txt);border:1px solid var(--line);padding:8px 10px;border-radius:10px;cursor:pointer}.offline-button[data-ready="true"]{border-color:#4da77a;color:var(--txt)}.offline-panel{display:grid;gap:14px;padding:14px 0}.offline-panel p{line-height:1.6;margin:3px 0}.offline-panel strong{font-size:19px}.offline-panel [hidden]{display:none!important}@media(max-width:530px){.offline-button{padding:6px;font-size:11px}.topbar{padding:0 9px;gap:7px}.top-actions{gap:4px}}
+
+
+.offline-button:not([data-installed="true"]){background:#176cba;color:#fff;border-color:#176cba}.offline-button[data-update="true"]{background:#8c4f00;color:white;border-color:#8c4f00}.offline-panel ol{padding-left:22px;margin:5px 0;line-height:1.55}.offline-panel li+li{margin-top:5px}.offline-address{display:flex;gap:8px;align-items:center}.offline-address input{min-width:0;flex:1;padding:8px;font-size:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt)}#offlineDialog{max-height:88dvh;overflow:auto}#offlineInstructions{border:1px solid var(--line);border-radius:12px;padding:12px}#offlineInstructions [hidden]{display:none!important}

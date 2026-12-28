@@ -1,16 +1,26 @@
 {
-  "id": "../",
+  "id": "/go-to-fiap/",
   "name": "Clever Dolphin — Estúdio de Estudos",
   "short_name": "Clever Dolphin",
   "description": "Estude para o vestibular, inclusive sem conexão.",
   "lang": "pt-BR",
-  "start_url": "../#inicio",
-  "scope": "../",
+  "start_url": "/go-to-fiap/",
+  "scope": "/go-to-fiap/",
   "display": "standalone",
   "background_color": "#101e37",
   "theme_color": "#101e37",
   "icons": [
-    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

@@ -1,15 +1,22 @@
 (()=>{
  const btn=document.getElementById("offlineBtn"),dialog=document.getElementById("offlineDialog");
  const status=document.getElementById("offlineStatus"),detail=document.getElementById("offlineDetail"),install=document.getElementById("offlineInstall"),retry=document.getElementById("offlineRetry"),update=document.getElementById("offlineUpdate");
- let registration=null,prompt=null,ready=false,reloadOnChange=false,downloading=false;
- const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ let registration=null,prompt=null,ready=false,reloadOnChange=false,downloading=false,installed=false;
+ const note=document.getElementById("offlineInstallNote"),guide=document.getElementById("offlineInstructions");
+ const ua=navigator.userAgent||"",apple=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+ if(apple)document.getElementById("offlineAndroid").hidden=true;else if(android)document.getElementById("offlineApple").hidden=true;
+ const standalone=()=>installed||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ function refreshButton(){btn.dataset.ready=String(ready);btn.dataset.installed=String(standalone());btn.dataset.update=String(!!registration?.waiting);btn.textContent=registration?.waiting?"Atualizar app":!standalone()?"Instalar app":!navigator.onLine?"Offline":ready?"Offline ✓":"Offline";}
  function label(message,description){
    status.textContent=message;detail.textContent=description;
-   btn.dataset.ready=String(ready);btn.textContent=!navigator.onLine?"Offline":ready?"Offline ✓":"Offline";
+   refreshButton();
  }
  function instructions(){
    install.hidden=standalone();
-   install.textContent=prompt?"Instalar aplicativo":"Como instalar";
+   guide.hidden=standalone();
+   install.textContent=prompt?"Instalar aplicativo":"Ver como instalar";
+   note.textContent=standalone()?"Aplicativo instalado.":prompt?"Toque para abrir a confirmação de instalação do navegador.":apple?"No iPhone, a instalação é feita pelo menu Compartilhar do Safari.":"Se o navegador não oferecer instalação automática, utilize o menu indicado abaixo.";
+   refreshButton();
  }
  function connection(){
    if(ready)label(navigator.onLine?"Pronto para estudar offline":"Sem internet • pronto para estudar","Aulas, exercícios, explicações, progresso e gravações da Marina estão neste dispositivo. Links externos, novas curadorias e serviços em nuvem precisam de conexão.");
@@ -26,7 +33,7 @@
      ready=!!e.data.ready;downloading=false;
      if(ready){connection();retry.hidden=true;}
      else {label("Download incompleto",e.data.done+" de "+e.data.total+" arquivos disponíveis. Conecte-se e tente novamente.");retry.hidden=false;}
-     update.hidden=!registration?.waiting;
+     update.hidden=!registration?.waiting;refreshButton();
    };
    worker.postMessage({type:"CD_STATUS"},[channel.port2]);
  }
@@ -39,13 +46,13 @@
      function observe(worker){
        if(!worker)return;
        worker.addEventListener("statechange",()=>{
-         if(worker.state==="installed"){update.hidden=!registration.waiting;check();}
+         if(worker.state==="installed"){update.hidden=!registration.waiting;refreshButton();check();}
          if(worker.state==="redundant"&&!ready){downloading=false;label("Não foi possível concluir o download","Verifique sua conexão e o espaço de armazenamento. Abra novamente para tentar.");retry.hidden=false;}
        });
      }
      observe(registration.installing);
      registration.addEventListener("updatefound",()=>observe(registration.installing));
-     update.hidden=!registration.waiting;
+     update.hidden=!registration.waiting;refreshButton();
      check();
      if(navigator.onLine)registration.update().catch(()=>{});
    }catch{
@@ -62,12 +69,13 @@
  update.onclick=()=>{reloadOnChange=true;registration?.waiting?.postMessage({type:"CD_ACTIVATE"});};
  install.onclick=async()=>{
    if(prompt){
-     const p=prompt;prompt=null;await p.prompt();await p.userChoice;instructions();
-   }else document.getElementById("offlineInstructions").hidden=false;
+     const p=prompt;prompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==="accepted")installed=true;}catch{}instructions();
+   }else {guide.hidden=false;guide.scrollIntoView({block:"nearest",behavior:"smooth"});}
    if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
  };
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;instructions();});
- window.addEventListener("appinstalled",()=>{prompt=null;instructions();});
+ window.addEventListener("appinstalled",()=>{prompt=null;installed=true;instructions();});
+ document.getElementById("offlineCopy").onclick=async()=>{const input=document.getElementById("offlineAddress");try{await navigator.clipboard.writeText(input.value);note.textContent="Link copiado. Abra-o no Chrome ou Safari.";}catch{input.focus();input.select();note.textContent="Copie o endereço selecionado e abra no navegador.";}};
  window.addEventListener("online",()=>{connection();setup();});
  window.addEventListener("offline",()=>{connection();check();});
  navigator.serviceWorker?.addEventListener("controllerchange",()=>{if(reloadOnChange)location.reload();else check();});
@@ -76,4 +84,6 @@
    if(e.data?.type==="CD_DOWNLOAD_DONE"){check();setTimeout(check,700);}
  });
  instructions();connection();setup();
+ if(new URLSearchParams(location.search).get("instalar")==="1"&&!standalone())dialog.showModal();
 })();
+
