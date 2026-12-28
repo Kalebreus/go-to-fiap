@@ -12,17 +12,13 @@ export function useVoice(){
   }
   return player.current;
  }
- const unlock=()=>{
-  const p=getPlayer();
-  try{if(!audioContext.current){const ac=new AudioContext();audioContext.current=ac;const src=ac.createMediaElementSource(p),a=ac.createAnalyser();a.fftSize=256;src.connect(a);a.connect(ac.destination);analyzer.current=a;data.current=new Uint8Array(a.fftSize)}if(audioContext.current.state==="suspended")void audioContext.current.resume().catch(()=>{});}catch{}
-  return p;
- };
+ const unlock=()=>{const p=getPlayer();p.muted=false;p.volume=1;return p;};
  const stop=useCallback(()=>{pending.current++;controller.current?.abort();controller.current=null;player.current?.pause();if(worker.current&&!ready.current){worker.current.terminate();worker.current=null;}setPlaying(false);setLoading(false);setProgress(0)},[]);
  const level=useCallback(()=>{const a=analyzer.current,d=data.current;if(!a||!d)return player.current&&!player.current.paused?0.065:0;a.getByteTimeDomainData(d);let sum=0;for(const v of d)sum+=((v-128)/128)**2;return Math.sqrt(sum/d.length)},[]);
  const play=async(req:SpeechRequest,allowLocal:boolean)=>{
   stop();const current=pending.current,p=unlock();setMessage("");setProgress(0);
   if(objectUrl.current){URL.revokeObjectURL(objectUrl.current);objectUrl.current=""}
-  const start=async(url:string)=>{if(current!==pending.current)return;p.src=url;try{await p.play()}catch{setMessage("Toque em ouvir novamente para permitir a reprodução.");setLoading(false)}};
+  const start=async(url:string)=>{if(current!==pending.current)return;p.src=url;p.muted=false;p.volume=1;try{await p.play()}catch{setMessage("Toque em ouvir novamente para permitir a reprodução.");setLoading(false)}};
   if(req.clip){await start(asset(req.clip+".mp3"));return}
   if(!req.text)return;
   const endpoint=window.CleverStudioConfig?.backendUrl;
