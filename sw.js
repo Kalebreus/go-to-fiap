@@ -8,6 +8,14 @@ const abs = path => new URL(path,SCOPE).href;
 const URLS = [...new Set(OFFLINE_FILES.map(abs))];
 const feedURL = abs("feed.json");
 const pageURL = abs("index.html");
+const total=URLS.length+1;
+async function validateFeed(res){if(!res.ok)throw Error("Radar indisponível");const data=await res.clone().json();if(!Array.isArray(data.items)||!Array.isArray(data.resources))throw Error("Curadoria inválida");return data;}
+async function saveFeed(){
+ const cache=await caches.open(DATA);
+ try{const res=await fetch(feedURL,{cache:"no-store"});await validateFeed(res);await cache.put(feedURL,res);}
+ catch(e){const saved=await cache.match(feedURL);if(!saved)throw e;await validateFeed(saved);}
+}
+
 const notify = async message => {
   for (const c of await self.clients.matchAll({type:"window",includeUncontrolled:true})) c.postMessage(message);
 };
@@ -25,12 +33,10 @@ self.addEventListener("install", event => event.waitUntil((async()=>{
       await download(url,cache);
       count++;
     }));
-    await notify({type:"CD_DOWNLOAD",done:count,total:URLS.length});
+    await notify({type:"CD_DOWNLOAD",done:count,total});
   }
-  try {
-    const res=await fetch(feedURL,{cache:"no-store"});
-    if(res.ok){const data=await res.clone().json();if(Array.isArray(data.items))await (await caches.open(DATA)).put(feedURL,res);}
-  } catch {}
+  await saveFeed();
+  await notify({type:"CD_DOWNLOAD",done:total,total});
   await notify({type:"CD_DOWNLOAD_DONE"});
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
@@ -41,14 +47,15 @@ self.addEventListener("message",event=>{
   if(event.data?.type==="CD_ACTIVATE"){self.skipWaiting();return;}
   if(event.data?.type==="CD_REPAIR"){event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    try{for(const url of URLS)if(!await cache.match(url))await download(url,cache);}
+    try{for(const url of URLS)if(!await cache.match(url))await download(url,cache);await saveFeed();}
     finally{event.ports[0]?.postMessage({done:true});}
   })());return;}
   if(event.data?.type==="CD_STATUS")event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     const matches=await Promise.all(URLS.map(url=>cache.match(url)));
-    const count=matches.filter(Boolean).length;
-    event.ports[0]?.postMessage({ready:count===URLS.length,done:count,total:URLS.length,release:OFFLINE_RELEASE});
+    let feedReady=false;try{const res=await (await caches.open(DATA)).match(feedURL);if(res){await validateFeed(res);feedReady=true}}catch{}
+    const count=matches.filter(Boolean).length+Number(feedReady);
+    event.ports[0]?.postMessage({ready:count===total,done:count,total,feedReady,release:OFFLINE_RELEASE});
   })());
 });
 async function getFeed(req){
@@ -57,7 +64,7 @@ async function getFeed(req){
   const timeout=setTimeout(()=>controller.abort(),5000);
   try{
     const response=await fetch(req,{signal:controller.signal});
-    if(response.ok){const data=await response.clone().json();if(!Array.isArray(data.items))throw Error("Feed inválido");await cache.put(feedURL,response.clone());return response;}
+    if(response.ok){await validateFeed(response);await cache.put(feedURL,response.clone());return response;}
     throw Error("Feed indisponível");
   }catch{
     const response=await cache.match(feedURL);
@@ -98,3 +105,4 @@ self.addEventListener("fetch",event=>{
     return fetch(req);
   })());
 });
+

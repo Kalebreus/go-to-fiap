@@ -19,7 +19,7 @@
    refreshButton();
  }
  function connection(){
-   if(ready)label(navigator.onLine?"Pronto para estudar offline":"Sem internet • pronto para estudar","Aulas, exercícios, explicações, progresso e gravações da Marina estão neste dispositivo. Links externos, novas curadorias e serviços em nuvem precisam de conexão.");
+   if(ready)label(navigator.onLine?"Pronto para estudar offline":"Sem internet • pronto para estudar","Aulas, exercícios, explicações, Biblioteca Viva, Radar, progresso e gravações da Marina estão neste dispositivo. Links externos, futuras curadorias e serviços em nuvem precisam de conexão.");
    else if(!navigator.onLine)label("Sem internet","O pacote completo ainda não foi confirmado. Conecte-se uma vez para concluir o download.");
    else if(!downloading)label("Preparando modo offline…","Aguarde enquanto o conteúdo é salvo no aparelho.");
  }
@@ -86,4 +86,5 @@
  instructions();connection();setup();
  if(new URLSearchParams(location.search).get("instalar")==="1"&&!standalone())dialog.showModal();
 })();
+
 
