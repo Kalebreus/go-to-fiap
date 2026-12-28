@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "title": "FGV ALEP 2024 — lógica de conjuntos",
+      "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
+      "url": "https://conhecimento.fgv.br/concursos/alep24/03",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-28",
+      "type": "Material"
+    },
     {
       "title": "ENEM 2018 — interpretação de condição e conclusão",
       "desc": "Treino autoral, não questão oficial. Nível básico a intermediário. Treine a leitura de condições para distinguir uma promessa de um resultado observado. Reserve 4 minutos: um comunicado diz que a biblioteca abrirá aos domingos caso haja voluntários suficientes. O texto garante que ela abrirá no próximo domingo? Pista: identifique a condição introduzida por caso. Resolução: não; o comunicado condiciona a abertura à disponibilidade de voluntários, mas não informa se essa condição foi satisfeita. Erro comum: interpretar uma possibilidade condicionada como fato confirmado. Se errar, revise conectivos condicionais; se acertar, reescreva o comunicado com uma condição necessária e explique a diferença. Consulte os cadernos de Linguagens e gabaritos do ENEM 2018 no acervo oficial do Inep.",
@@ -227,6 +235,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "FGV ALEP 2024 — lógica de conjuntos",
+      "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
+      "url": "https://conhecimento.fgv.br/concursos/alep24/03",
+      "source": "FGV (acervo); treino autoral",
+      "date": "2026-12-28",
+      "id": "fgv-alep24-conjuntos-autoral",
+      "type": "Provas",
+      "s": "log"
+    },
     {
       "id": "inep-enem-2018-condicao",
       "title": "ENEM 2018 — interpretação de condição e conclusão",
