@@ -2,6 +2,14 @@
   "updated": "2026-12-27",
   "items": [
     {
+      "title": "ENEM 2018 — interpretação de condição e conclusão",
+      "desc": "Treino autoral, não questão oficial. Nível básico a intermediário. Treine a leitura de condições para distinguir uma promessa de um resultado observado. Reserve 4 minutos: um comunicado diz que a biblioteca abrirá aos domingos caso haja voluntários suficientes. O texto garante que ela abrirá no próximo domingo? Pista: identifique a condição introduzida por caso. Resolução: não; o comunicado condiciona a abertura à disponibilidade de voluntários, mas não informa se essa condição foi satisfeita. Erro comum: interpretar uma possibilidade condicionada como fato confirmado. Se errar, revise conectivos condicionais; se acertar, reescreva o comunicado com uma condição necessária e explique a diferença. Consulte os cadernos de Linguagens e gabaritos do ENEM 2018 no acervo oficial do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+      "source": "Inep",
+      "date": "2026-12-27",
+      "type": "Material"
+    },
+    {
       "title": "Divisibilidade — distribuição em grupos iguais",
       "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
@@ -219,6 +227,16 @@
     }
   ],
   "resources": [
+    {
+      "id": "inep-enem-2018-condicao",
+      "title": "ENEM 2018 — interpretação de condição e conclusão",
+      "desc": "Treino autoral, não questão oficial. Nível básico a intermediário. Treine a leitura de condições para distinguir uma promessa de um resultado observado. Reserve 4 minutos: um comunicado diz que a biblioteca abrirá aos domingos caso haja voluntários suficientes. O texto garante que ela abrirá no próximo domingo? Pista: identifique a condição introduzida por caso. Resolução: não; o comunicado condiciona a abertura à disponibilidade de voluntários, mas não informa se essa condição foi satisfeita. Erro comum: interpretar uma possibilidade condicionada como fato confirmado. Se errar, revise conectivos condicionais; se acertar, reescreva o comunicado com uma condição necessária e explique a diferença. Consulte os cadernos de Linguagens e gabaritos do ENEM 2018 no acervo oficial do Inep.",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+      "source": "Inep",
+      "date": "2026-12-27",
+      "type": "Provas",
+      "s": "por"
+    },
     {
       "title": "Divisibilidade — distribuição em grupos iguais",
       "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
