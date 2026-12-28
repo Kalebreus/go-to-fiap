@@ -3,11 +3,11 @@ import {asset} from "./catalog";
 type Props={level:()=>number;playing:boolean;reduced:boolean};
 const VERT=`attribute vec2 a;varying vec2 uv;uniform vec2 offset;uniform float breath;
 void main(){uv=vec2(a.x*.5+.5,.5-a.y*.5);vec2 p=a; p.y*=1.+breath*.004; p.x+=offset.x*(.4+.6*uv.y); p.y+=offset.y; gl_Position=vec4(p,0.,1.);}`;
-const FRAG=`precision mediump float;varying vec2 uv;uniform sampler2D base;uniform sampler2D blink;uniform sampler2D mouth;uniform float shut;uniform float talk;
-void main(){vec4 c=texture2D(base,uv);
+const FRAG=`precision mediump float;varying vec2 uv;uniform sampler2D base;uniform sampler2D blink;uniform sampler2D mouth;uniform float shut;uniform float talk;uniform float time;uniform float motion;
+void main(){vec2 q=uv;float head=1.-smoothstep(.26,.60,q.y);float edge=smoothstep(.10,.34,abs(q.x-.5));q.x+=motion*(sin(time*1.25)*.009*head+sin(time*2.1+q.y*8.)*.006*edge);q.y+=motion*sin(time*1.6)*.004*(1.-head);vec4 c=texture2D(base,q);
 float eyes=smoothstep(.35,.40,uv.x)*(1.-smoothstep(.66,.72,uv.x))*smoothstep(.175,.205,uv.y)*(1.-smoothstep(.262,.287,uv.y));
 float lips=smoothstep(.46,.48,uv.x)*(1.-smoothstep(.56,.58,uv.x))*smoothstep(.288,.301,uv.y)*(1.-smoothstep(.328,.35,uv.y));
-c=mix(c,texture2D(blink,uv),eyes*shut);c=mix(c,texture2D(mouth,uv),lips*talk);gl_FragColor=c;}`;
+c=mix(c,texture2D(blink,q),eyes*shut);c=mix(c,texture2D(mouth,q),lips*talk);gl_FragColor=c;}`;
 function loadImg(src:string){return new Promise<HTMLImageElement>((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
 export default function Avatar({level,playing,reduced}:Props){
  const ref=useRef<HTMLCanvasElement>(null), live=useRef({level,playing,reduced});live.current={level,playing,reduced};
@@ -27,13 +27,13 @@ export default function Avatar({level,playing,reduced}:Props){
    const off=gl.getUniformLocation(program,"offset"),breath=gl.getUniformLocation(program,"breath"),blink=gl.getUniformLocation(program,"shut"),mouth=gl.getUniformLocation(program,"talk");
    let next=performance.now()+2300,blinkAt=-1000,smoothed=0,previous=0;
    const draw=(t:number)=>{
-    if(destroyed)return;id=requestAnimationFrame(draw);if(t-previous<30)return;previous=t;
+    if(destroyed)return;id=requestAnimationFrame(draw);if(t-previous<15)return;previous=t;
     const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,1.7);if(!w||!h)return;
     if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);gl.viewport(0,0,canvas.width,canvas.height);}
     const s=live.current;if(t>next){blinkAt=t;next=t+3300+Math.random()*2700}
-    const phase=(t-blinkAt)/170,closed=phase>=0&&phase<1?1:0,b=s.reduced?0:Math.sin(t/1700),amp=s.playing?Math.min(1,Math.max(0,(s.level()-.009)*14)):0;
+    const phase=(t-blinkAt)/170,closed=phase>=0&&phase<1?Math.sin(phase*Math.PI):0,b=s.reduced?0:Math.sin(t/1700),amp=s.playing?Math.min(1,Math.max(0,(s.level()-.009)*14)):0;
     smoothed=smoothed*.35+amp*.65;
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(off,b*.003,b*.004);gl.uniform1f(breath,b);gl.uniform1f(blink,s.reduced?0:closed);gl.uniform1f(mouth,smoothed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(gl.getUniformLocation(program,"time"),t/1000);gl.uniform1f(gl.getUniformLocation(program,"motion"),s.reduced?0:1);gl.uniform2f(off,b*.009,b*.007);gl.uniform1f(breath,b);gl.uniform1f(blink,s.reduced?0:closed);gl.uniform1f(mouth,smoothed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    };
    const lost=(e:Event)=>{e.preventDefault();cancelAnimationFrame(id);startFallback()};canvas.addEventListener("webglcontextlost",lost,true);
    clean=()=>{canvas.removeEventListener("webglcontextlost",lost,true);textures.forEach(t=>gl.deleteTexture(t));gl.deleteBuffer(buf);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
