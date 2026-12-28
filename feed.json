@@ -2,6 +2,14 @@
   "updated": "2026-12-28",
   "items": [
     {
+      "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
+      "desc": "Novo treino autoral (28/12/2026), não questão oficial. Nível básico a intermediário. Treine porcentagens sucessivas para comparar preços e indicadores sem confundir as bases de cálculo. Reserve 3 minutos: um equipamento de R$ 250 recebe aumento de 20% e depois desconto de 20%. Qual o preço final? Pista: o desconto incide sobre o preço já aumentado. Resolução: 250 × 1,20 = 300; 300 × 0,80 = 240 reais. A redução líquida é de 10 reais, ou 4%. Erro comum: cancelar os dois percentuais. Se errar, revise porcentagem de uma quantidade; se acertar, calcule qual desconto após um aumento de 25% recupera o preço inicial. Para prática complementar, consulte os cadernos de Assistente Administrativo Educacional e o gabarito definitivo de 22/01/2024 no acervo FGV. Teoria e exercícios: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21&tipo=1.",
+      "url": "https://conhecimento.fgv.br/concursos/pbheducacao23",
+      "source": "FGV (acervo) e OBMEP/IMPA; treino autoral",
+      "date": "2026-12-28",
+      "type": "Material"
+    },
+    {
       "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
       "desc": "Nível intermediário — desafio de solução de problemas. Treine a comparação de alternativas com capacidades diferentes, habilidade útil para justificar decisões no vestibular. Abra a questão 140 do ENEM 2021, Inep, aplicação regular, segundo dia, caderno 5 amarelo, página 17. Reserve 4 minutos. Pista: some implantação e quatro anos de manutenção antes de dividir pela capacidade. Resolução comentada: A custa 180 + 4 × 60 = 420 mil reais, ou 4,2 mil por usuário; B custa 120 + 4 × 16 = 184 mil, ou 2,3 mil por usuário. A economia por usuário é 1,9 mil reais, alternativa B, conferida no gabarito oficial https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf. Erro comum: comparar apenas o custo inicial. Se errar, revise divisão e custo unitário; se acertar, descubra como a decisão muda com cinco anos de manutenção. Novo treino autoral complementar (28/12/2026): dois sistemas atendem 40 e 60 pessoas e custam respectivamente 800 e 1500 reais por mês. Em 2 minutos, compare os custos por pessoa. Pista: divida custo por capacidade. Resultado: 20 e 25 reais; o primeiro é 5 reais mais barato por pessoa. Não compare apenas os totais. Se errar, revise razão; se acertar, compare com ocupação de 50% no primeiro sistema.",
       "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf#page=17",
@@ -243,6 +251,16 @@
     }
   ],
   "resources": [
+    {
+      "id": "fgv-pbh-educacao23-percentuais-autoral",
+      "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
+      "desc": "Novo treino autoral (28/12/2026), não questão oficial. Nível básico a intermediário. Treine porcentagens sucessivas para comparar preços e indicadores sem confundir as bases de cálculo. Reserve 3 minutos: um equipamento de R$ 250 recebe aumento de 20% e depois desconto de 20%. Qual o preço final? Pista: o desconto incide sobre o preço já aumentado. Resolução: 250 × 1,20 = 300; 300 × 0,80 = 240 reais. A redução líquida é de 10 reais, ou 4%. Erro comum: cancelar os dois percentuais. Se errar, revise porcentagem de uma quantidade; se acertar, calcule qual desconto após um aumento de 25% recupera o preço inicial. Para prática complementar, consulte os cadernos de Assistente Administrativo Educacional e o gabarito definitivo de 22/01/2024 no acervo FGV. Teoria e exercícios: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21&tipo=1.",
+      "url": "https://conhecimento.fgv.br/concursos/pbheducacao23",
+      "source": "FGV (acervo) e OBMEP/IMPA; treino autoral",
+      "date": "2026-12-28",
+      "type": "Provas",
+      "s": "mat"
+    },
     {
       "id": "enem-2021-cd5-q140",
       "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
