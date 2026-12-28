@@ -2,6 +2,14 @@
   "updated": "2026-12-28",
   "items": [
     {
+      "title": "FGV CVM 2024 — questão 3: premissas implícitas",
+      "desc": "Nível intermediário. Treine a identificação de pressupostos para avaliar argumentos. Abra a questão 3 da prova de Analista CVM, perfil 6 (Contabilidade Pública), manhã, tipo 1 branca, aplicada em 23/06/2024 pela FGV. Tente por 4 minutos. Pista: procure a crença que conecta a recomendação à expectativa de melhora. Resolução: alternativa C. A confiança na competência do dentista sustenta a expectativa de que o produto recomendado ajude; isso não garante o resultado. Erro comum: escolher uma informação relacionada ao tema, mas que não conecta premissa e conclusão. Gabarito definitivo, página 3: https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf#page=3 . Novo treino autoral: uma equipe recomenda atualizar um aplicativo e prevê menos falhas. Qual pressuposto liga as ideias? Pista: pense no efeito da atualização. Resolução: pressupõe-se que a atualização corrija causas relevantes das falhas. Se errar, revise premissa e conclusão; se acertar, proponha um contraexemplo que enfraqueça a previsão.",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/manha-analista-cvm-perfil-6-contabilidade-publicaperfil-6-tipo-1.pdf#page=3",
+      "source": "FGV",
+      "date": "2026-12-28",
+      "type": "Material"
+    },
+    {
       "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
       "desc": "Novo treino autoral (28/12/2026), não questão oficial. Nível básico a intermediário. Treine porcentagens sucessivas para comparar preços e indicadores sem confundir as bases de cálculo. Reserve 3 minutos: um equipamento de R$ 250 recebe aumento de 20% e depois desconto de 20%. Qual o preço final? Pista: o desconto incide sobre o preço já aumentado. Resolução: 250 × 1,20 = 300; 300 × 0,80 = 240 reais. A redução líquida é de 10 reais, ou 4%. Erro comum: cancelar os dois percentuais. Se errar, revise porcentagem de uma quantidade; se acertar, calcule qual desconto após um aumento de 25% recupera o preço inicial. Para prática complementar, consulte os cadernos de Assistente Administrativo Educacional e o gabarito definitivo de 22/01/2024 no acervo FGV. Teoria e exercícios: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21&tipo=1.",
       "url": "https://conhecimento.fgv.br/concursos/pbheducacao23",
@@ -251,6 +259,16 @@
     }
   ],
   "resources": [
+    {
+      "id": "fgv-cvm24-perfil6-t1-q3",
+      "title": "FGV CVM 2024 — questão 3: premissas implícitas",
+      "desc": "Nível intermediário. Treine a identificação de pressupostos para avaliar argumentos. Abra a questão 3 da prova de Analista CVM, perfil 6 (Contabilidade Pública), manhã, tipo 1 branca, aplicada em 23/06/2024 pela FGV. Tente por 4 minutos. Pista: procure a crença que conecta a recomendação à expectativa de melhora. Resolução: alternativa C. A confiança na competência do dentista sustenta a expectativa de que o produto recomendado ajude; isso não garante o resultado. Erro comum: escolher uma informação relacionada ao tema, mas que não conecta premissa e conclusão. Gabarito definitivo, página 3: https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf#page=3 . Novo treino autoral: uma equipe recomenda atualizar um aplicativo e prevê menos falhas. Qual pressuposto liga as ideias? Pista: pense no efeito da atualização. Resolução: pressupõe-se que a atualização corrija causas relevantes das falhas. Se errar, revise premissa e conclusão; se acertar, proponha um contraexemplo que enfraqueça a previsão.",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/manha-analista-cvm-perfil-6-contabilidade-publicaperfil-6-tipo-1.pdf#page=3",
+      "source": "FGV",
+      "date": "2026-12-28",
+      "type": "Provas",
+      "s": "por"
+    },
     {
       "id": "fgv-pbh-educacao23-percentuais-autoral",
       "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
