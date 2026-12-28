@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"marina-2026-12-28",date:"2026-12-28",title:"Sala da Marina",desc:"Professora virtual original com voz e ditado quando disponíveis, lousa interativa, explicações do acervo e exercícios conectados ao desempenho e à revisão espaçada.",route:"#professor",section:"Plataforma"},
   {id:"adaptive-2026-12-27",date:"2026-12-27",title:"Aprendizagem personalizada e visual",desc:"Novo diagnóstico de 15 questões, plano adaptativo, revisão espaçada por tópico, professor virtual local e cinco experiências visuais. Duas aulas de cálculo mental foram adicionadas à trilha.",route:"#meu-plano",section:"Plataforma"},
   {id:"identidade-2026-12-27",date:"2026-12-27",title:"Identidade Clever Dolphin",desc:"Radar renomeado e mensagem inicial dedicada à aprendizagem com compreensão, mentoria comentada e revisão de dificuldades. A plataforma continua independente da FIAP.",route:"#radar",section:"Plataforma"},
   {id:"mentor-2026-12-27",date:"2026-12-27",title:"Mentoria em cada resposta",desc:"Correções didáticas para todas as 84 questões preexistentes e exercícios gerados, tanto para acertos como para erros. Resoluções, pegadinhas, exemplos de transferência e fontes de concordância. A plataforma também recebeu a identidade Clever Dolphin.",route:"#pratica",section:"Plataforma"},
