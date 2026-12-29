@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import {asset,type Clip} from "./catalog";
 import type {Answer} from "./types";
-export function speechText(a:Answer){return [a.title,a.body,a.example&&"Exemplo. "+a.example,a.tip&&"Atenção. "+a.tip].filter(Boolean).join(" ").replace(/[×]/g," vezes ").replace(/[÷]/g," dividido por ").replace(/²/g," ao quadrado").replace(/%/g," por cento ").replace(/[=]/g," igual a ").slice(0,1200)}
+export function speechText(a:Answer){const L=(window as any).CDLanguage;if(L?.en)return [a.title,a.body,a.example&&"Example. "+L.tr(a.example),a.tip&&"Watch out. "+L.tr(a.tip)].filter(Boolean).map((x)=>L.tr(x)).join(" ").slice(0,1200);return [a.title,a.body,a.example&&"Exemplo. "+a.example,a.tip&&"Atenção. "+a.tip].filter(Boolean).join(" ").replace(/[×]/g," vezes ").replace(/[÷]/g," dividido por ").replace(/²/g," ao quadrado").replace(/%/g," por cento ").replace(/[=]/g," igual a ").slice(0,1200)}
 type SpeechRequest={clip?:Clip;text?:string;token?:string};
 export function useVoice(){
  const player=useRef<HTMLAudioElement|null>(null),audioContext=useRef<AudioContext|null>(null),analyzer=useRef<AnalyserNode|null>(null),data=useRef<Uint8Array<ArrayBuffer>|null>(null),worker=useRef<Worker|null>(null),pending=useRef(0),objectUrl=useRef(""),controller=useRef<AbortController|null>(null),ready=useRef(false);
@@ -13,12 +13,24 @@ export function useVoice(){
   return player.current;
  }
  const unlock=()=>{const p=getPlayer();p.muted=false;p.volume=1;return p;};
- const stop=useCallback(()=>{pending.current++;controller.current?.abort();controller.current=null;player.current?.pause();if(worker.current&&!ready.current){worker.current.terminate();worker.current=null;}setPlaying(false);setLoading(false);setProgress(0)},[]);
+ const stop=useCallback(()=>{if((window as any).CDLanguage?.en)window.speechSynthesis?.cancel();pending.current++;controller.current?.abort();controller.current=null;player.current?.pause();if(worker.current&&!ready.current){worker.current.terminate();worker.current=null;}setPlaying(false);setLoading(false);setProgress(0)},[]);
  const level=useCallback(()=>{const a=analyzer.current,d=data.current;if(!a||!d)return player.current&&!player.current.paused?0.065:0;a.getByteTimeDomainData(d);let sum=0;for(const v of d)sum+=((v-128)/128)**2;return Math.sqrt(sum/d.length)},[]);
  const play=async(req:SpeechRequest,allowLocal:boolean)=>{
   stop();const current=pending.current,p=unlock();setMessage("");setProgress(0);
   if(objectUrl.current){URL.revokeObjectURL(objectUrl.current);objectUrl.current=""}
   const start=async(url:string)=>{if(current!==pending.current)return;p.src=url;p.muted=false;p.volume=1;try{await p.play()}catch{setMessage("Toque em ouvir novamente para permitir a reprodução.");setLoading(false)}};
+  if((window as any).CDLanguage?.en){
+   const synth=window.speechSynthesis;
+   if(!synth||typeof SpeechSynthesisUtterance==="undefined"){setMessage("English narration is not supported by this browser.");return}
+   const voice=synth.getVoices().find(v=>v.lang.toLowerCase().startsWith("en")&&v.localService);
+   if(!voice){setMessage("English device voice unavailable. Enable an English text-to-speech voice in your device settings.");return}
+   const line=req.text||(req.clip==="acerto"?"Well done! Let's understand why you got it right.":req.clip==="erro"?"That's okay. Let's work through it together.":"Hello! Let's learn one step at a time.");
+   const u=new SpeechSynthesisUtterance((window as any).CDLanguage.tr(line));u.lang=voice.lang;u.voice=voice;u.rate=.93;
+   u.onstart=()=>{if(current===pending.current)setPlaying(true)};
+   u.onend=()=>{if(current===pending.current){setPlaying(false);setProgress(1)}};
+   u.onerror=()=>{if(current===pending.current){setPlaying(false);setMessage("English narration could not play on this device.")}};
+   synth.speak(u);return;
+  }
   if(req.clip){await start(asset(req.clip+".mp3"));return}
   if(!req.text)return;
   const endpoint=window.CleverStudioConfig?.backendUrl;
@@ -35,6 +47,6 @@ export function useVoice(){
   };
   worker.current.postMessage({id:current,text:req.text});
  };
- useEffect(()=>()=>{pending.current++;controller.current?.abort();player.current?.pause();worker.current?.terminate();if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);void audioContext.current?.close().catch(()=>{})},[]);
+ useEffect(()=>()=>{if((window as any).CDLanguage?.en)window.speechSynthesis?.cancel();pending.current++;controller.current?.abort();player.current?.pause();worker.current?.terminate();if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);void audioContext.current?.close().catch(()=>{})},[]);
  return {playing,loading,message,progress,play,stop,level};
 }

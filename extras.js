@@ -138,7 +138,7 @@ function newsEntries(){
   const list=[...map.values(),...featureLog.map(x=>({...x,sections:[x.section],kind:"feature",source:"Clever Dolphin"}))];
   return list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
-function newsFullDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)?dateObj(d).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}):"Data não informada"}
+function newsFullDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)?dateObj(d).toLocaleDateString(window.CDLanguage?.lang||"pt-BR",{day:"numeric",month:"long",year:"numeric"}):"Data não informada"}
 function newsKey(e){let str=[e.date,e.title,e.desc].join("|"),h=2166136261;for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
 function newsUnread(list){const seen=state.newsSeen||{};return list.filter(x=>!seen[newsKey(x)]).length}
 function renderNews(){

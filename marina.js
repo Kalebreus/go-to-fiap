@@ -20,7 +20,7 @@ function marinaSaveMessage(q,a){
  if(a.lid)tutorLast=a.lid;
 }
 function marinaBoardFor(query,lid){
- const t=normLearn(query);
+ const t=normLearn(window.CDLanguage?.original(query)||query);
  const m=t.match(/(?:^|[^\d.,−\-])([0-9]{1,5})\s*\+\s*([0-9]{1,5})(?![\d.,])/);
  if(m&&lid==="mat-18"&&!/[+−\-×*÷/]\s*\d/.test(t.slice((m.index||0)+m[0].length))){
   const a=+m[1],b=+m[2],jump=Math.min((10-a%10)%10,b),mid=a+jump,rest=b-jump;
@@ -33,7 +33,7 @@ function marinaBoardFor(query,lid){
  if(lid==="log-1"&&/1\s*[,; ]\s*4\s*[,; ]\s*9\s*[,; ]\s*16\s*[,; ]\s*25/.test(t)){
   return {kind:"squares",title:"Números quadrados",steps:["Cada termo é o número da posição multiplicado por ele mesmo.","Os cinco primeiros termos são 1², 2², 3², 4² e 5².","O sexto tem 6 linhas e 6 colunas: 6 × 6 = 36."]};
  }
- const p=t.match(/(\d{1,3}(?:[.,]\d+)?)\s*%\s*de\s*(\d{1,8}(?:[.,]\d+)?)/);
+ const p=t.match(/(\d{1,3}(?:[.,]\d+)?)\s*%\s*(?:de|of)\s*(\d{1,8}(?:[.,]\d+)?)/);
  if(p&&lid==="mat-5"&&+p[1].replace(",",".")<=100){
   const rate=+p[1].replace(",","."),base=+p[2].replace(",",".");
   return {kind:"percent",title:"Entenda o percentual",rate,base,steps:["Porcentagem significa uma parte de 100.","Transforme "+marinaNum(rate)+"% em "+marinaNum(rate/100)+".","Multiplique "+marinaNum(base)+" × "+marinaNum(rate/100)+" = "+marinaNum(base*rate/100)+"."]};
@@ -41,7 +41,7 @@ function marinaBoardFor(query,lid){
  return null;
 }
 function marinaAnswer(query,chosen){
- const t=normLearn(query).trim(),last=marinaChat.at(-1)?.answer;
+ const t=normLearn(window.CDLanguage?.original(query)||query).trim(),last=marinaChat.at(-1)?.answer;
  if(/^(nao entendi|explique de novo|outra forma|mais facil|mais simples|outro exemplo|repita)[.!? ]*$/.test(t)&&last){
   if(last.board)return {...last,title:"Vamos por partes",body:last.board.steps.join("\n"),tip:"Avance uma etapa por vez na lousa. Quando dominar, tente uma questão.",transfer:""};
   if(marinaContext?.q&&last.lid===marinaContext.q.lid){
@@ -57,7 +57,7 @@ function marinaAnswer(query,chosen){
   const result=den/g===1?String(num/g):num/g+"/"+den/g;
   return {title:"Somando ou subtraindo frações",body:"Vamos encontrar um denominador comum. O menor múltiplo comum de "+b+" e "+d+" é "+den+". Reescreva as frações: "+a+"/"+b+" = "+left+"/"+den+" e "+c+"/"+d+" = "+right+"/"+den+". Agora "+(add?"some":"subtraia")+" os numeradores: "+left+" "+(add?"+":"−")+" "+right+" = "+num+". O resultado é "+num+"/"+den+(g>1?", que simplifica para "+result:"")+".",example:"1/2 + 1/4 = 2/4 + 1/4 = 3/4.",tip:"O denominador indica o tamanho das partes. Só some ou subtraia numeradores depois de igualar os denominadores.",lid:"mat-2"};
  }
- const p=t.match(/(\d{1,3}(?:[.,]\d+)?)\s*%\s*de\s*(\d{1,8}(?:[.,]\d+)?)/);
+ const p=t.match(/(\d{1,3}(?:[.,]\d+)?)\s*%\s*(?:de|of)\s*(\d{1,8}(?:[.,]\d+)?)/);
  if(p&&!/desconto|aumento|acrescimo|preco final/.test(t)){
   const rate=+p[1].replace(",","."),base=+p[2].replace(",",".");
   const ans={title:"Calculando uma porcentagem",body:marinaNum(rate)+"% equivale a "+marinaNum(rate)+"/100 = "+marinaNum(rate/100)+". Multiplique pelo valor: "+marinaNum(base)+" × "+marinaNum(rate/100)+" = "+marinaNum(rate/100*base)+".",example:"10% de 80 = 0,10 × 80 = 8.",lid:"mat-5"};
@@ -127,7 +127,7 @@ function marinaMic(){
  if(marinaListening){marinaStopMic();marinaStatus="Microfone interrompido.";marinaUpdateVoice();return}
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Recognition){marinaStatus="Este navegador não permite ditado. Você pode digitar a pergunta.";marinaUpdateVoice();return}
- marinaStopVoice();const r=new Recognition();r.lang="pt-BR";r.continuous=false;r.interimResults=false;
+ marinaStopVoice();const r=new Recognition();r.lang=window.CDLanguage?.en?"en-US":"pt-BR";r.continuous=false;r.interimResults=false;
  marinaRecognition=r;marinaListening=true;marinaStatus="";
  r.onresult=e=>{if(marinaRecognition!==r)return;const input=document.getElementById("marinaQuery");if(input){input.value=Array.from(e.results).map(x=>x[0].transcript).join(" ").slice(0,500);input.focus()}marinaStatus="Confira a transcrição e envie quando quiser.";marinaListening=false;marinaUpdateVoice()};
  r.onerror=e=>{if(marinaRecognition!==r)return;marinaStatus=e.error==="not-allowed"?"Permissão de microfone negada. Você pode digitar.":"Não consegui captar sua voz. Tente novamente ou digite.";marinaListening=false;marinaUpdateVoice()};

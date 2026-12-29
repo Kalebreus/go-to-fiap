@@ -1,4 +1,4 @@
-/* The Vite build emits the exact release and required studio dependencies. */
+/* The Vite build emits the exact release, bilingual packs and required studio dependencies. */
 importScripts("./studio-dist/offline-version.js");
 const SCOPE = self.registration.scope;
 const PREFIX = "clever-dolphin-offline-";

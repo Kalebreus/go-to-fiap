@@ -173,3 +173,6 @@ body.dark{--home-soft:#213c3d;--home-ink:#b7f5e1}
  .activity-feedback{padding:13px}
  .mission-quiz .journey-btn{min-height:48px}
 }
+
+/* Language selector, available from every screen. */
+.language-picker{margin-left:auto;display:flex;align-items:center;gap:5px;flex-shrink:0;font-size:12px}.language-picker select{font:inherit;font-weight:650;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 6px;min-height:30px;max-width:120px;cursor:pointer}.language-picker select:focus-visible{outline:2px solid var(--success);outline-offset:2px}#connectionLabel{min-width:0;overflow-wrap:anywhere}
