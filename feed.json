@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
+    {
+      "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
+      "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf#page=5",
+      "source": "FGV",
+      "date": "2026-12-29",
+      "type": "Material"
+    },
     {
       "title": "FGV CVM 2024 — questão 3: premissas implícitas",
       "desc": "Nível intermediário. Treine a identificação de pressupostos para avaliar argumentos. Abra a questão 3 da prova de Analista CVM, perfil 6 (Contabilidade Pública), manhã, tipo 1 branca, aplicada em 23/06/2024 pela FGV. Tente por 4 minutos. Pista: procure a crença que conecta a recomendação à expectativa de melhora. Resolução: alternativa C. A confiança na competência do dentista sustenta a expectativa de que o produto recomendado ajude; isso não garante o resultado. Erro comum: escolher uma informação relacionada ao tema, mas que não conecta premissa e conclusão. Gabarito definitivo, página 3: https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf#page=3 . Novo treino autoral: uma equipe recomenda atualizar um aplicativo e prevê menos falhas. Qual pressuposto liga as ideias? Pista: pense no efeito da atualização. Resolução: pressupõe-se que a atualização corrija causas relevantes das falhas. Se errar, revise premissa e conclusão; se acertar, proponha um contraexemplo que enfraqueça a previsão.",
@@ -259,6 +267,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
+      "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf#page=5",
+      "source": "FGV",
+      "date": "2026-12-29",
+      "id": "fgv-niteroi-2024-t1-q23",
+      "type": "Provas",
+      "s": "log"
+    },
     {
       "id": "fgv-cvm24-perfil6-t1-q3",
       "title": "FGV CVM 2024 — questão 3: premissas implícitas",
