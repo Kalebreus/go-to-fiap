@@ -2,6 +2,14 @@
   "updated": "2026-12-29",
   "items": [
     {
+      "title": "ENEM 2023 — questão 137: sistemas de equações e preços",
+      "desc": "Nível básico a intermediário. Treine a tradução de relações entre preços em equações, para resolver problemas com duas incógnitas. Abra a questão 137 do ENEM 2023, Inep, segundo dia, aplicação regular, caderno 8 rosa superampliado. Reserve 4 minutos. Pista: chame o preço unitário azul de a e o vermelho de v. Resolução: 18a + 9v = 32,40, portanto 2a + v = 3,60. A outra relação é a = 2v + 0,05. Substitua: 5v + 0,10 = 3,60, logo v = 0,70. A cartela vermelha custa 9 × 0,70 = R$ 6,30, alternativa B. Gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD8.pdf#page=1. Erro comum: responder o preço unitário em vez do preço da cartela. Se errar, revise equações e substituição; se acertar, resolva novamente com total de R$ 36,90. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD8_superampliada.pdf",
+      "source": "Inep — ENEM 2023",
+      "date": "2026-12-29",
+      "type": "Material"
+    },
+    {
       "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
       "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
       "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf#page=5",
@@ -267,6 +275,16 @@
     }
   ],
   "resources": [
+    {
+      "title": "ENEM 2023 — questão 137: sistemas de equações e preços",
+      "desc": "Nível básico a intermediário. Treine a tradução de relações entre preços em equações, para resolver problemas com duas incógnitas. Abra a questão 137 do ENEM 2023, Inep, segundo dia, aplicação regular, caderno 8 rosa superampliado. Reserve 4 minutos. Pista: chame o preço unitário azul de a e o vermelho de v. Resolução: 18a + 9v = 32,40, portanto 2a + v = 3,60. A outra relação é a = 2v + 0,05. Substitua: 5v + 0,10 = 3,60, logo v = 0,70. A cartela vermelha custa 9 × 0,70 = R$ 6,30, alternativa B. Gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD8.pdf#page=1. Erro comum: responder o preço unitário em vez do preço da cartela. Se errar, revise equações e substituição; se acertar, resolva novamente com total de R$ 36,90. Questão complementar, não oficial da FIAP.",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD8_superampliada.pdf",
+      "source": "Inep — ENEM 2023",
+      "date": "2026-12-29",
+      "id": "enem-2023-cd8-q137",
+      "type": "Provas",
+      "s": "mat"
+    },
     {
       "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
       "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
