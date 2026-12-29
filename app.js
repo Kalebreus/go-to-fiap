@@ -117,7 +117,7 @@ async function getFeed(manual=false,force=false){
    if(!r.ok)throw Error("Feed indisponível");
    const data=await r.json();if(!Array.isArray(data.items)||!Array.isArray(data.resources))throw Error("Feed inválido");
    if(generation!==feedGeneration)return;
-   changed=JSON.stringify(feed)!==JSON.stringify(data);feed=data;
+   changed=JSON.stringify(feed)!==JSON.stringify(data);feed=data;window.CDLanguage?.registerFeed(data);
    success=networkAvailable()&&r.headers.get("X-Clever-Offline")!=="1";
  }catch{}finally{
    clearTimeout(timeout);

@@ -52,6 +52,7 @@ const patterns=[
 [/^Transforme (.+)% em (.+)\.$/,"Convert $1% to $2."],
 [/^Multiplique (.+) × (.+) = (.+)\.$/,"Multiply $1 × $2 = $3."],
 [/^Sua resposta: (.+)$/,(m,s)=>"Your answer: "+tr(s)],
+[/^Veja este erro comum: (.+)$/,(m,s)=>"Watch for this common mistake: "+tr(s)],
 [/^Você marcou: (.+)$/,(m,s)=>"You chose: "+tr(s)],
 [/^Resposta correta: (.+)$/,(m,s)=>"Correct answer: "+tr(s)],
 [/^Conceito: (.+)$/,(m,s)=>"Concept: "+tr(s)],
@@ -77,7 +78,7 @@ function tr(v){
   }
  }
  if(result===undefined)return input;
- return input.replace(s,result);
+ return input.replace(s,()=>result);
 }
 function original(v){if(!en)return v;const s=String(v||"").trim();return Object.keys(dict).find(k=>dict[k]===s)||v}
 const selector=document.getElementById("languageSelect");
@@ -86,7 +87,8 @@ if(selector){
  selector.addEventListener("change",()=>{const next=selector.value;try{localStorage.setItem(key,next)}catch{};const u=new URL(location.href);u.searchParams.set("lang",next);location.assign(u.href)});
 }
 function matchText(s){return String(s||"")+" "+tr(s)}
-window.CDLanguage={lang,en,tr,original,matchText};
+function registerFeed(feed){if(!en)return;for(const r of [...(feed?.items||[]),...(feed?.resources||[])])for(const k of ["title","desc"]){if(typeof r[k]==="string"&&typeof r[k+"_en"]==="string"&&r[k+"_en"].trim())dict[r[k].trim()]=r[k+"_en"].trim()}}
+window.CDLanguage={lang,en,tr,original,matchText,registerFeed};
 if(!en)return;
 const attrs=["placeholder","title","aria-label","alt"];
 const skip="script,style,noscript,textarea,input,[contenteditable],.tutor-user,.marina-user,.ms-chat-user,[data-no-translate]";

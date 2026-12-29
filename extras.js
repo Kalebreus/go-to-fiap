@@ -14,6 +14,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"bilingual-2026-12-29",date:"2026-12-29",title:"Idioma inglês e português",desc:"Interface, aulas, questões e materiais disponíveis em dois idiomas. A escolha é salva sem alterar o progresso.",route:"#inicio",section:"Plataforma"},
   {id:"math-mastery-2026-12-29",date:"2026-12-29",title:"Matemática do zero ao avançado",desc:"Trilha com 51 missões de matemática, explicações guiadas e exemplos passo a passo, do ensino fundamental à introdução universitária. Aprofundamento opcional separado dos simulados FIAP.",route:"#primeiros-passos",section:"Plataforma"},
   {id:"guided-flow-2026-12-29",date:"2026-12-29",title:"Nova jornada de estudo",desc:"Uma atividade por vez, botão Próxima atividade, registro imediato de respostas e aulas concluídas, retomada da sessão e início com navegação simplificada.",route:"#pratica",section:"Plataforma"},
   {id:"resume-sync-2026-12-29",date:"2026-12-29",title:"Estudos sem perder o progresso",desc:"Reconexão automática, recuperação de sessão, backup local e evolução por respostas e dias de estudo. A atualização do Radar e da Biblioteca Viva ocorre quando a internet retorna.",route:"#progresso",section:"Plataforma"},
