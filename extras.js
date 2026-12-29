@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"guided-flow-2026-12-29",date:"2026-12-29",title:"Nova jornada de estudo",desc:"Uma atividade por vez, botão Próxima atividade, registro imediato de respostas e aulas concluídas, retomada da sessão e início com navegação simplificada.",route:"#pratica",section:"Plataforma"},
   {id:"resume-sync-2026-12-29",date:"2026-12-29",title:"Estudos sem perder o progresso",desc:"Reconexão automática, recuperação de sessão, backup local e evolução por respostas e dias de estudo. A atualização do Radar e da Biblioteca Viva ocorre quando a internet retorna.",route:"#progresso",section:"Plataforma"},
   {id:"marina-2026-12-28",date:"2026-12-28",title:"Sala da Marina",desc:"Professora virtual original com voz e ditado quando disponíveis, lousa interativa, explicações do acervo e exercícios conectados ao desempenho e à revisão espaçada.",route:"#professor",section:"Plataforma"},
   {id:"adaptive-2026-12-27",date:"2026-12-27",title:"Aprendizagem personalizada e visual",desc:"Novo diagnóstico de 15 questões, plano adaptativo, revisão espaçada por tópico, professor virtual local e cinco experiências visuais. Duas aulas de cálculo mental foram adicionadas à trilha.",route:"#meu-plano",section:"Plataforma"},
@@ -39,7 +40,7 @@ function journeyButton(label,action,cls="journey-btn",disabled=false){return '<b
 function renderJourney(){
   const id=location.hash.split("/")[1], j=journeySummary();
   if(id&&journeyUnlocked(id))return renderMission(id);
-  mission=null;
+  // Keep a paused mission available when returning to the map.
   const completed=Math.round(j.done/journeyIds.length*100);
   return '<div class="journey-head"><div><span class="journey-kicker">APRENDER SEM PRESSA</span><h1>Sua jornada começa aqui.</h1><p>Uma pequena vitória por vez. Aprenda o essencial para a FIAP com missões de poucos minutos, no seu ritmo.</p>'+
     journeyLink(j.next?"Começar próxima missão":"Revisar primeira missão","#primeiros-passos/"+(j.next||journeyIds[0]))+
@@ -68,8 +69,8 @@ function renderMission(id){
   }
   const q=m.questions[m.index],p=Math.round(m.index/total*100),ok=m.checked&&m.choice===q.c;
   return body+'<div class="mission-screen '+g.color+' mission-quiz"><div class="mission-qtop"><span>Questão '+(m.index+1)+' de '+total+'</span><span>✓ '+m.index+' dominadas</span></div><div class="journey-progress" role="progressbar" aria-label="Questões dominadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><i style="width:'+p+'%"></i></div><h1>'+safe(q.q)+'</h1><div class="mission-options">'+q.a.map((answer,i)=>'<button type="button" class="mission-option '+(m.checked?(i===q.c?'correct':i===m.choice?'incorrect':''):i===m.choice?'chosen':'')+'" data-action="journeyChoose:'+i+'" aria-pressed="'+(i===m.choice)+'" '+(m.checked?'disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+safe(answer)+'</button>').join("")+'</div>'+
-    (!m.checked?'<details class="mission-hint"><summary>Preciso de uma pista</summary><p>'+safe(l.body)+'</p><p>'+safe(l.ex)+'</p></details>':mentorPanel(q,m.choice))+
-    (m.checked?journeyButton(ok?(m.index===total-1?"Concluir missão":"Continuar"):"Tentar novamente",ok?"journeyNext":"journeyRetry"):journeyButton("Conferir resposta","journeyCheck","journey-btn",m.choice===null))+'</div>';
+    (!m.checked?'<details class="mission-hint"><summary>Preciso de uma pista</summary><p>'+safe(l.body)+'</p><p>'+safe(l.ex)+'</p></details>':compactFeedback(q,m.choice)+savedLabel(ok&&m.index===total-1?"Missão concluída":"Resposta registrada"))+
+    (m.checked?journeyButton(ok?(m.index===total-1?"Próxima atividade →":"Próxima atividade →"):"Tentar novamente",ok?"journeyNext":"journeyRetry"):journeyButton("Conferir resposta","journeyCheck","journey-btn",m.choice===null))+'</div>';
 }
 function journeyAction(act,p){
   const m=mission;
@@ -77,13 +78,18 @@ function journeyAction(act,p){
   if(act==="journeyStart"&&m.phase==="learn"){m.phase="quiz";render();return}
   if(m.phase!=="quiz")return;
   const q=m.questions[m.index];
+  function registerMission(){
+    if(m.completedAt)return;
+    const j=journeyData();m.completedAt=Date.now();m.earned=!j.completed[m.id];j.completed[m.id]??=m.completedAt;j.days[dateKey()]=true;state.done[m.id]??=m.completedAt;const spent=Math.max(1,Math.round((m.completedAt-m.start)/60000));state.study[dateKey()]=(state.study[dateKey()]||0)+spent;state.history.unshift({title:lessons.find(x=>x.id===m.id).t,mode:"journey",good:m.questions.length,total:m.questions.length,date:dateKey(),spent});state.history=state.history.slice(0,100);
+  }
   if(act==="journeyChoose"&&!m.checked&&Number.isInteger(Number(p))&&Number(p)>=0&&Number(p)<q.a.length){m.choice=Number(p);render()}
-  if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey",false);if(m.choice!==q.c)m.errors++;persist();render()}
+  if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey",false);if(m.choice!==q.c)m.errors++;else if(m.index===m.questions.length-1)registerMission();persist();render();focusQuestion(".activity-feedback")}
   if(act==="journeyRetry"&&m.checked&&m.choice!==q.c){m.choice=null;m.checked=false;render()}
   if(act==="journeyNext"&&m.checked&&m.choice===q.c){
     if(m.index+1<m.questions.length){m.index++;m.choice=null;m.checked=false}
-    else{const j=journeyData();m.earned=!j.completed[m.id];j.completed[m.id]??=Date.now();j.days[dateKey()]=true;state.done[m.id]??=Date.now();state.study[dateKey()]=(state.study[dateKey()]||0)+Math.max(1,Math.round((Date.now()-m.start)/60000));state.history.unshift({title:lessons.find(x=>x.id===m.id).t,mode:"journey",good:m.questions.length,total:m.questions.length,date:dateKey(),spent:Math.max(1,Math.round((Date.now()-m.start)/60000))});state.history=state.history.slice(0,100);m.phase="done";persist();setToast(m.earned?"Missão concluída. +20 XP!":"Revisão concluída!")}
-    render()
+    else{registerMission();m.phase="done";persist();setToast(m.earned?"Missão concluída. +20 XP!":"Revisão concluída!");const next=journeyIds[journeyIds.indexOf(m.id)+1];if(next){go("primeiros-passos/"+next);return}}
+    
+    persist();render();focusQuestion(".mission-quiz h1")
   }
 }
 function newsEntries(){

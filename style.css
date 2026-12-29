@@ -113,3 +113,63 @@ body.dark{--home-soft:#213c3d;--home-ink:#b7f5e1}
 @media(max-width:850px){.connection-status{padding:5px 15px;min-height:29px;font-size:11px}}
 @media(max-width:530px){.resume-session{padding:12px;gap:8px}.resume-session .btn{padding:10px;font-size:12px}.evolution-totals>div{padding:8px}.evolution-totals b{font-size:20px}.evolution-totals small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.connection-dot{animation:none!important}}
+
+/* Guided study — preserve the existing visual identity with less competing UI. */
+.nav-group{border-top:1px solid #ffffff16;margin-top:16px;padding-top:8px}
+.nav-group summary{font-size:13px;color:var(--navText);font-weight:700;cursor:pointer;padding:11px 12px;min-height:44px}
+.nav-group[open] summary{color:#fff}
+.nav-group nav{padding-top:4px}
+.home-section>h2{font-size:1.12rem;margin:0 0 10px}
+.simple-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-tools,.activity-details{margin-top:16px}
+.home-tools>summary,.activity-details>summary{cursor:pointer;font-weight:700;color:var(--txt);padding:12px 0;line-height:1.45}
+.home-tools>summary{font-size:1rem}
+.home-tools .home-catalog{margin-top:14px}
+.home-tools .home-category{margin-bottom:10px}
+.primary-study-grid{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.primary-study-grid .home-tile{min-height:76px}
+.activity-head{gap:12px}
+.activity-progress{max-width:800px;margin:0 auto 15px;padding:0 3px}
+.activity-progress .track{margin-top:9px}
+.activity-layout,.activity-result{max-width:800px;margin:0 auto}
+.activity-layout .qbox{min-width:0}
+.activity-layout .qbox h2,.mission-quiz h1{scroll-margin-top:85px;overflow-wrap:anywhere}
+.activity-feedback{margin-top:18px;padding:16px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--success);border-radius:12px;scroll-margin-top:80px;line-height:1.6}
+.activity-feedback.is-error{border-left-color:var(--danger)}
+.activity-feedback strong{color:var(--success);display:block;margin-bottom:8px;font-size:1.06rem}
+.activity-feedback.is-error strong{color:var(--danger)}
+.activity-feedback p{margin:7px 0;font-size:0.93rem}
+.activity-details .mentor-panel{margin-top:8px}
+.activity-saved{font-size:0.82rem;color:var(--success);line-height:1.55;margin:14px 0 9px}
+.activity-saved span:first-child{font-weight:800}
+.activity-saved .save-warning,.save-warning{color:var(--danger)}
+.activity-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.activity-next .primary{min-height:48px}
+.activity-next .outline{min-height:44px}
+.activity-result>.result-score{margin-bottom:10px}
+.activity-result>p{margin:9px 0}
+.activity-result-question{padding:15px 0;border-top:1px solid var(--line)}
+.activity-start{max-width:800px;margin:14px auto}
+.activity-start p{margin:10px 0 16px}
+.activity-custom{padding-top:8px}
+.activity-lesson-state{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:14px}
+.activity-lesson-state .activity-details{margin:5px 0 0}
+.activity-lesson-state .activity-saved{margin:0}
+@media(max-width:650px){
+ .simple-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .simple-metrics .home-metric{min-width:0;display:block;padding:10px 8px}
+ .simple-metrics .metric-icon{display:none}
+ .simple-metrics .home-metric small{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+ .simple-metrics .home-metric b{font-size:19px}
+ .primary-study-grid .home-tile{min-height:88px;display:flex;align-items:center;gap:8px}
+ .primary-study-grid .home-tile-arrow{display:none}
+ .primary-study-grid .home-tile-copy{min-width:0}
+ .primary-study-grid .home-tile-icon{flex-shrink:0}
+ .activity-head h1{font-size:1.4rem}
+ .activity-head .btn{font-size:.8rem;min-height:42px}
+ .activity-layout .qbox{padding:17px 14px}
+ .activity-next{flex-direction:column;align-items:stretch}
+ .activity-next .btn{width:100%;justify-content:center}
+ .activity-feedback{padding:13px}
+ .mission-quiz .journey-btn{min-height:48px}
+}
