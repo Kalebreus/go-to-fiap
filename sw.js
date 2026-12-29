@@ -118,3 +118,5 @@ self.addEventListener("fetch",event=>{
 
 
 /* Guided activity flow release: 2026-12-29. */
+
+/* Expanded guided mathematics curriculum release: 2026-12-29. */

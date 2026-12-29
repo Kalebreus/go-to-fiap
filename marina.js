@@ -146,7 +146,7 @@ function marinaOpenContext(q,choice){
 function marinaStartExercise(){
  marinaStopVoice();marinaStopMic();
  const previous=marinaExercise,previousOk=previous?.choice===previous?.q.c, lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid);
- let bank=allQuestions(),pool;
+ let bank=allQuestions().filter(q=>!q.enrichment||l?.enrichment||previous?.q.enrichment),pool;
  if(previous&&previous.choice!==null){
   let s=previous.q.s,n=previousOk?Math.min(previous.q.n+1,learnProfile(s).level):Math.max(1,previous.q.n-1);
   pool=bank.filter(q=>q.s===s&&q.n===n&&!marinaUsed.has(q.id));
@@ -219,7 +219,7 @@ window.CleverMarinaBridge={
  },
  practice(){
   const previous=marinaExercise;if(previous&&previous.choice===null)return previous;
-  const lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid),bank=allQuestions();let pool;
+  const lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid),bank=allQuestions().filter(q=>!q.enrichment||l?.enrichment||previous?.q.enrichment);let pool;
   if(previous){
    const s=previous.q.s,ok=previous.choice===previous.q.c,n=ok?Math.min(previous.q.n+1,learnProfile(s).level):Math.max(1,previous.q.n-1);
    pool=bank.filter(q=>q.s===s&&q.n===n&&!marinaUsed.has(q.id));
