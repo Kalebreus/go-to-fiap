@@ -24,7 +24,7 @@ function BoardPanel({board}:{board:Board}){
 }
 function Reply({a,onSpeak,board}:{a:Answer;onSpeak:()=>void;board:()=>void}){return <article className="ms-reply"><div className="ms-reply-by"><span>M</span> Marina</div><h3>{a.title}</h3><p>{a.body}</p>{a.example&&<div className="ms-example"><strong>Exemplo</strong><p>{a.example}</p></div>}{a.tip&&<p><b>Atenção.</b> {a.tip}</p>}{a.transfer&&<p className="ms-transfer">{a.transfer}</p>}<div className="ms-reply-actions"><button className="ms-soft" onClick={onSpeak}><Volume2 size={16}/> Ouvir</button>{a.board&&<button className="ms-soft" onClick={board}><Grid2X2 size={16}/> Lousa</button>}{a.lid&&<a className="ms-soft" href={"#aula/"+a.lid}>Abrir aula <ArrowRight size={14}/></a>}</div></article>}
 function Studio(){
- const [snapshot,setSnapshot]=useState<Snapshot>(initial),[mode,setMode]=useState<Mode>(()=>initial().messages.length?"chat":"room"),[draft,setDraft]=useState(""),[expanded,setExpanded]=useState(false),[selectedBoard,setSelectedBoard]=useState<Board|null>(null),[line,setLine]=useState(introText),[auto,setAuto]=usePreference("clever.studio.auto",true),[local,setLocal]=usePreference("clever.studio.local",false),[reduced,setReduced]=usePreference("clever.studio.reduced",window.matchMedia("(prefers-reduced-motion: reduce)").matches),[email,setEmail]=useState(""),[password,setPassword]=useState("");
+ const [snapshot,setSnapshot]=useState<Snapshot>(initial),[mode,setMode]=useState<Mode>(()=>initial().exercise?"practice":initial().messages.length?"chat":"room"),[draft,setDraft]=useState(""),[expanded,setExpanded]=useState(false),[selectedBoard,setSelectedBoard]=useState<Board|null>(null),[line,setLine]=useState(introText),[auto,setAuto]=usePreference("clever.studio.auto",true),[local,setLocal]=usePreference("clever.studio.local",false),[reduced,setReduced]=usePreference("clever.studio.reduced",window.matchMedia("(prefers-reduced-motion: reduce)").matches),[email,setEmail]=useState(""),[password,setPassword]=useState("");
  const voice=useVoice(),account=useAccount(),chatEnd=useRef<HTMLDivElement>(null),alive=useRef(true);
  const token=()=>account.user?.getIdToken()||Promise.resolve(undefined);
  function sync(){setSnapshot(bridge().snapshot())}
@@ -61,3 +61,4 @@ function Studio(){
 let root:Root|null=null,container:HTMLElement|null=null;
 window.CleverMarinaUI={mount(el){if(container===el&&root)return;this.unmount();container=el;document.body.appendChild(el);root=createRoot(el);root.render(<Studio/>)},unmount(){if(root)root.unmount();if(container?.parentElement===document.body)container.remove();root=null;container=null}};
 const el=document.getElementById("marina-react-root");if(el)window.CleverMarinaUI.mount(el);
+

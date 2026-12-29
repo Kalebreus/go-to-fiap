@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"resume-sync-2026-12-29",date:"2026-12-29",title:"Estudos sem perder o progresso",desc:"Reconexão automática, recuperação de sessão, backup local e evolução por respostas e dias de estudo. A atualização do Radar e da Biblioteca Viva ocorre quando a internet retorna.",route:"#progresso",section:"Plataforma"},
   {id:"marina-2026-12-28",date:"2026-12-28",title:"Sala da Marina",desc:"Professora virtual original com voz e ditado quando disponíveis, lousa interativa, explicações do acervo e exercícios conectados ao desempenho e à revisão espaçada.",route:"#professor",section:"Plataforma"},
   {id:"adaptive-2026-12-27",date:"2026-12-27",title:"Aprendizagem personalizada e visual",desc:"Novo diagnóstico de 15 questões, plano adaptativo, revisão espaçada por tópico, professor virtual local e cinco experiências visuais. Duas aulas de cálculo mental foram adicionadas à trilha.",route:"#meu-plano",section:"Plataforma"},
   {id:"identidade-2026-12-27",date:"2026-12-27",title:"Identidade Clever Dolphin",desc:"Radar renomeado e mensagem inicial dedicada à aprendizagem com compreensão, mentoria comentada e revisão de dificuldades. A plataforma continua independente da FIAP.",route:"#radar",section:"Plataforma"},
@@ -77,7 +78,7 @@ function journeyAction(act,p){
   if(m.phase!=="quiz")return;
   const q=m.questions[m.index];
   if(act==="journeyChoose"&&!m.checked&&Number.isInteger(Number(p))&&Number(p)>=0&&Number(p)<q.a.length){m.choice=Number(p);render()}
-  if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey");if(m.choice!==q.c)m.errors++;render()}
+  if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey",false);if(m.choice!==q.c)m.errors++;persist();render()}
   if(act==="journeyRetry"&&m.checked&&m.choice!==q.c){m.choice=null;m.checked=false;render()}
   if(act==="journeyNext"&&m.checked&&m.choice===q.c){
     if(m.index+1<m.questions.length){m.index++;m.choice=null;m.checked=false}
@@ -116,3 +117,4 @@ function newsAction(act,p){
   if(act==="newsSeen"){state.newsSeen??={};newsEntries().forEach(e=>state.newsSeen[newsKey(e)]=true);persist();setToast("Atualizações marcadas como vistas.");render()}
 }
 document.addEventListener("change",e=>{if(e.target.id==="newsDate"){newsDay=e.target.value;render()}});
+

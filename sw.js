@@ -10,9 +10,14 @@ const feedURL = abs("feed.json");
 const pageURL = abs("index.html");
 const total=URLS.length+1;
 async function validateFeed(res){if(!res.ok)throw Error("Radar indisponível");const data=await res.clone().json();if(!Array.isArray(data.items)||!Array.isArray(data.resources))throw Error("Curadoria inválida");return data;}
+async function refreshFeedNetwork(){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{const res=await fetch(feedURL,{cache:"no-store",signal:c.signal});await validateFeed(res);await (await caches.open(DATA)).put(feedURL,res);}
+ finally{clearTimeout(timer)}
+}
 async function saveFeed(){
  const cache=await caches.open(DATA);
- try{const res=await fetch(feedURL,{cache:"no-store"});await validateFeed(res);await cache.put(feedURL,res);}
+ try{await refreshFeedNetwork();}
  catch(e){const saved=await cache.match(feedURL);if(!saved)throw e;await validateFeed(saved);}
 }
 
@@ -39,6 +44,10 @@ self.addEventListener("install", event => event.waitUntil((async()=>{
   await notify({type:"CD_DOWNLOAD",done:total,total});
   await notify({type:"CD_DOWNLOAD_DONE"});
 })()));
+// Android Chrome may run this once after network returns even if the page has been suspended.
+self.addEventListener("sync",event=>{
+  if(event.tag==="clever-feed-sync")event.waitUntil((async()=>{await refreshFeedNetwork();await notify({type:"CD_FEED_SYNCED"})})());
+});
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
   for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);
   await self.clients.claim();
@@ -105,4 +114,5 @@ self.addEventListener("fetch",event=>{
     return fetch(req);
   })());
 });
+
 

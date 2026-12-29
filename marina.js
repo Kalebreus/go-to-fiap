@@ -160,8 +160,8 @@ function marinaStartExercise(){
 }
 function marinaChoose(i){
  const ex=marinaExercise;if(!ex||ex.choice!==null||!Number.isInteger(i)||i<0||i>=ex.q.a.length)return;
- const ok=record(ex.q,i,"marina");ex.choice=i;marinaMood=ok?"happy":"idle";
- marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));render();marinaScroll();
+ const ok=record(ex.q,i,"marina",false);ex.choice=i;marinaMood=ok?"happy":"idle";
+ marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));persist();render();marinaScroll();
  document.getElementById("marinaFeedback")?.focus({preventScroll:true});if(marinaAutoVoice)marinaSpeak(marinaChat.at(-1).answer);
 }
 function marinaBoardHtml(board){
@@ -215,7 +215,7 @@ window.CleverMarinaBridge={
  },
  ask(query,topic=""){
   const q=String(query||"").trim().slice(0,500);if(!q)return null;
-  marinaExercise=null;marinaSaveMessage(q,marinaAnswer(q,topic));return marinaChat.at(-1);
+  marinaExercise=null;marinaSaveMessage(q,marinaAnswer(q,topic));if(typeof saveSession==="function")saveSession();return marinaChat.at(-1);
  },
  practice(){
   const previous=marinaExercise;if(previous&&previous.choice===null)return previous;
@@ -227,11 +227,12 @@ window.CleverMarinaBridge={
   }else if(l)pool=bank.filter(q=>q.lid===l.id&&!marinaUsed.has(q.id));
   if(!pool?.length)pool=learnAdaptiveBank(l?.s||"todos",10).filter(q=>!marinaUsed.has(q.id));
   if(!pool.length){marinaUsed.clear();pool=learnAdaptiveBank(l?.s||"todos",10)}
-  if(!pool[0])return null;marinaUsed.add(pool[0].id);marinaExercise={q:pool[0],choice:null};return marinaExercise;
+  if(!pool[0])return null;marinaUsed.add(pool[0].id);marinaExercise={q:pool[0],choice:null};if(typeof saveSession==="function")saveSession();return marinaExercise;
  },
  choose(i){
   const ex=marinaExercise;if(!ex||ex.choice!==null||!Number.isInteger(i)||i<0||i>=ex.q.a.length)return null;
-  const ok=record(ex.q,i,"marina");ex.choice=i;marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));
+  const ok=record(ex.q,i,"marina",false);ex.choice=i;marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));persist();
   return {exercise:ex,message:marinaChat.at(-1),ok};
  }
 };
+
