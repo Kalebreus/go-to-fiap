@@ -10,6 +10,13 @@ document.documentElement.lang=lang;
 const en=lang==="en";
 const exact=s=>Object.prototype.hasOwnProperty.call(dict,s)?dict[s]:undefined;
 const patterns=[
+[/^(\d+) tópicos para revisar hoje$/,"$1 topics to review today"],
+[/^(\d+) questões · (\d+) min$/,"$1 questions · $2 min"],
+[/^(\d+)\/(\d+) critérios$/,"$1/$2 criteria"],
+[/^Última curadoria: (.+)$/,"Last curated: $1"],
+[/^Sua jornada de (.+)$/,(m,s)=>"Your "+tr(s)+" journey"],
+[/^Seu desempenho em (.+)$/,(m,s)=>"Your performance in "+tr(s)],
+[/^(\d+)\/(\d+) missões escolares concluídas$/,"$1/$2 school-level missions completed"],
 [/^(\d+) aulas para a próxima etapa\.$/,"$1 lessons until the next stage."],
 [/^(\d+) aulas$/,"$1 lessons"],
 [/^(\d+)\/(\d+) concluídas$/,"$1/$2 completed"],

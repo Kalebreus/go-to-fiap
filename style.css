@@ -261,3 +261,15 @@ body.dark{--home-soft:#213c3d;--home-ink:#b7f5e1}
 }
 @media(prefers-reduced-motion:reduce){.guided-path-card:hover{transform:none}}
 @media(max-width:850px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding-left:3px;padding-right:3px}.mobile-nav a,.mobile-nav button{padding-left:1px;padding-right:1px}.mobile-nav b{font-size:clamp(9px,2.7vw,11px);letter-spacing:-.15px}}
+
+/* Each view has its own scope and a short, scannable reading rhythm. */
+.short-copy{display:grid;gap:.6rem;min-width:0}.short-copy p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.short-list{padding-inline-start:1.25rem;display:grid;gap:.4rem;line-height:1.5}
+.section-scope{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:16px}
+.section-scope>span{font-weight:700}.section-scope select{width:auto;flex:1;min-width:min(100%,185px)}
+.home-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-mode-switch a{min-width:0}.resource-details{margin:.5rem 0}
+@media(max-width:550px){.home-mode-switch{grid-template-columns:1fr}.section-scope{gap:.5rem}}
+.profile-section .profile-stage-progress{border-color:var(--line);padding-top:8px}
+.profile-section .profile-stage-progress .track{background:var(--line)}
+.profile-section .profile-stage-progress p,.profile-section .profile-stage-progress .profile-card-row>span{color:var(--muted)}

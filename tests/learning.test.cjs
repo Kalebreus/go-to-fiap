@@ -78,7 +78,8 @@ for(const s of js('subjects.map(s=>s.id)')){
  const code=JSON.stringify(s);
  run('location.hash="#trilhas/"+'+code+';render()');
  assert.equal(run('selectedSubject()'),s);
- assert.match(run('main.innerHTML'),new RegExp('#primeiros-passos/'+s));
+ assert.match(run('main.innerHTML'),/#aula\//);
+ assert.doesNotMatch(run('main.innerHTML'),/#primeiros-passos\//);
  assert.equal(run('journeyPathIds('+code+').every(id=>journeyPathOf(id)==='+code+')'),true);
  assert.equal(run('journeyPathIds('+code+').length===subjInfo('+code+').length'),true);
  run('location.hash="#primeiros-passos/"+'+code+';render()');
@@ -92,7 +93,7 @@ for(const s of js('subjects.map(s=>s.id)')){
  run('quiz=null;location.hash="#pratica/"+'+code+';startPractice({s:'+code+',size:5})');
  assert.equal(run('quiz.questions.every(q=>q.s==='+code+')'),true);
  run('quiz=null;location.hash="#progresso/"+'+code+';render()');
- assert.match(run('main.innerHTML'),new RegExp('#trilhas/'+s));
+ assert.match(run('main.innerHTML'),/data-section-scope="progresso"/);
 }
 run('state=emptyState();mission=null;quiz=null;location.hash="#primeiros-passos/nat-1";render();journeyAction("journeyStart");');
 const n=run('mission.questions.length');
@@ -115,13 +116,13 @@ assert.equal(JSON.parse(storage["foco-fiap-v1"]).selectedSubject,"nat");
 assert.equal(run('examTranslations["Ver evolução da matéria"]'),"View subject progress");
 run('for(const l of subjInfo("nat"))state.done[l.id]=Date.now()');
 assert.equal(run('nextActivityLesson("nat-8")'),null);
-assert.match(run('nextActivityLink("nat-8")'),/#progresso\/nat/);
+assert.match(run('nextActivityLink("nat-8")'),/#trilhas\/nat/);
 assert.equal(run('journeyNextId("nat-8")'),undefined);
 console.log("PASS: all seven subject paths, recommended and customized quizzes, subject progress isolation, next activity and persisted subject selection.");
 
 // Profile data stays separate from learning data; subject summaries use real attempts.
 run('state=emptyState();quiz=null;mission=null;location.hash="#perfil";render()');
-assert.match(run("main.innerHTML"),/Meu perfil/);
+assert.match(run("main.innerHTML"),/Quem é você/);
 assert.match(run("main.innerHTML"),/Iniciante/);
 assert.equal(run('profileLearningSummary().strong.length'),0);
 assert.equal(run('profileLearningSummary().per.length'),7);
@@ -184,7 +185,8 @@ run('trailQuery="";trailLevel=3;');
 assert(run('catalogLessons(null).every(l=>l.n===3)'));
 run('trailLevel=0;location.hash="#trilhas/nat";render()');
 assert(run('catalogLessons(catalogSubject()).every(l=>l.s==="nat")'));
-assert.match(run('main.innerHTML'),/#progresso\/nat/);
+assert.match(run('main.innerHTML'),/catalog-subject-summary/);
+assert.doesNotMatch(run('main.innerHTML'),/#progresso\/nat/);
 const catalog=run('main.innerHTML');
 run('location.hash="#primeiros-passos";render()');
 const guided=run('main.innerHTML');
@@ -212,3 +214,26 @@ assert.equal(run('examTranslations["Encontre sua aula"]'),"Find a lesson");
 assert.equal(run('examTranslations["Escolha sua jornada"]'),"Choose your journey");
 assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/data-route="primeiros-passos"><span aria-hidden="true">✦<\/span><b>Do zero/);
 console.log("PASS: open bilingual catalog, free access to lessons, search and level filtering, isolated guided entry and lock sequence, shared subject progress, mobile navigation.");
+
+run('state=emptyState();quiz=null;mission=null;location.hash="#pratica/nat";startPractice({s:"nat",size:5});location.hash="#pratica/ativa";render()');
+assert.match(run('main.innerHTML'),/Resolva a questão/);
+const practiceSession=run('JSON.stringify(quiz)');
+run('location.hash="#simulados/ativo";render()');
+assert.match(run('main.innerHTML'),/Nenhum simulado em andamento/);
+assert.equal(run('JSON.stringify(quiz)'),practiceSession);
+run('quiz=null;goalExamStart(20,40);location.hash="#simulados/ativo";render()');
+assert.match(run('main.innerHTML'),/Tempo restante/);
+const examSession=run('JSON.stringify(quiz)');
+run('location.hash="#pratica/ativa";render()');
+assert.match(run('main.innerHTML'),/Nenhum treino em andamento/);
+assert.equal(run('JSON.stringify(quiz)'),examSession);
+run('quiz=null;mission=null;');
+for(const route of js('Object.keys(names).filter(r=>r!=="aula")')){
+ run('location.hash="#'+route+'";render()');
+ assert(run('main.innerHTML').length>100,route);
+}
+for(const id of js('lessons.map(l=>l.id)')){
+ run('location.hash="#aula/'+id+'";render()');
+ assert.match(run('main.innerHTML'),/lesson-header/,id);
+}
+console.log("PASS: practice/exam mode isolation, all primary routes and all 92 lessons render.");
