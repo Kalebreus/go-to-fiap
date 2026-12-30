@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Frações — reservatório de água",
+      "title_en": "Fractions — water tank",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: um reservatório contém 3/8 de sua capacidade. Você acrescenta 2/8 da capacidade. Que fração está preenchida? Tente por 2 minutos. Pista: as partes têm o mesmo tamanho. Resolução: 3/8 + 2/8 = 5/8. Erro comum: somar os denominadores. Se errar, desenhe oito partes iguais e pinte cinco; se acertar, descubra quanto falta para encher. Revise frações no material gratuito da Khan Academy.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: a water tank contains 3/8 of its capacity. You add 2/8 of its capacity. What fraction is filled? Try for 2 minutes. Hint: the parts are the same size. Solution: 3/8 + 2/8 = 5/8. Common mistake: adding the denominators. If incorrect, draw eight equal parts and shade five; if correct, find how much remains to fill the tank. Review fractions using the free Khan Academy material.",
+      "url": "https://pt.khanacademy.org/math/arithmetic-home/arith-review-fractions",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Fotossíntese — luz e investigação científica",
       "title_en": "Photosynthesis — light and scientific investigation",
       "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: duas mudas semelhantes recebem a mesma água e temperatura, mas uma fica sob luz adequada e a outra no escuro. Em 3 minutos, identifique a variável investigada e preveja qual terá maior produção de açúcares pela fotossíntese. Pista: compare apenas o fator que mudou. Resolução: a variável é a disponibilidade de luz; espera-se maior produção na muda iluminada. Erro comum: confundir água com fonte de energia. Se errar, revise a função da luz; se acertar, proponha três intensidades luminosas e explique como manter as demais condições constantes. Vídeo complementar de Sal Khan, Khan Academy.",
@@ -10,91 +20,21 @@
       "source": "Sal Khan — Khan Academy; exercício autoral Clever Dolphin",
       "date": "2026-12-30",
       "type": "Material"
-    },
-    {
-      "title": "Equações de primeiro grau — encontre o valor desconhecido",
-      "title_en": "Linear equations — find the unknown value",
-      "desc": "Nível básico. Treine a tradução de frases em equações para resolver problemas sem adivinhação. Novo treino autoral (não é questão oficial): três cadernos de mesmo preço e uma taxa fixa de R$ 7 custam R$ 34. Qual o preço de cada caderno? Tente por 3 minutos. Pista: chame o preço de x. Resolução: 3x + 7 = 34; subtraia 7 dos dois lados, obtendo 3x = 27; divida por 3: x = 9 reais. Erro comum: dividir 34 por 3 antes de retirar a taxa. Se errar, revise operações inversas no módulo gratuito da OBMEP. Se acertar, descubra quantos cadernos de R$ 9 cabem em um orçamento de R$ 61 com a mesma taxa.",
-      "desc_en": "Beginner level. Practice translating sentences into equations to solve problems without guessing. New original practice exercise (not an official exam question): three equally priced notebooks and a fixed fee of R$ 7 cost R$ 34. What is the price of each notebook? Try for 3 minutes. Hint: call the price x. Solution: 3x + 7 = 34; subtract 7 from both sides to obtain 3x = 27; divide by 3: x = 9 reais. Common mistake: dividing 34 by 3 before removing the fee. If incorrect, review inverse operations in the free OBMEP module. If correct, find how many R$ 9 notebooks fit within a R$ 61 budget with the same fee.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44",
-      "source": "OBMEP/IMPA",
-      "date": "2026-12-30",
-      "type": "Material"
-    },
-    {
-      "title": "Divisibilidade — distribuição em grupos iguais",
-      "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-27",
-      "type": "Material"
-    },
-    {
-      "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
-      "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/cb53y0v48kgk4.pdf#page=2",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-25",
-      "type": "Material"
-    },
-    {
-      "title": "Sistemas de equações — planejamento de capacidade",
-      "desc": "Nível básico a intermediário. Treine a transformação de restrições em equações, útil para resolver problemas de planejamento. Treino autoral: uma oficina precisa montar 18 kits, alguns com 2 peças e outros com 5 peças, usando exatamente 63 peças. Quantos kits de cada tipo? Reserve 5 minutos. Pista: chame as quantidades de x e y; escreva x+y=18 e 2x+5y=63. Resolução: subtraia duas vezes a primeira equação da segunda: 3y=27, logo y=9 e x=9. Erro comum: confundir quantidade de kits com quantidade de peças. Se errar, revise o método da eliminação; se acertar, descubra as quantidades usando 69 peças. Consulte as videoaulas e exercícios resolvidos do IMPA/OBMEP.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-25",
-      "type": "Material"
-    },
-    {
-      "title": "Função afim — comparação de planos",
-      "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "Probabilidade — eventos complementares",
-      "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "Estatística básica — média e frequência",
-      "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/9qz47th3e7ksc.pdf#page=2",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "Princípio multiplicativo — contagem de possibilidades",
-      "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/crfd0k3f2sggg.pdf#page=2",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
-      "title": "Lógica matemática — implicação e contrapositiva",
-      "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
-      "source": "IMPA / OBMEP",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
-      "title": "Porcentagem — teoria e exercícios resolvidos",
-      "desc": "Módulo com videoaulas, material teórico e dezenas de exercícios explicados. Ideal para a aula de porcentagens.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21",
-      "source": "IMPA / OBMEP",
-      "date": "2026-12-22",
-      "type": "Material"
     }
   ],
   "resources": [
+    {
+      "title": "Frações — reservatório de água",
+      "title_en": "Fractions — water tank",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: um reservatório contém 3/8 de sua capacidade. Você acrescenta 2/8 da capacidade. Que fração está preenchida? Tente por 2 minutos. Pista: as partes têm o mesmo tamanho. Resolução: 3/8 + 2/8 = 5/8. Erro comum: somar os denominadores. Se errar, desenhe oito partes iguais e pinte cinco; se acertar, descubra quanto falta para encher. Revise frações no material gratuito da Khan Academy.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: a water tank contains 3/8 of its capacity. You add 2/8 of its capacity. What fraction is filled? Try for 2 minutes. Hint: the parts are the same size. Solution: 3/8 + 2/8 = 5/8. Common mistake: adding the denominators. If incorrect, draw eight equal parts and shade five; if correct, find how much remains to fill the tank. Review fractions using the free Khan Academy material.",
+      "url": "https://pt.khanacademy.org/math/arithmetic-home/arith-review-fractions",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "id": "cd-fracoes-reservatorio",
+      "type": "Site",
+      "s": "mat"
+    },
     {
       "title": "Fotossíntese — luz e investigação científica",
       "title_en": "Photosynthesis — light and scientific investigation",
@@ -106,118 +46,6 @@
       "id": "cd-fotossintese-luz-investigacao",
       "type": "Vídeo",
       "s": "nat"
-    },
-    {
-      "title": "Equações de primeiro grau — encontre o valor desconhecido",
-      "title_en": "Linear equations — find the unknown value",
-      "desc": "Nível básico. Treine a tradução de frases em equações para resolver problemas sem adivinhação. Novo treino autoral (não é questão oficial): três cadernos de mesmo preço e uma taxa fixa de R$ 7 custam R$ 34. Qual o preço de cada caderno? Tente por 3 minutos. Pista: chame o preço de x. Resolução: 3x + 7 = 34; subtraia 7 dos dois lados, obtendo 3x = 27; divida por 3: x = 9 reais. Erro comum: dividir 34 por 3 antes de retirar a taxa. Se errar, revise operações inversas no módulo gratuito da OBMEP. Se acertar, descubra quantos cadernos de R$ 9 cabem em um orçamento de R$ 61 com a mesma taxa.",
-      "desc_en": "Beginner level. Practice translating sentences into equations to solve problems without guessing. New original practice exercise (not an official exam question): three equally priced notebooks and a fixed fee of R$ 7 cost R$ 34. What is the price of each notebook? Try for 3 minutes. Hint: call the price x. Solution: 3x + 7 = 34; subtract 7 from both sides to obtain 3x = 27; divide by 3: x = 9 reais. Common mistake: dividing 34 by 3 before removing the fee. If incorrect, review inverse operations in the free OBMEP module. If correct, find how many R$ 9 notebooks fit within a R$ 61 budget with the same fee.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44",
-      "source": "OBMEP/IMPA",
-      "date": "2026-12-30",
-      "id": "obmep-equacoes-primeiro-grau-cadernos",
-      "type": "Site",
-      "s": "mat"
-    },
-    {
-      "title": "Divisibilidade — distribuição em grupos iguais",
-      "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-27",
-      "id": "obmep-divisibilidade-kits",
-      "type": "Apostila",
-      "s": "mat"
-    },
-    {
-      "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
-      "desc": "Nível intermediário. Treine a divisão em casos disjuntos para contar possibilidades sem duplicar resultados. Treino autoral: um curso oferece 4 oficinas online e 3 presenciais. Para cada oficina online há 2 horários; para cada presencial há 3. Quantas inscrições distintas de uma única oficina e horário são possíveis? Reserve 4 minutos. Pista: conte separadamente cada modalidade. Resolução: 4 × 2 + 3 × 3 = 17. Erro comum: multiplicar as modalidades entre si, embora sejam alternativas exclusivas. Se errar, revise os princípios aditivo e multiplicativo; se acertar, calcule o total quando uma oficina presencial perde um horário.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/cb53y0v48kgk4.pdf#page=2",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-25",
-      "id": "obmep-contagem-casos-disjuntos",
-      "type": "Apostila",
-      "s": "log"
-    },
-    {
-      "title": "Sistemas de equações — planejamento de capacidade",
-      "desc": "Nível básico a intermediário. Treine a transformação de restrições em equações, útil para resolver problemas de planejamento. Treino autoral: uma oficina precisa montar 18 kits, alguns com 2 peças e outros com 5 peças, usando exatamente 63 peças. Quantos kits de cada tipo? Reserve 5 minutos. Pista: chame as quantidades de x e y; escreva x+y=18 e 2x+5y=63. Resolução: subtraia duas vezes a primeira equação da segunda: 3y=27, logo y=9 e x=9. Erro comum: confundir quantidade de kits com quantidade de peças. Se errar, revise o método da eliminação; se acertar, descubra as quantidades usando 69 peças. Consulte as videoaulas e exercícios resolvidos do IMPA/OBMEP.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24",
-      "source": "IMPA/OBMEP; treino autoral",
-      "date": "2026-12-25",
-      "id": "obmep-sistemas-capacidade",
-      "type": "Site",
-      "s": "des"
-    },
-    {
-      "title": "Função afim — comparação de planos",
-      "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Apostila",
-      "id": "obmep-funcao-afim-planos",
-      "s": "mat"
-    },
-    {
-      "title": "Probabilidade — eventos complementares",
-      "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Apostila",
-      "id": "obmep-probabilidade-complemento",
-      "s": "log"
-    },
-    {
-      "title": "Estatística básica — média e frequência",
-      "desc": "Nível básico a intermediário. Treine a média ponderada por frequências para interpretar tabelas. Treino autoral: em uma pesquisa, 3 pessoas esperaram 4 minutos e 7 esperaram 14 minutos. Qual foi a espera média? Reserve 4 minutos. Pista: multiplique cada tempo pela frequência. Resolução: (3 × 4 + 7 × 14)/10 = 11 minutos. Erro comum: calcular (4 + 14)/2, ignorando as frequências. Se errar, revise tabelas de frequência; se acertar, calcule a nova média se mais duas pessoas esperarem 6 minutos.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/9qz47th3e7ksc.pdf#page=2",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Apostila",
-      "id": "obmep-estatistica-frequencia",
-      "s": "mat"
-    },
-    {
-      "title": "Princípio multiplicativo — contagem de possibilidades",
-      "desc": "Nível básico a intermediário. Treine a contagem por etapas para resolver problemas de lógica sem enumerar todas as opções. Treino autoral: um código tem duas letras distintas escolhidas entre A, B, C e D, seguidas de um algarismo de 0 a 9. Quantos códigos existem? Reserve 4 minutos. Pista: após escolher a primeira letra, restam três opções. Resolução: 4 × 3 × 10 = 120. Erro comum: usar quatro opções também na segunda posição. Se errar, revise o princípio multiplicativo; se acertar, calcule quantos códigos terminam em algarismo par.",
-      "url": "https://portaldaobmep.impa.br/uploads/material_teorico/crfd0k3f2sggg.pdf#page=2",
-      "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-23",
-      "type": "Apostila",
-      "id": "obmep-contagem-codigos",
-      "s": "log"
-    },
-    {
-      "title": "Lógica matemática — implicação e contrapositiva",
-      "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
-      "source": "IMPA / OBMEP",
-      "date": "2026-12-23",
-      "id": "obmep-logica-contrapositiva",
-      "type": "Vídeo",
-      "s": "log"
-    },
-    {
-      "title": "Porcentagem — teoria e exercícios resolvidos",
-      "desc": "Módulo com videoaulas, material teórico e dezenas de exercícios explicados. Ideal para a aula de porcentagens.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21",
-      "source": "IMPA / OBMEP",
-      "date": "2026-12-22",
-      "type": "Apostila",
-      "id": "obmep-porcentagem",
-      "s": "mat"
-    },
-    {
-      "title": "Frações como porcentagens",
-      "desc": "Aprofunde a conversão entre frações, decimais e porcentagens com exercícios de dificuldade variada.",
-      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?a=1&modulo=36",
-      "source": "IMPA / OBMEP",
-      "date": "2026-12-22",
-      "type": "Apostila",
-      "id": "obmep-fracao-percentual",
-      "s": "mat"
     }
   ]
 }
