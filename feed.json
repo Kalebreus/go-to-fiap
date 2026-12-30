@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Lógica de programação — iluminação automática",
+      "title_en": "Programming logic — automatic lighting",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: uma lâmpada liga somente quando está escuro E há movimento. Em 3 minutos, determine se ela liga quando está escuro sem movimento e quando há movimento durante o dia. Pista: E exige duas condições verdadeiras. Resolução: não liga em nenhum dos dois casos; cada caso tem uma condição falsa. Erro comum: trocar E por OU. Se errar, monte uma tabela com as quatro combinações; se acertar, acrescente um interruptor manual que possa ligar a lâmpada independentemente das condições. Estude condicionais no curso gratuito de JavaScript da Khan Academy (em inglês).",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: a lamp turns on only when it is dark AND motion is detected. In 3 minutes, determine whether it turns on when it is dark without motion and when motion is detected during daylight. Hint: AND requires two true conditions. Solution: it does not turn on in either case; each case has one false condition. Common mistake: replacing AND with OR. If incorrect, make a table of all four combinations; if correct, add a manual switch that can turn on the lamp regardless of the conditions. Study conditionals in Khan Academy’s free JavaScript course (in English).",
+      "url": "https://www.khanacademy.org/computing/intro-to-programming",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Frações — reservatório de água",
       "title_en": "Fractions — water tank",
       "desc": "Nível básico. Exercício autoral do Clever Dolphin: um reservatório contém 3/8 de sua capacidade. Você acrescenta 2/8 da capacidade. Que fração está preenchida? Tente por 2 minutos. Pista: as partes têm o mesmo tamanho. Resolução: 3/8 + 2/8 = 5/8. Erro comum: somar os denominadores. Se errar, desenhe oito partes iguais e pinte cinco; se acertar, descubra quanto falta para encher. Revise frações no material gratuito da Khan Academy.",
@@ -23,6 +33,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Lógica de programação — iluminação automática",
+      "title_en": "Programming logic — automatic lighting",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: uma lâmpada liga somente quando está escuro E há movimento. Em 3 minutos, determine se ela liga quando está escuro sem movimento e quando há movimento durante o dia. Pista: E exige duas condições verdadeiras. Resolução: não liga em nenhum dos dois casos; cada caso tem uma condição falsa. Erro comum: trocar E por OU. Se errar, monte uma tabela com as quatro combinações; se acertar, acrescente um interruptor manual que possa ligar a lâmpada independentemente das condições. Estude condicionais no curso gratuito de JavaScript da Khan Academy (em inglês).",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: a lamp turns on only when it is dark AND motion is detected. In 3 minutes, determine whether it turns on when it is dark without motion and when motion is detected during daylight. Hint: AND requires two true conditions. Solution: it does not turn on in either case; each case has one false condition. Common mistake: replacing AND with OR. If incorrect, make a table of all four combinations; if correct, add a manual switch that can turn on the lamp regardless of the conditions. Study conditionals in Khan Academy’s free JavaScript course (in English).",
+      "url": "https://www.khanacademy.org/computing/intro-to-programming",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "id": "cd-logica-iluminacao-automatica",
+      "type": "Site",
+      "s": "log"
+    },
     {
       "title": "Frações — reservatório de água",
       "title_en": "Fractions — water tank",
