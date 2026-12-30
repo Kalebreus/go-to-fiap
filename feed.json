@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Fotossíntese — luz e investigação científica",
+      "title_en": "Photosynthesis — light and scientific investigation",
+      "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: duas mudas semelhantes recebem a mesma água e temperatura, mas uma fica sob luz adequada e a outra no escuro. Em 3 minutos, identifique a variável investigada e preveja qual terá maior produção de açúcares pela fotossíntese. Pista: compare apenas o fator que mudou. Resolução: a variável é a disponibilidade de luz; espera-se maior produção na muda iluminada. Erro comum: confundir água com fonte de energia. Se errar, revise a função da luz; se acertar, proponha três intensidades luminosas e explique como manter as demais condições constantes. Vídeo complementar de Sal Khan, Khan Academy.",
+      "desc_en": "Beginner to intermediate level. Original Clever Dolphin exercise: two similar seedlings receive the same water and temperature, but one receives adequate light and the other is kept in darkness. In 3 minutes, identify the variable being investigated and predict which seedling will produce more sugars through photosynthesis. Hint: compare only the factor that changed. Solution: the variable is light availability; greater production is expected in the illuminated seedling. Common mistake: confusing water with the energy source. If incorrect, review the role of light; if correct, propose three light intensities and explain how to keep other conditions constant. Supplementary video by Sal Khan, Khan Academy.",
+      "url": "https://pt.khanacademy.org/science/biology/photosynthesis-in-plants/introduction-to-stages-of-photosynthesis/v/photosynthesis",
+      "source": "Sal Khan — Khan Academy; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Equações de primeiro grau — encontre o valor desconhecido",
       "title_en": "Linear equations — find the unknown value",
       "desc": "Nível básico. Treine a tradução de frases em equações para resolver problemas sem adivinhação. Novo treino autoral (não é questão oficial): três cadernos de mesmo preço e uma taxa fixa de R$ 7 custam R$ 34. Qual o preço de cada caderno? Tente por 3 minutos. Pista: chame o preço de x. Resolução: 3x + 7 = 34; subtraia 7 dos dois lados, obtendo 3x = 27; divida por 3: x = 9 reais. Erro comum: dividir 34 por 3 antes de retirar a taxa. Se errar, revise operações inversas no módulo gratuito da OBMEP. Se acertar, descubra quantos cadernos de R$ 9 cabem em um orçamento de R$ 61 com a mesma taxa.",
@@ -85,6 +95,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Fotossíntese — luz e investigação científica",
+      "title_en": "Photosynthesis — light and scientific investigation",
+      "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: duas mudas semelhantes recebem a mesma água e temperatura, mas uma fica sob luz adequada e a outra no escuro. Em 3 minutos, identifique a variável investigada e preveja qual terá maior produção de açúcares pela fotossíntese. Pista: compare apenas o fator que mudou. Resolução: a variável é a disponibilidade de luz; espera-se maior produção na muda iluminada. Erro comum: confundir água com fonte de energia. Se errar, revise a função da luz; se acertar, proponha três intensidades luminosas e explique como manter as demais condições constantes. Vídeo complementar de Sal Khan, Khan Academy.",
+      "desc_en": "Beginner to intermediate level. Original Clever Dolphin exercise: two similar seedlings receive the same water and temperature, but one receives adequate light and the other is kept in darkness. In 3 minutes, identify the variable being investigated and predict which seedling will produce more sugars through photosynthesis. Hint: compare only the factor that changed. Solution: the variable is light availability; greater production is expected in the illuminated seedling. Common mistake: confusing water with the energy source. If incorrect, review the role of light; if correct, propose three light intensities and explain how to keep other conditions constant. Supplementary video by Sal Khan, Khan Academy.",
+      "url": "https://pt.khanacademy.org/science/biology/photosynthesis-in-plants/introduction-to-stages-of-photosynthesis/v/photosynthesis",
+      "source": "Sal Khan — Khan Academy; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "id": "cd-fotossintese-luz-investigacao",
+      "type": "Vídeo",
+      "s": "nat"
+    },
     {
       "title": "Equações de primeiro grau — encontre o valor desconhecido",
       "title_en": "Linear equations — find the unknown value",
