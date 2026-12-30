@@ -12,101 +12,11 @@
       "type": "Material"
     },
     {
-      "title": "Desafio — capacidade e tempo de atendimento",
-      "desc": "Novo treino autoral (30/12/2026), não questão oficial. Nível básico a intermediário. Treine capacidade e identificação de gargalos para justificar decisões. Reserve 4 minutos: um serviço recebe 36 pedidos por hora e dois atendentes processam 15 pedidos por hora cada. Quantos pedidos ficam acumulados após 2 horas, começando sem fila e mantendo taxas constantes? Pista: compare entrada e capacidade total. Resolução: 36 − 2 × 15 = 6 pedidos por hora; em 2 horas, 12 pedidos. Erro comum: usar a capacidade de apenas um atendente. Se errar, revise taxas e multiplicação; se acertar, calcule a capacidade mínima adicional para impedir o crescimento da fila. Consulte as provas e gabaritos definitivos da CGE-SP 2025 no acervo FGV para prática complementar.",
-      "title_en": "Challenge — service capacity and processing time",
-      "desc_en": "New original practice exercise (30/12/2026), not an official question. Basic to intermediate level. Practice capacity analysis and bottleneck identification to justify decisions. Take 4 minutes: a service receives 36 requests per hour and two staff members each process 15 requests per hour. How many requests accumulate after 2 hours, starting with no queue and assuming constant rates? Hint: compare incoming requests with total capacity. Solution: 36 − 2 × 15 = 6 requests per hour; after 2 hours, 12 requests. Common mistake: using the capacity of only one staff member. If incorrect, review rates and multiplication; if correct, calculate the minimum additional capacity needed to prevent the queue from growing. Consult the CGE-SP 2025 exams and final answer keys in the FGV archive for supplementary practice.",
-      "url": "https://conhecimento.fgv.br/concursos/cgesp2025",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-30",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2023 — questão 137: sistemas de equações e preços",
-      "desc": "Nível básico a intermediário. Treine a tradução de relações entre preços em equações, para resolver problemas com duas incógnitas. Abra a questão 137 do ENEM 2023, Inep, segundo dia, aplicação regular, caderno 8 rosa superampliado. Reserve 4 minutos. Pista: chame o preço unitário azul de a e o vermelho de v. Resolução: 18a + 9v = 32,40, portanto 2a + v = 3,60. A outra relação é a = 2v + 0,05. Substitua: 5v + 0,10 = 3,60, logo v = 0,70. A cartela vermelha custa 9 × 0,70 = R$ 6,30, alternativa B. Gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD8.pdf#page=1. Erro comum: responder o preço unitário em vez do preço da cartela. Se errar, revise equações e substituição; se acertar, resolva novamente com total de R$ 36,90. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD8_superampliada.pdf",
-      "source": "Inep — ENEM 2023",
-      "date": "2026-12-29",
-      "type": "Material"
-    },
-    {
-      "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
-      "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
-      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf#page=5",
-      "source": "FGV",
-      "date": "2026-12-29",
-      "type": "Material"
-    },
-    {
-      "title": "FGV CVM 2024 — questão 3: premissas implícitas",
-      "desc": "Nível intermediário. Treine a identificação de pressupostos para avaliar argumentos. Abra a questão 3 da prova de Analista CVM, perfil 6 (Contabilidade Pública), manhã, tipo 1 branca, aplicada em 23/06/2024 pela FGV. Tente por 4 minutos. Pista: procure a crença que conecta a recomendação à expectativa de melhora. Resolução: alternativa C. A confiança na competência do dentista sustenta a expectativa de que o produto recomendado ajude; isso não garante o resultado. Erro comum: escolher uma informação relacionada ao tema, mas que não conecta premissa e conclusão. Gabarito definitivo, página 3: https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf#page=3 . Novo treino autoral: uma equipe recomenda atualizar um aplicativo e prevê menos falhas. Qual pressuposto liga as ideias? Pista: pense no efeito da atualização. Resolução: pressupõe-se que a atualização corrija causas relevantes das falhas. Se errar, revise premissa e conclusão; se acertar, proponha um contraexemplo que enfraqueça a previsão.",
-      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/manha-analista-cvm-perfil-6-contabilidade-publicaperfil-6-tipo-1.pdf#page=3",
-      "source": "FGV",
-      "date": "2026-12-28",
-      "type": "Material"
-    },
-    {
-      "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
-      "desc": "Novo treino autoral (28/12/2026), não questão oficial. Nível básico a intermediário. Treine porcentagens sucessivas para comparar preços e indicadores sem confundir as bases de cálculo. Reserve 3 minutos: um equipamento de R$ 250 recebe aumento de 20% e depois desconto de 20%. Qual o preço final? Pista: o desconto incide sobre o preço já aumentado. Resolução: 250 × 1,20 = 300; 300 × 0,80 = 240 reais. A redução líquida é de 10 reais, ou 4%. Erro comum: cancelar os dois percentuais. Se errar, revise porcentagem de uma quantidade; se acertar, calcule qual desconto após um aumento de 25% recupera o preço inicial. Para prática complementar, consulte os cadernos de Assistente Administrativo Educacional e o gabarito definitivo de 22/01/2024 no acervo FGV. Teoria e exercícios: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21&tipo=1.",
-      "url": "https://conhecimento.fgv.br/concursos/pbheducacao23",
-      "source": "FGV (acervo) e OBMEP/IMPA; treino autoral",
-      "date": "2026-12-28",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
-      "desc": "Nível intermediário — desafio de solução de problemas. Treine a comparação de alternativas com capacidades diferentes, habilidade útil para justificar decisões no vestibular. Abra a questão 140 do ENEM 2021, Inep, aplicação regular, segundo dia, caderno 5 amarelo, página 17. Reserve 4 minutos. Pista: some implantação e quatro anos de manutenção antes de dividir pela capacidade. Resolução comentada: A custa 180 + 4 × 60 = 420 mil reais, ou 4,2 mil por usuário; B custa 120 + 4 × 16 = 184 mil, ou 2,3 mil por usuário. A economia por usuário é 1,9 mil reais, alternativa B, conferida no gabarito oficial https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf. Erro comum: comparar apenas o custo inicial. Se errar, revise divisão e custo unitário; se acertar, descubra como a decisão muda com cinco anos de manutenção. Novo treino autoral complementar (28/12/2026): dois sistemas atendem 40 e 60 pessoas e custam respectivamente 800 e 1500 reais por mês. Em 2 minutos, compare os custos por pessoa. Pista: divida custo por capacidade. Resultado: 20 e 25 reais; o primeiro é 5 reais mais barato por pessoa. Não compare apenas os totais. Se errar, revise razão; se acertar, compare com ocupação de 50% no primeiro sistema.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf#page=17",
-      "source": "Inep — ENEM 2021",
-      "date": "2026-12-28",
-      "type": "Material"
-    },
-    {
-      "title": "FGV ALEP 2024 — lógica de conjuntos",
-      "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
-      "url": "https://conhecimento.fgv.br/concursos/alep24/03",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-28",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2018 — interpretação de condição e conclusão",
-      "desc": "Treino autoral, não questão oficial. Nível básico a intermediário. Treine a leitura de condições para distinguir uma promessa de um resultado observado. Reserve 4 minutos: um comunicado diz que a biblioteca abrirá aos domingos caso haja voluntários suficientes. O texto garante que ela abrirá no próximo domingo? Pista: identifique a condição introduzida por caso. Resolução: não; o comunicado condiciona a abertura à disponibilidade de voluntários, mas não informa se essa condição foi satisfeita. Erro comum: interpretar uma possibilidade condicionada como fato confirmado. Se errar, revise conectivos condicionais; se acertar, reescreva o comunicado com uma condição necessária e explique a diferença. Consulte os cadernos de Linguagens e gabaritos do ENEM 2018 no acervo oficial do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
-      "source": "Inep",
-      "date": "2026-12-27",
-      "type": "Material"
-    },
-    {
       "title": "Divisibilidade — distribuição em grupos iguais",
       "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
       "source": "IMPA/OBMEP; treino autoral",
       "date": "2026-12-27",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2009 — interpretação de quantificadores",
-      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-27",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2011 — desafio de avaliação de soluções",
-      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-26",
-      "type": "Material"
-    },
-    {
-      "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
-      "desc": "Treino autoral (não é questão da FGV), nível intermediário, 4 minutos. Treine dedução e ordenação para eliminar alternativas. Três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não pode ser a primeira nem a última. Qual é a ordem? Pista: comece pela restrição mais forte. Resolução: B ocupa o segundo horário; A precisa anteceder C, logo A-B-C. Erro comum: tratar 'antes' como 'imediatamente antes'. Se errar, revise ordenação e condições necessárias; se acertar, acrescente D depois de B e conte as ordens possíveis. O acervo da FGV oferece provas por tipo e gabarito definitivo publicado em 29/01/2024 para prática complementar.",
-      "url": "https://conhecimento.fgv.br/concursos/pbhadministrativo23",
-      "source": "FGV",
-      "date": "2026-12-26",
       "type": "Material"
     },
     {
@@ -126,30 +36,6 @@
       "type": "Material"
     },
     {
-      "title": "ENEM 2010 — interpretação de indicadores",
-      "desc": "Nível intermediário. Treine a distinção entre quantidade absoluta e proporção para interpretar notícias. Treino autoral, não questão oficial: uma escola passou de 100 para 200 alunos e de 20 para 30 atrasos registrados. O número de atrasos aumentou, mas a razão de atrasos por aluno diminuiu? Reserve 4 minutos. Pista: compare 20/100 e 30/200. Resolução: sim, a razão caiu de 0,20 para 0,15, redução relativa de 25%. Erro comum: concluir que o indicador piorou apenas pelo aumento absoluto. Se errar, revise razões e porcentagens; se acertar, explique por que esses dados não informam quantos alunos distintos se atrasaram. Pratique também com os cadernos oficiais do ENEM 2010.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-25",
-      "type": "Material"
-    },
-    {
-      "title": "Senado 2022 — lógica de condições simultâneas",
-      "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
-      "url": "https://conhecimento.fgv.br/concursos/senado22/1",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-25",
-      "type": "Material"
-    },
-    {
-      "title": "FGV TJRS 2025 — interpretação de ressalvas",
-      "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
-      "url": "https://conhecimento.fgv.br/concursos/tjrs25",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
       "title": "Função afim — comparação de planos",
       "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
@@ -158,42 +44,10 @@
       "type": "Material"
     },
     {
-      "title": "FGV 2025 — raciocínio lógico por eliminação",
-      "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
-      "url": "https://conhecimento.fgv.br/concursos/seappr25",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2016 — questão 137: área, densidade e taxas",
-      "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_06_CINZA.pdf#page=17",
-      "source": "Inep",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "Desafio — priorização de soluções com orçamento limitado",
-      "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
       "title": "Probabilidade — eventos complementares",
       "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
       "source": "IMPA / OBMEP; treino autoral",
-      "date": "2026-12-24",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2019 — interpretação de conectivos",
-      "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
-      "source": "Inep (acervo); treino autoral",
       "date": "2026-12-24",
       "type": "Material"
     },
@@ -214,30 +68,6 @@
       "type": "Material"
     },
     {
-      "title": "ENEM 2022 — interpretação de texto e inferência",
-      "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2023 — leitura de dados e porcentagens",
-      "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2025 — acervo e treino de solução de problemas",
-      "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
       "title": "Lógica matemática — implicação e contrapositiva",
       "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
@@ -246,50 +76,10 @@
       "type": "Material"
     },
     {
-      "title": "ENEM 2024 — questão 163: otimização de área",
-      "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf#page=27",
-      "source": "Inep",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
-      "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
-      "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
-      "source": "Inep",
-      "date": "2026-12-23",
-      "type": "Material"
-    },
-    {
       "title": "Porcentagem — teoria e exercícios resolvidos",
       "desc": "Módulo com videoaulas, material teórico e dezenas de exercícios explicados. Ideal para a aula de porcentagens.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21",
       "source": "IMPA / OBMEP",
-      "date": "2026-12-22",
-      "type": "Material"
-    },
-    {
-      "title": "Vestibular 2027: edital e calendário",
-      "desc": "Prova online em 30/01/2027, das 10h às 13h (Brasília). Inscrições até 28/01/2027. Resultado previsto para 02/02 às 10h; matrículas de 02 a 05/02. Confira curso e modalidade no site oficial.",
-      "url": "https://www.fiap.com.br/graduacao/vestibular/",
-      "source": "FIAP",
-      "date": "2026-12-22",
-      "type": "Oficial"
-    },
-    {
-      "title": "Formato da avaliação confirmado",
-      "desc": "O manual confirma duas partes: desafio de solução de problemas e questões objetivas de interpretação de texto, raciocínio lógico e matemática. É necessário obter pelo menos 50% na avaliação geral e 50% no desafio.",
-      "url": "https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf",
-      "source": "Manual FIAP 2027",
-      "date": "2026-12-22",
-      "type": "Oficial"
-    },
-    {
-      "title": "Cartilha de escrita para treino complementar",
-      "desc": "Pratique argumentos claros, coesão e revisão com materiais de redação. Os critérios do ENEM não substituem os da FIAP.",
-      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/enem-2026-cartilha-da-redacao-esta-disponivel",
-      "source": "Inep",
       "date": "2026-12-22",
       "type": "Material"
     }
@@ -308,88 +98,6 @@
       "s": "mat"
     },
     {
-      "title": "Desafio — capacidade e tempo de atendimento",
-      "desc": "Novo treino autoral (30/12/2026), não questão oficial. Nível básico a intermediário. Treine capacidade e identificação de gargalos para justificar decisões. Reserve 4 minutos: um serviço recebe 36 pedidos por hora e dois atendentes processam 15 pedidos por hora cada. Quantos pedidos ficam acumulados após 2 horas, começando sem fila e mantendo taxas constantes? Pista: compare entrada e capacidade total. Resolução: 36 − 2 × 15 = 6 pedidos por hora; em 2 horas, 12 pedidos. Erro comum: usar a capacidade de apenas um atendente. Se errar, revise taxas e multiplicação; se acertar, calcule a capacidade mínima adicional para impedir o crescimento da fila. Consulte as provas e gabaritos definitivos da CGE-SP 2025 no acervo FGV para prática complementar.",
-      "title_en": "Challenge — service capacity and processing time",
-      "desc_en": "New original practice exercise (30/12/2026), not an official question. Basic to intermediate level. Practice capacity analysis and bottleneck identification to justify decisions. Take 4 minutes: a service receives 36 requests per hour and two staff members each process 15 requests per hour. How many requests accumulate after 2 hours, starting with no queue and assuming constant rates? Hint: compare incoming requests with total capacity. Solution: 36 − 2 × 15 = 6 requests per hour; after 2 hours, 12 requests. Common mistake: using the capacity of only one staff member. If incorrect, review rates and multiplication; if correct, calculate the minimum additional capacity needed to prevent the queue from growing. Consult the CGE-SP 2025 exams and final answer keys in the FGV archive for supplementary practice.",
-      "url": "https://conhecimento.fgv.br/concursos/cgesp2025",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-30",
-      "id": "fgv-cgesp2025-capacidade",
-      "type": "Provas",
-      "s": "des"
-    },
-    {
-      "title": "ENEM 2023 — questão 137: sistemas de equações e preços",
-      "desc": "Nível básico a intermediário. Treine a tradução de relações entre preços em equações, para resolver problemas com duas incógnitas. Abra a questão 137 do ENEM 2023, Inep, segundo dia, aplicação regular, caderno 8 rosa superampliado. Reserve 4 minutos. Pista: chame o preço unitário azul de a e o vermelho de v. Resolução: 18a + 9v = 32,40, portanto 2a + v = 3,60. A outra relação é a = 2v + 0,05. Substitua: 5v + 0,10 = 3,60, logo v = 0,70. A cartela vermelha custa 9 × 0,70 = R$ 6,30, alternativa B. Gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD8.pdf#page=1. Erro comum: responder o preço unitário em vez do preço da cartela. Se errar, revise equações e substituição; se acertar, resolva novamente com total de R$ 36,90. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD8_superampliada.pdf",
-      "source": "Inep — ENEM 2023",
-      "date": "2026-12-29",
-      "id": "enem-2023-cd8-q137",
-      "type": "Provas",
-      "s": "mat"
-    },
-    {
-      "title": "FGV Niterói 2024 — questão 23: padrões e deslocamentos",
-      "desc": "Nível intermediário. Treine decomposição em ciclos e coordenadas para resolver problemas de percurso sem simular cada passo. Abra a questão 23, APPGG — SEPLAG, Gestão de Tecnologia da Informação e Comunicação, FGV, 24/11/2024, tarde, tipo 1 branca, página 5. Reserve 4 minutos. Pista: cada ciclo percorre 8 unidades e desloca o objeto 5 para a direita e 3 para cima. Resolução: 155 = 19 × 8 + 3. Após 19 ciclos, chega-se a (95,57); as 3 unidades restantes correspondem a 1 para a direita e 2 para cima, chegando a (96,59), alternativa C. Gabarito definitivo: https://conhecimento.fgv.br/sites/default/files/concursos/gabarito_definitivo_seplag_niteroi_sadklasnnca1.pdf#page=2. Erro comum: confundir distância percorrida com deslocamento horizontal. Se errar, revise divisão com resto e plano cartesiano; se acertar, calcule a posição após 200 unidades. Novo treino autoral (29/12/2026): um robô repete 2 passos à direita e 3 para cima. Em 2 minutos, determine a posição após 17 passos, partindo da origem. Pista: 17 = 3 × 5 + 2. Resolução: (6,9) após três ciclos e (8,9) ao final. Não conte o ponto inicial como passo. Se errar, revise quociente e resto; se acertar, resolva para 103 passos.",
-      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-appgg-gestao-de-tecnologia-da-informacao-e-comunicacao-t01.pdf#page=5",
-      "source": "FGV",
-      "date": "2026-12-29",
-      "id": "fgv-niteroi-2024-t1-q23",
-      "type": "Provas",
-      "s": "log"
-    },
-    {
-      "id": "fgv-cvm24-perfil6-t1-q3",
-      "title": "FGV CVM 2024 — questão 3: premissas implícitas",
-      "desc": "Nível intermediário. Treine a identificação de pressupostos para avaliar argumentos. Abra a questão 3 da prova de Analista CVM, perfil 6 (Contabilidade Pública), manhã, tipo 1 branca, aplicada em 23/06/2024 pela FGV. Tente por 4 minutos. Pista: procure a crença que conecta a recomendação à expectativa de melhora. Resolução: alternativa C. A confiança na competência do dentista sustenta a expectativa de que o produto recomendado ajude; isso não garante o resultado. Erro comum: escolher uma informação relacionada ao tema, mas que não conecta premissa e conclusão. Gabarito definitivo, página 3: https://conhecimento.fgv.br/sites/default/files/concursos/cvm2024_gabarito_definitivo_manha_asdas5c.pdf#page=3 . Novo treino autoral: uma equipe recomenda atualizar um aplicativo e prevê menos falhas. Qual pressuposto liga as ideias? Pista: pense no efeito da atualização. Resolução: pressupõe-se que a atualização corrija causas relevantes das falhas. Se errar, revise premissa e conclusão; se acertar, proponha um contraexemplo que enfraqueça a previsão.",
-      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/manha-analista-cvm-perfil-6-contabilidade-publicaperfil-6-tipo-1.pdf#page=3",
-      "source": "FGV",
-      "date": "2026-12-28",
-      "type": "Provas",
-      "s": "por"
-    },
-    {
-      "id": "fgv-pbh-educacao23-percentuais-autoral",
-      "title": "FGV — Educação BH 2023: variações percentuais sucessivas",
-      "desc": "Novo treino autoral (28/12/2026), não questão oficial. Nível básico a intermediário. Treine porcentagens sucessivas para comparar preços e indicadores sem confundir as bases de cálculo. Reserve 3 minutos: um equipamento de R$ 250 recebe aumento de 20% e depois desconto de 20%. Qual o preço final? Pista: o desconto incide sobre o preço já aumentado. Resolução: 250 × 1,20 = 300; 300 × 0,80 = 240 reais. A redução líquida é de 10 reais, ou 4%. Erro comum: cancelar os dois percentuais. Se errar, revise porcentagem de uma quantidade; se acertar, calcule qual desconto após um aumento de 25% recupera o preço inicial. Para prática complementar, consulte os cadernos de Assistente Administrativo Educacional e o gabarito definitivo de 22/01/2024 no acervo FGV. Teoria e exercícios: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=21&tipo=1.",
-      "url": "https://conhecimento.fgv.br/concursos/pbheducacao23",
-      "source": "FGV (acervo) e OBMEP/IMPA; treino autoral",
-      "date": "2026-12-28",
-      "type": "Provas",
-      "s": "mat"
-    },
-    {
-      "id": "enem-2021-cd5-q140",
-      "title": "ENEM 2021 — questão 140: custo por usuário e decisão",
-      "desc": "Nível intermediário — desafio de solução de problemas. Treine a comparação de alternativas com capacidades diferentes, habilidade útil para justificar decisões no vestibular. Abra a questão 140 do ENEM 2021, Inep, aplicação regular, segundo dia, caderno 5 amarelo, página 17. Reserve 4 minutos. Pista: some implantação e quatro anos de manutenção antes de dividir pela capacidade. Resolução comentada: A custa 180 + 4 × 60 = 420 mil reais, ou 4,2 mil por usuário; B custa 120 + 4 × 16 = 184 mil, ou 2,3 mil por usuário. A economia por usuário é 1,9 mil reais, alternativa B, conferida no gabarito oficial https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf. Erro comum: comparar apenas o custo inicial. Se errar, revise divisão e custo unitário; se acertar, descubra como a decisão muda com cinco anos de manutenção. Novo treino autoral complementar (28/12/2026): dois sistemas atendem 40 e 60 pessoas e custam respectivamente 800 e 1500 reais por mês. Em 2 minutos, compare os custos por pessoa. Pista: divida custo por capacidade. Resultado: 20 e 25 reais; o primeiro é 5 reais mais barato por pessoa. Não compare apenas os totais. Se errar, revise razão; se acertar, compare com ocupação de 50% no primeiro sistema.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf#page=17",
-      "source": "Inep — ENEM 2021",
-      "date": "2026-12-28",
-      "type": "Provas",
-      "s": "des"
-    },
-    {
-      "title": "FGV ALEP 2024 — lógica de conjuntos",
-      "desc": "Novo treino autoral, não questão oficial. Nível intermediário. Treine a inclusão-exclusão para evitar contar pessoas duas vezes. Reserve 4 minutos: entre 50 candidatos, 28 estudam lógica, 24 matemática e 12 ambas. Quantos não estudam nenhuma das duas? Pista: desconte a interseção da soma. Resolução: 28 + 24 − 12 = 40 estudam pelo menos uma; 50 − 40 = 10 não estudam nenhuma. Erro comum: somar 28 e 24 sem descontar os 12 repetidos. Se errar, desenhe um diagrama de Venn; se acertar, calcule quantos estudam exatamente uma disciplina. Consulte as provas de Técnico Legislativo da ALEP 2024 e o gabarito definitivo retificado em 22/05/2024 na página da FGV.",
-      "url": "https://conhecimento.fgv.br/concursos/alep24/03",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-28",
-      "id": "fgv-alep24-conjuntos-autoral",
-      "type": "Provas",
-      "s": "log"
-    },
-    {
-      "id": "inep-enem-2018-condicao",
-      "title": "ENEM 2018 — interpretação de condição e conclusão",
-      "desc": "Treino autoral, não questão oficial. Nível básico a intermediário. Treine a leitura de condições para distinguir uma promessa de um resultado observado. Reserve 4 minutos: um comunicado diz que a biblioteca abrirá aos domingos caso haja voluntários suficientes. O texto garante que ela abrirá no próximo domingo? Pista: identifique a condição introduzida por caso. Resolução: não; o comunicado condiciona a abertura à disponibilidade de voluntários, mas não informa se essa condição foi satisfeita. Erro comum: interpretar uma possibilidade condicionada como fato confirmado. Se errar, revise conectivos condicionais; se acertar, reescreva o comunicado com uma condição necessária e explique a diferença. Consulte os cadernos de Linguagens e gabaritos do ENEM 2018 no acervo oficial do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
-      "source": "Inep",
-      "date": "2026-12-27",
-      "type": "Provas",
-      "s": "por"
-    },
-    {
       "title": "Divisibilidade — distribuição em grupos iguais",
       "desc": "Novo treino autoral, nível básico. Treine divisores para organizar recursos sem sobras. Reserve 3 minutos: há 24 livros e 36 cadernos para montar o maior número possível de kits idênticos, usando tudo. Quantos kits? Pista: procure o maior divisor comum. Resolução: 24 = 2 × 12 e 36 = 3 × 12; o MDC é 12, portanto são 12 kits com 2 livros e 3 cadernos cada. Erro comum: procurar o MMC, que responde a problemas de coincidência de ciclos. Se errar, revise divisão exata e divisores; se acertar, acrescente 60 lápis e recalcule. Consulte a teoria gratuita do IMPA.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=23&tipo=7",
@@ -398,36 +106,6 @@
       "id": "obmep-divisibilidade-kits",
       "type": "Apostila",
       "s": "mat"
-    },
-    {
-      "title": "ENEM 2009 — interpretação de quantificadores",
-      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a distinção entre evidência e generalização. Reserve 4 minutos: uma pesquisa ouviu 80 dos 200 alunos de uma escola; 60 entrevistados preferem aulas híbridas. A afirmação de que 75% de todos os alunos preferem aulas híbridas é necessariamente verdadeira? Pista: identifique o universo da porcentagem. Resolução: 60/80 = 75% dos entrevistados, não necessariamente de todos os alunos. Erro comum: extrapolar uma amostra sem avaliar sua representatividade. Se errar, revise quantificadores e amostragem; se acertar, determine os limites possíveis da proporção na escola: 30% a 90%. Consulte os cadernos de Linguagens e gabaritos do Inep para prática complementar.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-27",
-      "id": "inep-enem-2009-quantificadores",
-      "type": "Provas",
-      "s": "por"
-    },
-    {
-      "title": "ENEM 2011 — desafio de avaliação de soluções",
-      "desc": "Treino autoral, não questão oficial. Nível intermediário. Treine a escolha de indicadores para avaliar uma solução, habilidade útil no desafio FIAP. Uma escola testa lembretes digitais para reduzir faltas: antes havia 40 faltas em 400 presenças previstas; depois, 30 faltas em 250 presenças previstas. Reserve 5 minutos: o indicador melhorou? Pista: compare proporções, não totais. Resolução: 40/400 = 10%; 30/250 = 12%. A taxa piorou dois pontos percentuais, apesar da queda absoluta. Erro comum: atribuir causalidade ao aplicativo sem controlar outros fatores. Se errar, revise razões e porcentagens; se acertar, proponha um teste com grupos comparáveis. Consulte os cadernos e gabaritos oficiais do ENEM 2011 para prática complementar.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-26",
-      "type": "Provas",
-      "id": "inep-enem-2011-avaliacao-solucoes",
-      "s": "des"
-    },
-    {
-      "id": "fgv-pbh-2023-ordenacao",
-      "title": "FGV — Prefeitura de Belo Horizonte: dedução por restrições",
-      "desc": "Treino autoral (não é questão da FGV), nível intermediário, 4 minutos. Treine dedução e ordenação para eliminar alternativas. Três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não pode ser a primeira nem a última. Qual é a ordem? Pista: comece pela restrição mais forte. Resolução: B ocupa o segundo horário; A precisa anteceder C, logo A-B-C. Erro comum: tratar 'antes' como 'imediatamente antes'. Se errar, revise ordenação e condições necessárias; se acertar, acrescente D depois de B e conte as ordens possíveis. O acervo da FGV oferece provas por tipo e gabarito definitivo publicado em 29/01/2024 para prática complementar.",
-      "url": "https://conhecimento.fgv.br/concursos/pbhadministrativo23",
-      "source": "FGV",
-      "date": "2026-12-26",
-      "type": "Provas",
-      "s": "log"
     },
     {
       "title": "Princípios aditivo e multiplicativo — escolhas com restrições",
@@ -450,36 +128,6 @@
       "s": "des"
     },
     {
-      "title": "ENEM 2010 — interpretação de indicadores",
-      "desc": "Nível intermediário. Treine a distinção entre quantidade absoluta e proporção para interpretar notícias. Treino autoral, não questão oficial: uma escola passou de 100 para 200 alunos e de 20 para 30 atrasos registrados. O número de atrasos aumentou, mas a razão de atrasos por aluno diminuiu? Reserve 4 minutos. Pista: compare 20/100 e 30/200. Resolução: sim, a razão caiu de 0,20 para 0,15, redução relativa de 25%. Erro comum: concluir que o indicador piorou apenas pelo aumento absoluto. Se errar, revise razões e porcentagens; se acertar, explique por que esses dados não informam quantos alunos distintos se atrasaram. Pratique também com os cadernos oficiais do ENEM 2010.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-25",
-      "type": "Provas",
-      "id": "inep-enem-2010-indicadores",
-      "s": "por"
-    },
-    {
-      "title": "Senado 2022 — lógica de condições simultâneas",
-      "desc": "Nível intermediário. Treine condições necessárias e suficientes para interpretar regras. Treino autoral, não questão oficial: um sistema libera acesso somente se o cadastro estiver ativo e a senha estiver correta. Um usuário tem cadastro ativo, mas digitou senha incorreta. O acesso pode ser liberado? Reserve 3 minutos. Pista: a conjunção exige as duas condições. Resolução: não, pois uma condição necessária falhou. Erro comum: tratar 'e' como 'ou'. Se errar, revise conjunções e condições necessárias; se acertar, monte a tabela-verdade e proponha uma regra adicional de autenticação. Na página da FGV, consulte as provas de Analista Legislativo de 2022 e o gabarito definitivo de 01/12/2022.",
-      "url": "https://conhecimento.fgv.br/concursos/senado22/1",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-25",
-      "type": "Provas",
-      "id": "fgv-senado22-condicoes",
-      "s": "log"
-    },
-    {
-      "title": "FGV TJRS 2025 — interpretação de ressalvas",
-      "desc": "Nível intermediário. Treine a identificação de limites de uma afirmação para evitar generalizações. Treino autoral, não questão oficial: 'O atendimento digital reduziu filas na maioria das unidades, mas não nas unidades sem conexão estável.' Pode-se afirmar que todas as unidades melhoraram? Reserve 3 minutos. Pista: observe a ressalva introduzida por mas. Resolução: não; o texto exclui explicitamente as unidades sem conexão estável. Erro comum: trocar maioria por totalidade. Se errar, revise quantificadores e conectivos adversativos; se acertar, escreva uma conclusão fiel ao texto e proponha um indicador para avaliar as unidades excluídas. Consulte as provas do TJRS de novembro de 2025 e o gabarito definitivo de 06/02/2026 na página da banca.",
-      "url": "https://conhecimento.fgv.br/concursos/tjrs25",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Provas",
-      "id": "fgv-tjrs25-ressalvas",
-      "s": "por"
-    },
-    {
       "title": "Função afim — comparação de planos",
       "desc": "Nível básico a intermediário. Treine a modelagem de custos fixos e variáveis para comparar alternativas. Treino autoral: plano A custa R$ 30 mais R$ 2 por uso; plano B custa R$ 10 mais R$ 4 por uso. Em quantos usos os custos se igualam? Reserve 4 minutos. Pista: escreva as duas funções e iguale-as. Resolução: 30 + 2x = 10 + 4x, logo x = 10 e ambos custam R$ 50. Erro comum: comparar somente a mensalidade. Se errar, revise equações de primeiro grau; se acertar, determine qual plano é mais barato para 15 usos e represente ambos em um gráfico.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=35",
@@ -490,36 +138,6 @@
       "s": "mat"
     },
     {
-      "title": "FGV 2025 — raciocínio lógico por eliminação",
-      "desc": "Nível intermediário. Treine a organização de restrições para evitar tentativas aleatórias. Treino autoral, não questão oficial: três tarefas A, B e C ocupam horários distintos; A ocorre antes de C e B não é a primeira. Qual tarefa necessariamente vem primeiro? Reserve 3 minutos. Pista: teste cada possibilidade para o primeiro horário. Resolução: B é excluída pela regra; C não pode vir antes de A; logo A é a primeira. Erro comum: concluir que B necessariamente vem em segundo, embora A-C-B também seja possível. Se errar, revise ordenação e eliminação; se acertar, acrescente uma quarta tarefa D que deve ocorrer antes de B e enumere as ordens válidas. Consulte também as provas e gabaritos definitivos do concurso de Auditor Fiscal do Paraná, FGV, 2025, disponíveis na página oficial.",
-      "url": "https://conhecimento.fgv.br/concursos/seappr25",
-      "source": "FGV (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Provas",
-      "id": "fgv-seappr25-ordenacao-autoral",
-      "s": "log"
-    },
-    {
-      "title": "ENEM 2016 — questão 137: área, densidade e taxas",
-      "desc": "Nível intermediário. Treine a combinação de grandezas e unidades. Resolva em 5 minutos a questão 137 do ENEM 2016, Inep, aplicação regular, segundo dia, caderno 6 cinza. Pista: calcule a área inicial e depois o crescimento durante seis horas. Resolução: 500 × 500 × 4 = 1.000.000 pessoas; somando 6 × 120.000, chega-se a 1.720.000. Divida por 2.000: 860, alternativa E, confirmada no gabarito oficial https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf#page=1. Erro comum: confundir lado com área. Se errar, revise unidades e proporcionalidade; se acertar, refaça com crescimento de 80.000 pessoas por hora. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_06_CINZA.pdf#page=17",
-      "source": "Inep",
-      "date": "2026-12-24",
-      "type": "Provas",
-      "id": "enem-2016-cd6-q137",
-      "s": "mat"
-    },
-    {
-      "title": "Desafio — priorização de soluções com orçamento limitado",
-      "desc": "Nível intermediário. Treine a escolha de soluções sob restrições, habilidade útil no desafio FIAP. Treino autoral, não questão oficial: uma escola dispõe de R$ 600 para reduzir desperdício de água. Reparar vazamentos custa R$ 400 e economiza 300 litros por dia; instalar avisos custa R$ 150 e economiza 80 litros por dia; trocar torneiras custa R$ 500 e economiza 350 litros por dia. Supondo economias aditivas, escolha a combinação que maximiza a economia sem ultrapassar o orçamento. Reserve 6 minutos. Pista: compare combinações viáveis, não apenas ações isoladas. Resolução: reparos e avisos custam R$ 550 e economizam 380 litros por dia, mais que as torneiras isoladas. Erro comum: escolher a maior economia individual sem comparar combinações. Se errar, revise restrições e comparação de alternativas; se acertar, proponha como medir a economia real durante duas semanas. Use o acervo do ENEM para praticar situações-problema.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Provas",
-      "id": "inep-enem-2017-desafio-orcamento",
-      "s": "des"
-    },
-    {
       "title": "Probabilidade — eventos complementares",
       "desc": "Nível intermediário. Treine o cálculo pelo evento complementar para simplificar problemas de lógica. Treino autoral: dois sensores independentes têm, cada um, 10% de chance de falhar. Qual a chance de pelo menos um falhar? Reserve 4 minutos. Pista: calcule primeiro a chance de nenhum falhar. Resolução: 1 − 0,9 × 0,9 = 0,19, ou 19%. Erro comum: somar 10% + 10% sem descontar a interseção. Se errar, revise independência e complemento; se acertar, calcule para três sensores.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46&tipo=7",
@@ -528,16 +146,6 @@
       "type": "Apostila",
       "id": "obmep-probabilidade-complemento",
       "s": "log"
-    },
-    {
-      "title": "ENEM 2019 — interpretação de conectivos",
-      "desc": "Nível intermediário. Treine relações de causa e consequência para interpretar argumentos. Treino autoral, não questão oficial: 'A equipe reduziu o desperdício porque passou a medir o consumo diariamente.' Qual é a causa apresentada? Reserve 3 minutos. Pista: observe o conectivo porque. Resolução: a medição diária é apresentada como causa da redução do desperdício. Erro comum: inverter causa e efeito ou presumir que o texto prova causalidade científica. Se errar, revise conectivos causais; se acertar, reescreva a frase usando portanto sem mudar o sentido. Depois pratique com os cadernos de Linguagens do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-24",
-      "type": "Provas",
-      "id": "inep-enem-2019-conectivos",
-      "s": "por"
     },
     {
       "title": "Estatística básica — média e frequência",
@@ -560,36 +168,6 @@
       "s": "log"
     },
     {
-      "title": "ENEM 2022 — interpretação de texto e inferência",
-      "desc": "Nível básico a intermediário. Treine inferências sustentadas pelo texto, essenciais para eliminar alternativas exageradas. Treino autoral (não é questão oficial): 'A biblioteca ampliou o horário, mas o número de visitantes permaneceu estável.' É possível concluir que a ampliação foi inútil? Reserve 3 minutos. Pista: diferencie o dado observado de um julgamento. Resolução: não; a estabilidade das visitas não informa outros benefícios, como conveniência. Erro comum: confundir ausência de crescimento com ausência de benefício. Se errar, revise inferência e evidência; se acertar, proponha dois indicadores adicionais. Pratique também com os cadernos oficiais de Linguagens do Inep.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "type": "Provas",
-      "id": "inep-enem-2022-inferencia",
-      "s": "por"
-    },
-    {
-      "title": "ENEM 2023 — leitura de dados e porcentagens",
-      "desc": "Nível intermediário. Treine porcentagens sucessivas para interpretar indicadores. Consulte o acervo oficial do Inep. Treino autoral, não questão oficial: uma escola tinha 200 inscritos; o total cresceu 20% e depois caiu 10%. Quantos restaram? Reserve 3 minutos. Pista: a segunda porcentagem incide sobre o novo total. Resolução: 200 × 1,20 × 0,90 = 216. Erro comum: somar as taxas e obter 220. Se errar, revise fatores multiplicativos; se acertar, calcule a taxa de queda necessária para voltar a 200.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "type": "Provas",
-      "id": "inep-enem-2023-percentuais",
-      "s": "mat"
-    },
-    {
-      "title": "ENEM 2025 — acervo e treino de solução de problemas",
-      "desc": "Nível intermediário. Consulte os cadernos e gabaritos do Inep para praticar leitura de situações-problema. Treino autoral (não é questão do ENEM ou da FIAP): uma biblioteca tem fila média de 20 minutos e orçamento de R$ 500. Proponha uma solução de baixo custo e um indicador de sucesso. Reserve 8 minutos. Pista: identifique o gargalo antes de escolher tecnologia. Resolução possível: separar devoluções rápidas do atendimento complexo, testar por uma semana e comparar o tempo médio antes e depois, mantendo o orçamento. Erro comum: propor um aplicativo sem demonstrar como ele reduz a fila. Se errar, revise definição do problema e indicadores; se acertar, acrescente um critério de acessibilidade e uma meta mensurável.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
-      "source": "Inep (acervo); treino autoral",
-      "date": "2026-12-23",
-      "id": "inep-enem-2025-desafio",
-      "type": "Provas",
-      "s": "des"
-    },
-    {
       "title": "Lógica matemática — implicação e contrapositiva",
       "desc": "Nível básico a intermediário. Treine implicações e contrapositivas para avaliar argumentos sem confundir condição necessária com suficiente. Treino autoral: se todo pedido confirmado recebe um código, e um pedido não recebeu código, ele foi confirmado? Reserve 3 minutos. Pista: escreva P implica Q e negue Q. Resolução: não; pela contrapositiva, não Q implica não P. Erro comum: concluir que receber código garante confirmação, invertendo a implicação. Se errar, revise a tabela-verdade do se-então; se acertar, formule um contraexemplo para a recíproca.",
       "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=1",
@@ -598,26 +176,6 @@
       "id": "obmep-logica-contrapositiva",
       "type": "Vídeo",
       "s": "log"
-    },
-    {
-      "title": "ENEM 2024 — questão 163: otimização de área",
-      "desc": "Nível avançado. Treine a tradução de restrições em equações e o máximo de uma função quadrática. Reserve 5 minutos para resolver a questão 163 do segundo dia, caderno 6 cinza, aplicação regular, Inep. Pista: o custo total é 40L + 30C = 6000. Resolução: C = 200 − 4L/3; a área é 200L − 4L²/3. O vértice ocorre em L = 75, portanto C = 100 m, alternativa B, confirmada no gabarito oficial: https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf#page=1. Erro comum: esquecer que existem dois lados de cada comprimento. Se errar, revise função quadrática e perímetro; se acertar, refaça com orçamento de R$ 9000. Questão complementar, não oficial da FIAP.",
-      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf#page=27",
-      "source": "Inep",
-      "date": "2026-12-23",
-      "type": "Provas",
-      "id": "enem-2024-cd6-q163",
-      "s": "mat"
-    },
-    {
-      "title": "ENEM 2026 — provas e gabaritos para interpretar textos",
-      "desc": "Treino complementar: use o caderno do primeiro dia para resolver questões de Linguagens, conferir os gabaritos e justificar a alternativa escolhida com evidências do texto. Não são questões da FIAP. Treino autoral: 'Embora o aplicativo seja rápido, alguns usuários preferem o atendimento presencial.' Qual relação a palavra 'embora' estabelece? Resolução: concessão; o benefício da rapidez não elimina a preferência de alguns usuários.",
-      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
-      "source": "Inep",
-      "date": "2026-12-23",
-      "type": "Provas",
-      "id": "inep-enem-2026-linguagens",
-      "s": "por"
     },
     {
       "title": "Porcentagem — teoria e exercícios resolvidos",
@@ -638,18 +196,6 @@
       "type": "Apostila",
       "id": "obmep-fracao-percentual",
       "s": "mat"
-    },
-    {
-      "id": "fiap-manual-candidato-2027-ps4",
-      "title": "Manual do Candidato FIAP 2027",
-      "desc": "Consulte o calendário, formato da prova, duração, instruções de acesso e critérios de classificação. Priorize o desafio, que também exige aproveitamento mínimo de 50%.",
-      "url": "https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf",
-      "source": "FIAP",
-      "date": "2026-12-23",
-      "type": "Oficial",
-      "s": "todos",
-      "title_en": "FIAP 2027 Candidate Handbook",
-      "desc_en": "Check the schedule, exam format, duration, access instructions and classification criteria. Prioritize the challenge, which also requires a minimum score of 50%."
     }
   ]
 }

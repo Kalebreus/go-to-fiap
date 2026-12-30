@@ -1,6 +1,6 @@
-# Clever Dolphin — Vestibular 2027
+# Clever Dolphin — Estúdio de Estudos
 
-Plataforma de estudo independente (não afiliada à FIAP). Site responsivo, com 42 aulas, 84 questões autorais, variações numéricas, simulados, estúdio de desafio, biblioteca, caderno de erros e painel de desempenho.
+Plataforma educacional independente, sem vínculo com organizadores de provas. Site responsivo e bilíngue, com 92 aulas, 235 questões autorais, variações numéricas, simulados, estúdio de desafio, biblioteca, caderno de erros e painel de desempenho.
 
 ## Executar localmente
 
@@ -17,15 +17,13 @@ Acesse http://localhost:8000.
 Em Settings → Pages → Build and deployment, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)` e Save.
 
 O progresso e os rascunhos permanecem no navegador (localStorage). Nenhum dado pessoal é enviado ao servidor.
-A curadoria é carregada de `feed.json`. Atualize esse arquivo para publicar novas fontes e materiais sem mudar o código. Os exercícios são autorais e não representam a prova oficial.
-
-O manual vigente está vinculado no site e deve prevalecer sobre qualquer informação complementar.
+A curadoria é carregada de `feed.json`. Atualize esse arquivo para publicar novas fontes e materiais sem mudar o código. Os exercícios são autorais, organizados por assunto e nível, e não representam provas oficiais. A biblioteca externa preserva créditos de autoria e não apresenta provas específicas como base da plataforma.
 
 ## Sala da Marina
 
 Abra `#professor` para usar a tutoria local, a lousa de adição, números quadrados e porcentagem e os exercícios adaptativos. O progresso é salvo com as demais atividades. A voz e o ditado dependem das APIs de fala do navegador. O ditado pode ser processado pelo serviço de voz do navegador. A professora não usa um modelo generativo. A animação utiliza quatro quadros de uma arte original e CSS.
 
-Teste de regressão: `node tests/marina.test.cjs`.
+Teste de aprendizagem e regressão: `node tests/learning.test.cjs`.
 
 ## Estúdio Marina — aplicativo React
 

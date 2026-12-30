@@ -61,33 +61,26 @@ L("mat","Subtração mental e diferença",1,"Subtrair é retirar uma quantidade 
 ["Quanto é 64 − 19?",["43","45","46","55"],1,"Retire 20, obtendo 44, e devolva 1: 45."],
 ["Qual é a diferença entre 38 e 50?",["8","10","12","22"],2,"38 + 2 = 40; 40 + 10 = 50. A diferença é 2 + 10 = 12."]]);
 const resources=[
-["Oficial","todos","Vestibular FIAP 2027","Inscrições, calendário e regulamento oficial.","https://www.fiap.com.br/graduacao/vestibular/","FIAP"],
-["Oficial","todos","Manual do candidato 2027","Documento oficial da seleção (PS4).","https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf","FIAP"],
-["Site","todos","Como é o vestibular FIAP","Orientações gerais sobre a prova e a preparação.","https://www.fiap.com.br/radar-tech/post/como-e-o-vestibular-fiap-guia-de-principais-duvidas-e-como-se-preparar/","Blog FIAP"],
-["Site","mat","Khan Academy — Matemática","Cursos e exercícios da base ao ensino médio.","https://pt.khanacademy.org/mission/math","Khan Academy"],
-["Apostila","mat","Portal da Matemática OBMEP","Videoaulas, apostilas e listas gratuitas do ensino fundamental ao médio.","https://portaldaobmep.impa.br/","IMPA"],
-["Vídeo","mat","Professor Ferretto","Canal de matemática e vestibulares, com playlists por tema.","https://www.youtube.com/@professorferretto","YouTube"],
-["Vídeo","mat","Aula de matemática básica","Revisão gratuita de matemática fundamental.","https://www.youtube.com/watch?v=5u-4d3-SszU","Ferretto"],
-["Site","mat","GeoGebra","Explore gráficos, funções e geometria interativamente.","https://www.geogebra.org/graphing?lang=pt","GeoGebra"],
-["Provas","mat","Provas e gabaritos ENEM","Questões oficiais para treino complementar, não da FIAP.","https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/","Inep"],
-["Livro","log","Lógica e conjuntos","Livro digital educacional sobre lógica e conjuntos.","https://educapes.capes.gov.br/bitstream/capes/429767/2/Logica%20e%20Conjuntos%20-%20Livro.pdf","eduCAPES"],
-["Apostila","log","Introdução à lógica matemática","Módulo gratuito de lógica e demonstrações.","https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=7","OBMEP"],
-["Site","log","Curso em Vídeo","Cursos de algoritmo e lógica da programação; complemento.","https://www.cursoemvideo.com/","Curso em Vídeo"],
-["Vídeo","log","Lógica e raciocínio no YouTube","Busca temática de videoaulas para selecionar exercícios.","https://www.youtube.com/results?search_query=raciocinio+logico+proposicoes+sequencias+vestibular","YouTube"],
-["Site","por","Khan Academy Brasil","Língua portuguesa e materiais de leitura.","https://pt.khanacademy.org/brasil","Khan Academy"],
-["Vídeo","por","Português com Letícia","Videoaulas de gramática e interpretação.","https://www.youtube.com/@PortuguescomLeticia","YouTube"],
-["Vídeo","por","Professor Noslen","Língua portuguesa, literatura e interpretação.","https://www.youtube.com/@ProfessorNoslen","YouTube"],
-["Livro","por","Domínio Público","Biblioteca digital de obras clássicas para ampliar leitura.","http://www.dominiopublico.gov.br/","MEC"],
-["Livro","por","Literatura brasileira — Wikisource","Obras de domínio público para praticar leitura e análise.","https://pt.wikisource.org/wiki/Categoria:Machado_de_Assis","Wikisource"],
-["Livro","des","Cartilha de redação 2026","Orientação de escrita argumentativa do ENEM (complementar).","https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/enem-2026-cartilha-da-redacao-esta-disponivel","Inep"],
-["Provas","por","ENEM — provas 2025","Interpretação e linguagem em provas oficiais, treino complementar.","https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025","Inep"],
-["Site","tec","Radar Tech FIAP","Artigos sobre inovação, tecnologia e mercado.","https://www.fiap.com.br/radar-tech/","FIAP"],
-["Site","tec","MIT Technology Review Brasil","Repertório sobre tecnologia, sociedade e inovação.","https://mittechreview.com.br/","MIT TR Brasil"],
-["Site","tec","Cartilha de Segurança para Internet","Material de segurança digital e boas práticas.","https://cartilha.cert.br/","CERT.br"],
-["Vídeo","des","Redação e argumentação no YouTube","Busca temática de aulas e correções comentadas.","https://www.youtube.com/results?search_query=redacao+argumentacao+estrutura+proposta+solucao+vestibular","YouTube"],
-["Site","por","Agência Brasil","Leia notícias, identifique tese, dados e vocabulário.","https://agenciabrasil.ebc.com.br/","EBC"],
-["Livro","mat","Introdução à Teoria dos Números","Livro de apoio para divisibilidade, lógica e matemática.","https://educapes.capes.gov.br/bitstream/capes/432913/2/Livro%20Introduc%C3%A7%C3%A3o%20a%20Teoria%20dos%20Numeros.pdf","eduCAPES"]
-].map((r,i)=>({id:"r"+i,type:r[0],s:r[1],title:r[2],desc:r[3],url:r[4],source:r[5]}));
+["Site","mat","Khan Academy — Matemática","Cursos e exercícios da base ao ensino médio.","https://pt.khanacademy.org/mission/math","Khan Academy","r3"],
+["Apostila","mat","Portal da Matemática OBMEP","Videoaulas, apostilas e listas gratuitas do ensino fundamental ao médio.","https://portaldaobmep.impa.br/","IMPA","r4"],
+["Vídeo","mat","Professor Ferretto","Canal de matemática e vestibulares, com playlists por tema.","https://www.youtube.com/@professorferretto","YouTube","r5"],
+["Vídeo","mat","Aula de matemática básica","Revisão gratuita de matemática fundamental.","https://www.youtube.com/watch?v=5u-4d3-SszU","Ferretto","r6"],
+["Site","mat","GeoGebra","Explore gráficos, funções e geometria interativamente.","https://www.geogebra.org/graphing?lang=pt","GeoGebra","r7"],
+["Livro","log","Lógica e conjuntos","Livro digital educacional sobre lógica e conjuntos.","https://educapes.capes.gov.br/bitstream/capes/429767/2/Logica%20e%20Conjuntos%20-%20Livro.pdf","eduCAPES","r9"],
+["Apostila","log","Introdução à lógica matemática","Módulo gratuito de lógica e demonstrações.","https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=7","OBMEP","r10"],
+["Site","log","Curso em Vídeo","Cursos de algoritmo e lógica da programação; complemento.","https://www.cursoemvideo.com/","Curso em Vídeo","r11"],
+["Vídeo","log","Lógica e raciocínio no YouTube","Busca temática de videoaulas para selecionar exercícios.","https://www.youtube.com/results?search_query=raciocinio+logico+proposicoes+sequencias+vestibular","YouTube","r12"],
+["Site","por","Khan Academy Brasil","Língua portuguesa e materiais de leitura.","https://pt.khanacademy.org/brasil","Khan Academy","r13"],
+["Vídeo","por","Português com Letícia","Videoaulas de gramática e interpretação.","https://www.youtube.com/@PortuguescomLeticia","YouTube","r14"],
+["Vídeo","por","Professor Noslen","Língua portuguesa, literatura e interpretação.","https://www.youtube.com/@ProfessorNoslen","YouTube","r15"],
+["Livro","por","Domínio Público","Biblioteca digital de obras clássicas para ampliar leitura.","http://www.dominiopublico.gov.br/","MEC","r16"],
+["Livro","por","Literatura brasileira — Wikisource","Obras de domínio público para praticar leitura e análise.","https://pt.wikisource.org/wiki/Categoria:Machado_de_Assis","Wikisource","r17"],
+["Site","tec","MIT Technology Review Brasil","Repertório sobre tecnologia, sociedade e inovação.","https://mittechreview.com.br/","MIT TR Brasil","r21"],
+["Site","tec","Cartilha de Segurança para Internet","Material de segurança digital e boas práticas.","https://cartilha.cert.br/","CERT.br","r22"],
+["Vídeo","des","Redação e argumentação no YouTube","Busca temática de aulas e correções comentadas.","https://www.youtube.com/results?search_query=redacao+argumentacao+estrutura+proposta+solucao+vestibular","YouTube","r23"],
+["Site","por","Agência Brasil","Leia notícias, identifique tese, dados e vocabulário.","https://agenciabrasil.ebc.com.br/","EBC","r24"],
+["Livro","mat","Introdução à Teoria dos Números","Livro de apoio para divisibilidade, lógica e matemática.","https://educapes.capes.gov.br/bitstream/capes/432913/2/Livro%20Introduc%C3%A7%C3%A3o%20a%20Teoria%20dos%20Numeros.pdf","eduCAPES","r25"],
+].map(r=>({id:r[6],type:r[0],s:r[1],title:r[2],desc:r[3],url:r[4],source:r[5]}));
 const prompts=[
 {title:"IA no atendimento público",body:"Uma prefeitura enfrenta longas filas, mas parte da população não tem internet. Proponha uma solução tecnológica e humana que reduza a espera sem excluir cidadãos. Explique funcionamento, riscos e como medir impacto."},
 {title:"Desperdício de alimentos",body:"Restaurantes descartam alimentos por falta de previsão de demanda. Proponha uma solução viável de coleta e uso de dados que reduza o desperdício, respeitando privacidade e custos. Defina indicadores."},
@@ -96,4 +89,4 @@ const prompts=[
 {title:"Mobilidade urbana inteligente",body:"Uma região sofre com atrasos no transporte. Proponha uma solução com dados e participação cidadã, apontando limitações, implementação e critérios de sucesso."},
 {title:"Sustentabilidade e lixo eletrônico",body:"Uma empresa quer reduzir descartes de equipamentos sem prejudicar produtividade. Estruture um plano com reuso, manutenção, descarte responsável e indicadores."}
 ];
-const initialFeed={updated:"2026-12-22",items:[{title:"Vestibular 2027: edital e calendário",desc:"Prova online em 30/01/2027, às 10h. Inscrições até 28/01/2027. Verifique a disponibilidade do seu curso e modalidade no site oficial.",url:"https://www.fiap.com.br/graduacao/vestibular/",source:"FIAP",date:"2026-12-22",type:"Oficial"},{title:"Formato da avaliação confirmado",desc:"O manual descreve um desafio de solução de problemas e questões objetivas de interpretação de texto, raciocínio lógico e matemática.",url:"https://www.fiap.com.br/graduacao/documents/informacoes-academicas/manuais/manual_do_candidato_2027_ps4.pdf",source:"Manual FIAP 2027",date:"2026-12-22",type:"Oficial"},{title:"Cartilha de escrita para treino complementar",desc:"Pratique argumentos claros, coesão e revisão com materiais de redação. Os critérios do ENEM não substituem os da FIAP.",url:"https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/enem-2026-cartilha-da-redacao-esta-disponivel",source:"Inep",date:"2026-12-22",type:"Material"}]};
+const initialFeed={updated:"2026-12-30",items:[],resources:[]};
