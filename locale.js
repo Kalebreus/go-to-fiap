@@ -10,6 +10,8 @@ document.documentElement.lang=lang;
 const en=lang==="en";
 const exact=s=>Object.prototype.hasOwnProperty.call(dict,s)?dict[s]:undefined;
 const patterns=[
+[/^(\d+) aulas para a próxima etapa\.$/,"$1 lessons until the next stage."],
+[/^(\d+) aulas$/,"$1 lessons"],
 [/^(\d+)\/(\d+) concluídas$/,"$1/$2 completed"],
 [/^← (.+)$/,(m,s)=>"← "+tr(s)],
 [/^(\d+) min$/,"$1 min"],

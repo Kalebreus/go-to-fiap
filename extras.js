@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"profile-2026-12-30",date:"2026-12-30",title:"Perfil de aprendizagem",desc:"Perfil local com foto, dados opcionais, progresso por matéria, pontos fortes e interesses de estudo. A comunidade ainda não está conectada.",route:"#perfil",section:"Plataforma"},
   {id:"subject-paths-2026-12-30",date:"2026-12-30",title:"Trilhas e evolução por matéria",desc:"Cada matéria tem sua própria jornada guiada, exercícios, revisões e indicadores de progresso. A escolha e as respostas ficam salvas neste dispositivo.",route:"#trilhas",section:"Plataforma"},
   {id:"independent-2026-12-30",date:"2026-12-30",title:"Treinos independentes",desc:"A plataforma usa questões próprias e organização por áreas de estudo, sem vinculação a provas externas.",route:"#pratica",section:"Plataforma"},
   {id:"exam-expansion-2026-12-30",date:"2026-12-30",title:"Ciências da Natureza e Ciências Humanas",desc:"48 questões autorais com resolução comentada e 16 aulas novas em português e inglês. Treinos por objetivo, meta diária de cinco questões e indicadores de evolução.",route:"#pratica",section:"Plataforma"},
