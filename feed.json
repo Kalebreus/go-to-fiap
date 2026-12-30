@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Equações de primeiro grau — encontre o valor desconhecido",
+      "title_en": "Linear equations — find the unknown value",
+      "desc": "Nível básico. Treine a tradução de frases em equações para resolver problemas sem adivinhação. Novo treino autoral (não é questão oficial): três cadernos de mesmo preço e uma taxa fixa de R$ 7 custam R$ 34. Qual o preço de cada caderno? Tente por 3 minutos. Pista: chame o preço de x. Resolução: 3x + 7 = 34; subtraia 7 dos dois lados, obtendo 3x = 27; divida por 3: x = 9 reais. Erro comum: dividir 34 por 3 antes de retirar a taxa. Se errar, revise operações inversas no módulo gratuito da OBMEP. Se acertar, descubra quantos cadernos de R$ 9 cabem em um orçamento de R$ 61 com a mesma taxa.",
+      "desc_en": "Beginner level. Practice translating sentences into equations to solve problems without guessing. New original practice exercise (not an official exam question): three equally priced notebooks and a fixed fee of R$ 7 cost R$ 34. What is the price of each notebook? Try for 3 minutes. Hint: call the price x. Solution: 3x + 7 = 34; subtract 7 from both sides to obtain 3x = 27; divide by 3: x = 9 reais. Common mistake: dividing 34 by 3 before removing the fee. If incorrect, review inverse operations in the free OBMEP module. If correct, find how many R$ 9 notebooks fit within a R$ 61 budget with the same fee.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44",
+      "source": "OBMEP/IMPA",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Desafio — capacidade e tempo de atendimento",
       "desc": "Novo treino autoral (30/12/2026), não questão oficial. Nível básico a intermediário. Treine capacidade e identificação de gargalos para justificar decisões. Reserve 4 minutos: um serviço recebe 36 pedidos por hora e dois atendentes processam 15 pedidos por hora cada. Quantos pedidos ficam acumulados após 2 horas, começando sem fila e mantendo taxas constantes? Pista: compare entrada e capacidade total. Resolução: 36 − 2 × 15 = 6 pedidos por hora; em 2 horas, 12 pedidos. Erro comum: usar a capacidade de apenas um atendente. Se errar, revise taxas e multiplicação; se acertar, calcule a capacidade mínima adicional para impedir o crescimento da fila. Consulte as provas e gabaritos definitivos da CGE-SP 2025 no acervo FGV para prática complementar.",
       "title_en": "Challenge — service capacity and processing time",
@@ -285,6 +295,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Equações de primeiro grau — encontre o valor desconhecido",
+      "title_en": "Linear equations — find the unknown value",
+      "desc": "Nível básico. Treine a tradução de frases em equações para resolver problemas sem adivinhação. Novo treino autoral (não é questão oficial): três cadernos de mesmo preço e uma taxa fixa de R$ 7 custam R$ 34. Qual o preço de cada caderno? Tente por 3 minutos. Pista: chame o preço de x. Resolução: 3x + 7 = 34; subtraia 7 dos dois lados, obtendo 3x = 27; divida por 3: x = 9 reais. Erro comum: dividir 34 por 3 antes de retirar a taxa. Se errar, revise operações inversas no módulo gratuito da OBMEP. Se acertar, descubra quantos cadernos de R$ 9 cabem em um orçamento de R$ 61 com a mesma taxa.",
+      "desc_en": "Beginner level. Practice translating sentences into equations to solve problems without guessing. New original practice exercise (not an official exam question): three equally priced notebooks and a fixed fee of R$ 7 cost R$ 34. What is the price of each notebook? Try for 3 minutes. Hint: call the price x. Solution: 3x + 7 = 34; subtract 7 from both sides to obtain 3x = 27; divide by 3: x = 9 reais. Common mistake: dividing 34 by 3 before removing the fee. If incorrect, review inverse operations in the free OBMEP module. If correct, find how many R$ 9 notebooks fit within a R$ 61 budget with the same fee.",
+      "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44",
+      "source": "OBMEP/IMPA",
+      "date": "2026-12-30",
+      "id": "obmep-equacoes-primeiro-grau-cadernos",
+      "type": "Site",
+      "s": "mat"
+    },
     {
       "title": "Desafio — capacidade e tempo de atendimento",
       "desc": "Novo treino autoral (30/12/2026), não questão oficial. Nível básico a intermediário. Treine capacidade e identificação de gargalos para justificar decisões. Reserve 4 minutos: um serviço recebe 36 pedidos por hora e dois atendentes processam 15 pedidos por hora cada. Quantos pedidos ficam acumulados após 2 horas, começando sem fila e mantendo taxas constantes? Pista: compare entrada e capacidade total. Resolução: 36 − 2 × 15 = 6 pedidos por hora; em 2 horas, 12 pedidos. Erro comum: usar a capacidade de apenas um atendente. Se errar, revise taxas e multiplicação; se acertar, calcule a capacidade mínima adicional para impedir o crescimento da fila. Consulte as provas e gabaritos definitivos da CGE-SP 2025 no acervo FGV para prática complementar.",
