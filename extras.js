@@ -54,9 +54,17 @@ function journeyActive(path){
  if(mission&&ids.includes(mission.id)&&mission.phase!=="done")return mission;
  return ids.map(id=>j.paused[id]).find(m=>m&&m.phase!=="done")||null;
 }
+function renderJourneyStart(){
+ const paths=subjects.map(s=>({s,j:journeySummary(s.id),active:journeyActive(s.id)}));
+ const resume=paths.find(x=>x.active&&x.s.id===selectedSubject())||paths.find(x=>x.active)||paths.find(x=>x.s.id===selectedSubject()&&x.j.done>0&&x.j.next)||paths.find(x=>x.j.done>0&&x.j.next);
+ return `<div class="guided-start"><header class="guided-start-hero"><div><h1>Começar do zero</h1><p>Não precisa saber nada antes de começar. Vamos construir seu conhecimento, uma missão de cada vez.</p></div><img src="./assets/clever-dolphin.svg" width="112" height="112" alt=""></header>
+ <section class="guided-method" aria-label="Como funciona"><div><span aria-hidden="true">1</span><b>Entenda</b><small>Uma ideia por vez</small></div><div><span aria-hidden="true">2</span><b>Pratique</b><small>Com pistas e correções</small></div><div><span aria-hidden="true">3</span><b>Avance</b><small>Desbloqueie novas missões</small></div></section>
+ ${resume?`<section class="guided-resume"><div><small>Continue de onde parou</small><h2>${safe(resume.s.name)}</h2><p>${safe(lessons.find(l=>l.id===(resume.active?.id||resume.j.next))?.t||"")}</p></div>${journeyLink("Retomar missão →","#primeiros-passos/"+(resume.active?.id||resume.j.next))}</section>`:""}
+ <section class="guided-paths"><h2>Escolha sua jornada</h2><p class="muted">Comece pelos fundamentos da matéria que você escolher.</p><div class="guided-path-list">${paths.map(({s,j,active})=>{const next=active?.id||j.next||journeyPathIds(s.id)[0],group=journeySubjectGroups[s.id].find(g=>g.ids.includes(next)),pct=Math.round(j.done/j.total*100);return `<a class="guided-path-card" href="#primeiros-passos/${s.id}"><span class="guided-path-icon" aria-hidden="true">${s.icon}</span><div class="guided-path-info"><h3>${safe(s.name)}</h3><p>${j.next?safe(group.name):"Trilha concluída"} · ${safe(lessons.find(l=>l.id===next).t)}</p><div class="guided-path-progress"><div class="journey-progress" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small>${j.done}/${j.total} <span>missões</span></small></div></div><span class="guided-path-cta">${j.next?(j.done||active?"Continuar":"Começar"):"Revisar"} <span aria-hidden="true">›</span></span></a>`}).join("")}</div></section></div>`;
+}
 function renderJourney(){
- const id=location.hash.split("/")[1],path=journeyIds.includes(id)?journeyPathOf(id):SUB[id]?id:id==="outras"?null:selectedSubject();
- if(!path)return head("Primeiros passos","Escolha a matéria para começar uma jornada guiada.")+subjectChooser();
+ const id=location.hash.split("/")[1],path=journeyIds.includes(id)?journeyPathOf(id):SUB[id]?id:null;
+ if(!path)return renderJourneyStart();
  if(id&&journeyIds.includes(id)&&journeyUnlocked(id))return renderMission(id);
  const active=journeyActive(path),j=journeySummary(path),groups=journeySubjectGroups[path];
  const next=active?.id||j.next||journeyPathIds(path)[0];
@@ -64,7 +72,7 @@ function renderJourney(){
  const subject=SUB[path].name;
  const coreDone=mathJourneyIds.filter(id=>!lessons.find(l=>l.id===id)?.enrichment&&journeyDone(id)).length;
  const coreTotal=mathJourneyIds.filter(id=>!lessons.find(l=>l.id===id)?.enrichment).length;
- return `<div class="row between"><a class="text-link" href="#trilhas/${path}">← ${safe(subject)}</a><a class="text-link" href="#trilhas">Trocar matéria</a></div>
+ return `<div class="row between"><a class="text-link" href="#primeiros-passos">← Escolher jornada</a><a class="text-link" href="#trilhas/${path}">Explorar aulas</a></div>
  <section class="journey-head guided-journey-head"><div><h1>${path==="mat"?"Matemática do zero":safe(subject)}</h1><p>${path==="mat"?"Aprenda uma ideia por vez, do ensino fundamental à introdução universitária.":"Aprenda uma ideia por vez, com teoria, exemplo e prática."}</p><div class="journey-current"><small>${active?"Continue de onde parou":j.next?"Sua próxima missão":"Trilha concluída"}</small><strong>${safe(lessons.find(l=>l.id===next)?.t||"Revisar")}</strong></div>${journeyLink(active?"Retomar missão →":j.next?"Começar missão →":"Revisar primeira missão", "#primeiros-passos/"+next)}</div><div class="guided-journey-illustration" aria-hidden="true"><img src="./assets/clever-dolphin.svg" alt="" width="100" height="100"><span>${path==="mat"?"1 + 1 = 2":safe(SUB[path].icon)}</span></div></section>
  <div class="journey-stats"><div><span class="stat-flag">✓</span><div><small>Missões concluídas</small><strong>${j.done}/${j.total}</strong></div></div><div><span class="stat-gem">✦</span><div><small>Experiência</small><strong>${j.xp} XP</strong></div></div><div><span class="stat-flame">↗</span><div><small>Sequência</small><strong>${j.streak} ${j.streak===1?"dia":"dias"}</strong></div></div></div>
  <div class="row">${link("Ver evolução da matéria","#progresso/"+path,"outline")}</div><section class="panel guided-roadmap"><div class="journey-map-top"><h2>Sua trilha</h2><p>${pct}% concluído</p></div><div class="journey-progress" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><p class="small muted">${path==="mat"?coreDone+" de "+coreTotal+" missões de base e aprofundamento escolar concluídas. A matemática universitária é opcional para o vestibular.":"Abra uma etapa para ver suas missões."}</p>
