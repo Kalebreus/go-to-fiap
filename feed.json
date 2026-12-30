@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Escrita — conectores de contraste",
+      "title_en": "Writing — contrast connectors",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: una as frases «A biblioteca estava aberta. Não havia lugares livres.» em uma frase que expresse contraste. Tente por 3 minutos. Pista: escolha um conector de oposição. Resolução possível: «A biblioteca estava aberta, mas não havia lugares livres.» Erro comum: usar «portanto», que indica conclusão. Se errar, revise a diferença entre oposição e conclusão; se acertar, reescreva usando «embora» e ajuste o verbo. Explore gratuitamente os materiais de leitura e escrita da RTP Ensina, em português europeu.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: combine the Portuguese sentences «A biblioteca estava aberta. Não havia lugares livres.» (The library was open. There were no free seats.) into one sentence expressing contrast. Try for 3 minutes. Hint: choose a contrast connector. Possible solution: «A biblioteca estava aberta, mas não havia lugares livres.» (The library was open, but there were no free seats.) Common mistake: using «portanto» (therefore), which indicates a conclusion. If incorrect, review the difference between contrast and conclusion; if correct, rewrite using «embora» (although) and adjust the verb. Explore RTP Ensina’s free reading and writing materials in European Portuguese.",
+      "url": "https://ensina.rtp.pt/tema/leitura-e-escrita/",
+      "source": "RTP Ensina — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Lógica de programação — iluminação automática",
       "title_en": "Programming logic — automatic lighting",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: uma lâmpada liga somente quando está escuro E há movimento. Em 3 minutos, determine se ela liga quando está escuro sem movimento e quando há movimento durante o dia. Pista: E exige duas condições verdadeiras. Resolução: não liga em nenhum dos dois casos; cada caso tem uma condição falsa. Erro comum: trocar E por OU. Se errar, monte uma tabela com as quatro combinações; se acertar, acrescente um interruptor manual que possa ligar a lâmpada independentemente das condições. Estude condicionais no curso gratuito de JavaScript da Khan Academy (em inglês).",
@@ -33,6 +43,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Escrita — conectores de contraste",
+      "title_en": "Writing — contrast connectors",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: una as frases «A biblioteca estava aberta. Não havia lugares livres.» em uma frase que expresse contraste. Tente por 3 minutos. Pista: escolha um conector de oposição. Resolução possível: «A biblioteca estava aberta, mas não havia lugares livres.» Erro comum: usar «portanto», que indica conclusão. Se errar, revise a diferença entre oposição e conclusão; se acertar, reescreva usando «embora» e ajuste o verbo. Explore gratuitamente os materiais de leitura e escrita da RTP Ensina, em português europeu.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: combine the Portuguese sentences «A biblioteca estava aberta. Não havia lugares livres.» (The library was open. There were no free seats.) into one sentence expressing contrast. Try for 3 minutes. Hint: choose a contrast connector. Possible solution: «A biblioteca estava aberta, mas não havia lugares livres.» (The library was open, but there were no free seats.) Common mistake: using «portanto» (therefore), which indicates a conclusion. If incorrect, review the difference between contrast and conclusion; if correct, rewrite using «embora» (although) and adjust the verb. Explore RTP Ensina’s free reading and writing materials in European Portuguese.",
+      "url": "https://ensina.rtp.pt/tema/leitura-e-escrita/",
+      "source": "RTP Ensina — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "id": "cd-escrita-conectores-contraste",
+      "type": "Site",
+      "s": "por"
+    },
     {
       "title": "Lógica de programação — iluminação automática",
       "title_en": "Programming logic — automatic lighting",
