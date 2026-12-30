@@ -69,3 +69,52 @@ for(const fn of ["renderHome()","renderPractice()","renderExam()","renderAgenda(
 }
 console.log("PASS: Neutral public pages, stable resource IDs, saved session migration and filtering of old or future exam-specific materials.");
 console.log("PASS: 92 lessons, 235 unique questions, bilingual coverage, balanced practice and mocks, old diagnostics, saved answers, no duplicate history, corrected errors and strengthened topics.");
+
+// A subject selection is never a global or mathematics-only plan.
+run('state=emptyState();quiz=null;mission=null;location.hash="#inicio";appStarted=true;');
+assert.equal(run('journeyIds.length'),92);
+assert.equal(run('new Set(journeyIds).size'),92);
+for(const s of js('subjects.map(s=>s.id)')){
+ const code=JSON.stringify(s);
+ run('location.hash="#trilhas/"+'+code+';render()');
+ assert.equal(run('selectedSubject()'),s);
+ assert.match(run('main.innerHTML'),new RegExp('#primeiros-passos/'+s));
+ assert.equal(run('journeyPathIds('+code+').every(id=>journeyPathOf(id)==='+code+')'),true);
+ assert.equal(run('journeyPathIds('+code+').length===subjInfo('+code+').length'),true);
+ run('location.hash="#primeiros-passos/"+'+code+';render()');
+ const first=run('journeySummary('+code+').next');
+ assert.match(run('main.innerHTML'),new RegExp('#primeiros-passos/'+first));
+ run('location.hash="#primeiros-passos/"+'+JSON.stringify(first)+';render()');
+ assert.equal(run('mission.questions.every(q=>q.s==='+code+')'),true);
+ run('quiz=null;location.hash="#pratica/"+'+code+';render();learnStart('+code+')');
+ assert.equal(run('quiz.questions.every(q=>q.s==='+code+')'),true);
+ assert.equal(run('quiz.returnTo'),'pratica/'+s);
+ run('quiz=null;location.hash="#pratica/"+'+code+';startPractice({s:'+code+',size:5})');
+ assert.equal(run('quiz.questions.every(q=>q.s==='+code+')'),true);
+ run('quiz=null;location.hash="#progresso/"+'+code+';render()');
+ assert.match(run('main.innerHTML'),new RegExp('#trilhas/'+s));
+}
+run('state=emptyState();mission=null;quiz=null;location.hash="#primeiros-passos/nat-1";render();journeyAction("journeyStart");');
+const n=run('mission.questions.length');
+for(let i=0;i<n;i++){
+ run('journeyAction("journeyChoose",mission.questions[mission.index].c);journeyAction("journeyCheck");journeyAction("journeyNext")');
+}
+assert.equal(run('subjProgress("nat").done'),1);
+assert.equal(run('subjProgress("mat").done'),0);
+assert.equal(run('subjProgress("nat").n'),n);
+assert.equal(run('subjProgress("mat").n'),0);
+assert.equal(run('journeyPathOf(location.hash.split("/")[1])'),'nat');
+assert.equal(run('studyEvidence("nat").unique'),n);
+assert.equal(run('studyEvidence("mat").unique'),0);
+assert.equal(run('evolutionData("nat").good'),n);
+assert.equal(run('evolutionData("mat").good'),0);
+run('location.hash="#inicio";render();');
+assert.match(run('main.innerHTML'),/Ciências da Natureza/);
+assert.match(run('main.innerHTML'),/1\/8/);
+assert.equal(JSON.parse(storage["foco-fiap-v1"]).selectedSubject,"nat");
+assert.equal(run('examTranslations["Ver evolução da matéria"]'),"View subject progress");
+run('for(const l of subjInfo("nat"))state.done[l.id]=Date.now()');
+assert.equal(run('nextActivityLesson("nat-8")'),null);
+assert.match(run('nextActivityLink("nat-8")'),/#progresso\/nat/);
+assert.equal(run('journeyNextId("nat-8")'),undefined);
+console.log("PASS: all seven subject paths, recommended and customized quizzes, subject progress isolation, next activity and persisted subject selection.");

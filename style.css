@@ -186,3 +186,18 @@ body.dark{--home-soft:#213c3d;--home-ink:#b7f5e1}
 .daily-study>div{flex:1;min-width:0}.daily-study h2,.evidence-panel h2{margin-bottom:7px}.daily-study p{margin-bottom:12px}.daily-study .track{margin-top:6px}
 .evidence-panel{margin:0 0 18px}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.evidence-grid>div{border:1px solid var(--border,#d9e1e8);padding:14px;border-radius:12px;min-width:0}.evidence-grid b{display:block;font-size:1.65rem;line-height:1.2;color:var(--success,#197454)}.evidence-grid small{display:block;line-height:1.45;margin-top:4px}.evidence-panel p{margin:10px 0}.evidence-panel ul{padding-inline-start:18px;margin:12px 0}.evidence-panel .row{margin-top:12px}.testday[hidden]{display:none!important}body.dark .goal-choice:not(.active){background:#19283d;color:#e9eff8}
 @media(max-width:600px){.daily-study{align-items:stretch;flex-direction:column}.daily-study .btn{width:100%}.evidence-grid{gap:6px}.evidence-grid>div{padding:9px}.evidence-grid b{font-size:1.4rem}.evidence-grid small{font-size:.73rem}.goal-choice{padding:8px 10px}}
+
+/* Subject selection and progress — compact cards, no horizontal overflow. */
+.subject-picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.subject-picker-grid .subject-card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:var(--txt);min-width:0}
+.subject-picker-grid .subject-card:hover,.subject-picker-grid .subject-card:focus-visible{border-color:var(--purple)}
+.subject-picker-grid .subject-card .subject-main{align-items:center;min-width:0}
+.subject-picker-grid .subject-card h3{font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.subject-picker-grid .subject-card>p{font-size:.85rem;line-height:1.35;flex:1}
+.subject-progress-panel{display:grid;gap:12px;margin-bottom:14px}
+.subject-progress-panel .home-metrics{min-width:0}
+.subject-progress-panel>.row{flex-wrap:wrap}
+.subject-progress-panel>.row h2{min-width:0;overflow-wrap:anywhere}
+.page.inicio .subject-progress-panel{margin:0}
+@media(max-width:560px){.subject-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subject-picker-grid .subject-card{padding:11px;gap:7px}.subject-picker-grid .subject-card .subject-main{align-items:flex-start;gap:7px}.subject-picker-grid .subject-icon{width:30px;height:30px;font-size:.85rem;flex-shrink:0}.subject-picker-grid .small{font-size:.72rem;gap:4px}.subject-picker-grid .subject-card>p{font-size:.77rem}.subject-picker-grid .subject-card h3{font-size:.89rem}}
+@media(max-width:340px){.subject-picker-grid{grid-template-columns:1fr}}

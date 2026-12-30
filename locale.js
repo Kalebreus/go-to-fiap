@@ -10,6 +10,8 @@ document.documentElement.lang=lang;
 const en=lang==="en";
 const exact=s=>Object.prototype.hasOwnProperty.call(dict,s)?dict[s]:undefined;
 const patterns=[
+[/^(\d+)\/(\d+) concluídas$/,"$1/$2 completed"],
+[/^← (.+)$/,(m,s)=>"← "+tr(s)],
 [/^(\d+) min$/,"$1 min"],
 
 [/^(\d+) de (\d+) aulas concluídas(.*)$/,"$1 of $2 lessons completed$3"],
