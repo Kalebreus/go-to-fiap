@@ -14,6 +14,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"exam-expansion-2026-12-30",date:"2026-12-30",title:"Ciências da Natureza e Ciências Humanas",desc:"48 questões autorais com resolução comentada e 16 aulas novas em português e inglês. Treinos por objetivo, meta diária de cinco questões e indicadores de evolução.",route:"#pratica",section:"Plataforma"},
   {id:"bilingual-2026-12-29",date:"2026-12-29",title:"Idioma inglês e português",desc:"Interface, aulas, questões e materiais disponíveis em dois idiomas. A escolha é salva sem alterar o progresso.",route:"#inicio",section:"Plataforma"},
   {id:"math-mastery-2026-12-29",date:"2026-12-29",title:"Matemática do zero ao avançado",desc:"Trilha com 51 missões de matemática, explicações guiadas e exemplos passo a passo, do ensino fundamental à introdução universitária. Aprofundamento opcional separado dos simulados FIAP.",route:"#primeiros-passos",section:"Plataforma"},
   {id:"guided-flow-2026-12-29",date:"2026-12-29",title:"Nova jornada de estudo",desc:"Uma atividade por vez, botão Próxima atividade, registro imediato de respostas e aulas concluídas, retomada da sessão e início com navegação simplificada.",route:"#pratica",section:"Plataforma"},

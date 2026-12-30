@@ -1,7 +1,7 @@
 /* Bilingual display layer. Route keys, answer indexes and storage keys are untouched.
    Both language packs are cached as normal app assets. No translation service used. */
 (()=>{
-const dict=window.CD_EN||{}, key="clever-dolphin-display-language";
+const dict=Object.assign(window.CD_EN||{},examTranslations), key="clever-dolphin-display-language";
 let saved;try{saved=localStorage.getItem(key)}catch{}
 const requested=new URL(location.href).searchParams.get("lang");
 const lang=requested==="en"?"en":requested==="pt-BR"||requested==="pt"?"pt-BR":saved==="en"?"en":"pt-BR";
@@ -10,6 +10,8 @@ document.documentElement.lang=lang;
 const en=lang==="en";
 const exact=s=>Object.prototype.hasOwnProperty.call(dict,s)?dict[s]:undefined;
 const patterns=[
+[/^(\d+) min$/,"$1 min"],
+
 [/^(\d+) de (\d+) aulas concluídas(.*)$/,"$1 of $2 lessons completed$3"],
 [/^(\d+) aulas concluídas$/,"$1 lessons completed"],
 [/^(\d+) de (\d+) missões de base e aprofundamento escolar concluídas\. A matemática universitária é opcional para o vestibular\.$/,"$1 of $2 school-level missions completed. University mathematics is optional for the entrance exam."],
