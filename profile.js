@@ -9,11 +9,12 @@ function cleanProfile(value={}){
  const v=value&&typeof value==="object"?value:{},email=profileCleanText(v.email,254),phone=profileCleanText(v.phone,40);
  return {name:profileCleanText(v.name,60),email:profileEmailValid(email)?email:"",phone:profilePhoneValid(phone)?phone:"",photo:profilePhotoValid(v.photo)?v.photo:"",interests:subjects.filter(s=>Array.isArray(v.interests)&&v.interests.includes(s.id)).map(s=>s.id)};
 }
-function readPrivateProfile(){try{return cleanProfile(JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}"))}catch{return cleanProfile()}}
-let privateProfile=readPrivateProfile(), profileDraftPhoto="",profilePhotoJob=0;
-function savePrivateProfile(value){
- const normalized=cleanProfile(value);
- try{localStorage.setItem(PROFILE_KEY,JSON.stringify(normalized));privateProfile=normalized;return true}catch{return false}
+function readPrivateProfile(){return cleanProfile(privateProfile)}
+let privateProfile=cleanProfile(), profileDraftPhoto="",profilePhotoJob=0;
+async function savePrivateProfile(value){
+ if(vaultMode!=="unlocked")return false;
+ const previous=privateProfile;privateProfile=cleanProfile(value);
+ const ok=await vaultSave();if(!ok){privateProfile=previous;vaultLastPayload="";return false}return true;
 }
 function profileAvatar(photo=privateProfile.photo, cls=""){
  return '<span class="profile-avatar '+safe(cls)+'">'+(profilePhotoValid(photo)?'<img src="'+safe(photo)+'" alt="Foto de perfil">':'<img src="./assets/clever-dolphin.svg" alt="">')+'</span>';
@@ -21,16 +22,11 @@ function profileAvatar(photo=privateProfile.photo, cls=""){
 function profileDisplayName(){return privateProfile.name?'<span data-no-translate>'+safe(privateProfile.name)+'</span>':"Estudante"}
 function updateProfileNav(){const a=document.querySelector("#sidebarProfile");if(a)a.innerHTML=profileAvatar(privateProfile.photo,"profile-avatar-small")+'<span class="profile-nav-name"><b>'+profileDisplayName()+'</b><small>Meu perfil</small></span><span aria-hidden="true">›</span>'}
 function profileDateKey(ms){return new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}
-function readLocalUsage(){
- try{const value=JSON.parse(localStorage.getItem(USAGE_KEY)||"{}");
- return {firstSeen:typeof value.firstSeen==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value.firstSeen)?value.firstSeen:profileDateKey(Date.now()),seconds:Number.isFinite(value.seconds)&&value.seconds>=0?value.seconds:0}}
- catch{return {firstSeen:profileDateKey(Date.now()),seconds:0}}
-}
-let profileUsage=readLocalUsage(),usageVisibleAt=null,usageStorageOK=true;
+function readLocalUsage(){return {...profileUsage}}
+let profileUsage={firstSeen:profileDateKey(Date.now()),seconds:0},usageVisibleAt=null,usageStorageOK=true;
 function usageWrite(delta=0){
- const current=readLocalUsage(),next={firstSeen:[current.firstSeen,profileUsage.firstSeen].sort()[0],seconds:Math.max(current.seconds,profileUsage.seconds)+Math.max(0,delta)};
- profileUsage=next;
- try{localStorage.setItem(USAGE_KEY,JSON.stringify(next));usageStorageOK=true}catch{usageStorageOK=false}
+ profileUsage={...profileUsage,seconds:profileUsage.seconds+Math.max(0,delta)};
+ if(appStarted&&vaultMode==="unlocked")void vaultSave().then(ok=>{usageStorageOK=ok;updateProfileUsageDisplay()});
 }
 function usageCheckpoint(stop=false,now=Date.now()){
  if(usageVisibleAt!==null){const delta=Math.max(0,Math.min((now-usageVisibleAt)/1000,30));usageWrite(delta);usageVisibleAt=stop?null:now}
@@ -68,7 +64,7 @@ function profileSubjectCard(p){
  return '<a class="profile-subject" href="#progresso/'+s.id+'"><span class="subject-icon" style="background:'+safe(s.color)+'">'+safe(s.icon)+'</span><div class="profile-subject-body"><div class="profile-card-row"><h3>'+safe(s.name)+'</h3><b>'+p.pct+'%</b></div><div class="profile-card-row profile-subject-meta"><span>'+p.done+'/'+p.items.length+' <span>aulas</span></span></div>'+progress(p.pct,s.color)+'</div><span class="profile-chevron" aria-hidden="true">›</span></a>';
 }
 function profileContacts(){
- return '<section class="panel profile-section"><h2>Minhas informações pessoais</h2><div class="profile-contact-row"><span>E-mail</span><b>'+ (privateProfile.email?"Adicionado":"Não informado")+'</b></div><div class="profile-contact-row"><span>Telefone</span><b>'+ (privateProfile.phone?"Adicionado":"Não informado")+'</b></div><ul class="short-list small muted"><li>Os dados ficam neste navegador.</li><li>Não são enviados nem verificados.</li><li>Não é uma conta online.</li><li>Quem usa o dispositivo pode ver os dados.</li><li>Informar contatos é opcional.</li></ul>'+link("Editar dados","#perfil/editar","outline")+'</section>';
+ return '<section class="panel profile-section"><h2>Minhas informações pessoais</h2><div class="profile-contact-row"><span>E-mail</span><b>'+ (privateProfile.email?"Adicionado":"Não informado")+'</b></div><div class="profile-contact-row"><span>Telefone</span><b>'+ (privateProfile.phone?"Adicionado":"Não informado")+'</b></div><ul class="short-list small muted"><li>Os dados ficam neste navegador.</li><li>Não são enviados nem verificados.</li><li>Não é uma conta online.</li><li>Bloqueie o cofre ao compartilhar o dispositivo.</li><li>Informar contatos é opcional.</li></ul>'+link("Editar dados","#perfil/editar","outline")+'</section>';
 }
 function profileCommunity(){
  const interests=subjects.filter(s=>privateProfile.interests.includes(s.id));
@@ -81,9 +77,10 @@ function renderProfile(){
  '<section class="panel profile-section"><h2>Sua jornada de estudos</h2><p><span>Estudante desde</span> · '+safe(profileDayDisplay(first))+'</p><div class="profile-stage-progress"><div class="profile-card-row"><strong>Experiência de estudo</strong><span>'+(stage.next===null?'Etapa alcançada':summary.done+'/'+stage.next+' <span>aulas</span>')+'</span></div>'+progress(stage.next===null?100:100*summary.done/stage.next,"#57cab2")+'<p>'+safe(stageGoal)+'</p></div><div class="profile-metric-grid" aria-label="Resumo de estudo">'+[['◷','Tempo com o app visível',profileDuration(profileVisibleSeconds()),'data-profile-usage'],['✓','Aulas concluídas',summary.done+'/'+lessons.length,''],['◎','Questões diferentes praticadas',summary.unique,''],['↗','Dias de estudo',summary.days,'']].map(([icon,label,value,attr])=>'<div class="panel profile-metric"><span class="profile-metric-icon" aria-hidden="true">'+icon+'</span><strong '+attr+'>'+safe(value)+'</strong><small>'+label+'</small></div>').join("")+'</div><ul class="short-list small muted"><li>O tempo visível é estimado desde esta versão.</li><li>Experiência não representa formação acadêmica.</li><li>O histórico fica neste navegador.</li></ul><p class="small muted" data-profile-usage-warning '+(usageStorageOK?'hidden':'')+'>Não foi possível salvar o tempo de uso neste navegador.</p></section>'+
  '<section class="panel profile-section profile-strengths"><h2>Suas melhores habilidades</h2>'+(summary.strong.length?'<div class="profile-strong-list">'+summary.strong.map(p=>'<div class="profile-strong-card"><span class="subject-icon" style="background:'+p.s.color+'">'+safe(p.s.icon)+'</span><div><b>'+safe(p.s.name)+'</b><small>'+p.recentCount+' <span>questões recentes diferentes</span></small></div><strong>'+p.recentAccuracy+'%</strong></div>').join("")+'</div>':'<div class="profile-empty"><span aria-hidden="true">✦</span><div><b>Estamos descobrindo suas habilidades.</b><p>Pratique em dias diferentes.</p></div></div>')+'<details class="profile-explain"><summary>Como avaliamos</summary><ul class="short-list"><li>Pelo menos 5 questões diferentes.</li><li>80% ou mais de acertos recentes.</li><li>Acertos em 2 tópicos.</li><li>Acertos em pelo menos 2 dias.</li></ul></details><p class="small muted">Não é uma garantia de domínio.</p></section>'+
  '<section class="profile-section"><h2>Seu avanço nas matérias</h2><div class="profile-subject-list">'+summary.per.map(profileSubjectCard).join("")+'</div><p class="small muted">A porcentagem indica aulas concluídas, não domínio.</p></section>'+
- '<div class="profile-bottom-grid">'+profileCommunity()+profileContacts()+'</div>';
+ '<div class="profile-bottom-grid">'+profileCommunity()+profileContacts()+'</div><section class="panel profile-section"><h2>Segurança dos dados</h2><p id="securityState" role="status"></p><p class="small muted">A senha protege os dados locais. Não compartilhe a senha nem deixe o cofre aberto em dispositivos compartilhados.</p>'+(["unlocked","conflict"].includes(vaultMode)?btn("Exportar backup criptografado","export","outline"):'<button class="btn primary" type="button" data-vault-enable>Proteger dados</button>')+'</section>';
 }
 function renderProfileEdit(){
+ if(vaultMode!=="unlocked")return head("Proteja seus dados","Crie um cofre para editar e salvar informações pessoais.")+'<section class="panel"><button type="button" class="btn primary" data-vault-enable>Proteger dados</button><p class="small muted">O modo visitante não salva informações pessoais.</p></section>';
  profileDraftPhoto=privateProfile.photo;profilePhotoJob++;
  return '<div class="profile-page-head"><h1>Personalize suas informações</h1>'+link("Voltar","#perfil","outline")+'</div><form id="profileForm" class="profile-form" novalidate autocomplete="off"><section class="panel profile-section"><h2>Foto e nome</h2><div class="profile-photo-editor"><div id="profilePhotoPreview">'+profileAvatar(profileDraftPhoto)+'</div><div><label class="btn primary profile-file-label" for="profilePhoto">Escolher foto</label><input class="profile-file-input" id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Escolher foto"><button class="btn outline" type="button" id="profileRemovePhoto">Remover foto</button><p class="small muted">JPEG, PNG, WebP ou GIF, até 10 MB.</p><p class="small muted">A foto é recortada e salva neste navegador.</p><p id="profilePhotoStatus" class="small" role="status" aria-live="polite"></p></div></div><label for="profileName">Nome ou apelido</label><input id="profileName" type="text" maxlength="60" value="'+safe(privateProfile.name)+'" placeholder="Como quer ser chamado?" ><label for="profileEmail">E-mail (opcional)</label><input id="profileEmail" type="email" maxlength="254" inputmode="email" value="'+safe(privateProfile.email)+'" placeholder="nome@exemplo.com" autocomplete="off"><label for="profilePhone">Telefone (opcional)</label><input id="profilePhone" type="tel" maxlength="40" value="'+safe(privateProfile.phone)+'" placeholder="+55 (11) 99999-9999" autocomplete="off"><p class="small muted">Os contatos são opcionais e ficam neste navegador.</p><p class="small muted">Menores de idade devem evitar informar contatos pessoais.</p></section><section class="panel profile-section"><h2>Áreas de interesse</h2><p class="muted">Escolha seus assuntos de interesse. Isso não conecta você a salas de chat.</p><div class="profile-interest-grid">'+subjects.map(s=>'<label class="profile-interest"><input type="checkbox" name="profileInterest" value="'+s.id+'" '+(privateProfile.interests.includes(s.id)?"checked":"")+'><span class="subject-icon" style="background:'+safe(s.color)+'">'+safe(s.icon)+'</span><span>'+safe(s.name)+'</span></label>').join("")+'</div></section><p id="profileFormStatus" role="status" aria-live="polite" class="small profile-form-status"></p><div class="row profile-form-actions"><button id="profileSave" class="btn primary" type="submit">Salvar perfil</button>'+link("Cancelar","#perfil","outline")+'</div></form><details class="panel profile-explain"><summary>Privacidade e dados locais</summary><p>Apague nome, foto, contatos e interesses.</p><p>Seu progresso de estudo será mantido.</p><button type="button" id="profileClear" class="btn outline">Apagar dados do perfil</button></details>';
 }
@@ -112,23 +109,25 @@ document.addEventListener("change",async e=>{
  catch{if(job===profilePhotoJob&&form===document.querySelector("#profileForm"))profilePhotoStatus("Não foi possível abrir a foto. Escolha uma imagem válida de até 10 MB.")}
  finally{if(job===profilePhotoJob&&form===document.querySelector("#profileForm")){saveButton.disabled=false;e.target.value=""}}
 });
-document.addEventListener("submit",e=>{
+document.addEventListener("submit",async e=>{
  if(e.target.id!=="profileForm")return;e.preventDefault();
  const form=e.target,email=form.querySelector("#profileEmail").value.trim(),phone=form.querySelector("#profilePhone").value.trim(),status=form.querySelector("#profileFormStatus");
  if(form.querySelector("#profileSave").disabled)return;
  if(!profileEmailValid(email)){status.textContent="Informe um e-mail válido ou deixe o campo vazio.";form.querySelector("#profileEmail").focus();return}
  if(!profilePhoneValid(phone)){status.textContent="Informe um telefone válido com 7 a 15 dígitos ou deixe o campo vazio.";form.querySelector("#profilePhone").focus();return}
- if(!savePrivateProfile({name:form.querySelector("#profileName").value,email,phone,photo:profileDraftPhoto,interests:[...form.querySelectorAll('[name="profileInterest"]:checked')].map(el=>el.value)})){status.textContent="Não foi possível salvar o perfil neste navegador.";return}
- updateProfileNav();setToast("Perfil salvo neste dispositivo.");go("perfil");
+ form.querySelector("#profileSave").disabled=true;
+ if(!await savePrivateProfile({name:form.querySelector("#profileName").value,email,phone,photo:profileDraftPhoto,interests:[...form.querySelectorAll('[name="profileInterest"]:checked')].map(el=>el.value)})){status.textContent="Não foi possível salvar o perfil neste navegador.";form.querySelector("#profileSave").disabled=false;return}
+ updateProfileNav();setToast("Perfil salvo e criptografado.");go("perfil");
 });
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
+ if(e.target.closest("[data-vault-enable]")){if(vaultMode==="guest")vaultGate("setup",{running:true});else setToast("Reabra o app para acessar o cofre.");return}
  const b=e.target.closest("#profileRemovePhoto,#profileClear");if(!b)return;
  if(b.id==="profileRemovePhoto"){profilePhotoJob++;profileDraftPhoto="";profilePreview();profilePhotoStatus("Foto removida. Salve o perfil para aplicar.");const save=document.querySelector("#profileSave");if(save)save.disabled=false;}
- else if(confirm(window.CDLanguage?.tr("Apagar os dados pessoais deste perfil? Seu progresso será mantido.")||"Apagar os dados pessoais deste perfil? Seu progresso será mantido.")){if(savePrivateProfile({})){profilePhotoJob++;updateProfileNav();setToast("Dados do perfil apagados. Seu progresso foi mantido.");go("perfil")}else setToast("Não foi possível apagar os dados do perfil.")}
+ else if(confirm(window.CDLanguage?.tr("Apagar os dados pessoais deste perfil? Seu progresso será mantido.")||"Apagar os dados pessoais deste perfil? Seu progresso será mantido.")){if(await savePrivateProfile({})){profilePhotoJob++;updateProfileNav();setToast("Dados do perfil apagados. Seu progresso foi mantido.");go("perfil")}else setToast("Não foi possível apagar os dados do perfil.")}
 });
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")usageCheckpoint(true);else usageResume()});
-window.addEventListener("pagehide",()=>usageCheckpoint(true));
-window.addEventListener("pageshow",()=>usageResume());
+document.addEventListener("visibilitychange",()=>{if(!appStarted)return;if(document.visibilityState==="hidden")usageCheckpoint(true);else usageResume()});
+window.addEventListener("pagehide",()=>{if(appStarted)usageCheckpoint(true)});
+window.addEventListener("pageshow",()=>{if(appStarted)usageResume()});
 Object.assign(examTranslations,{
  "Meu perfil":"My profile","Perfil":"Profile","Perfil de aprendizagem":"Learning profile","Perfil local com foto, dados opcionais, progresso por matéria, pontos fortes e interesses de estudo. A comunidade ainda não está conectada.":"Local profile with photo, optional contact details, progress by subject, strengths and study interests. The community is not connected yet.","Editar perfil":"Edit profile","Voltar":"Back to profile","Foto de perfil":"Profile photo",
  "Seu espaço de aprendizagem":"Your learning space","Primeiro registro":"First activity","Experiência de estudo":"Study experience","Etapa alcançada":"Stage achieved",
@@ -141,13 +140,13 @@ Object.assign(examTranslations,{
  "Minha comunidade":"My community","Ainda não conectada":"Not connected yet","Salas de chat: nenhuma conectada. Escolha os assuntos que gostaria de discutir quando a comunidade for disponibilizada.":"Chat rooms: none connected. Choose the topics you would like to discuss when the community becomes available.",
  "Áreas de interesse":"Areas of interest","Você ainda não selecionou assuntos.":"You have not selected any topics yet.","Editar interesses":"Edit interests",
  "Dados pessoais":"Personal details","E-mail":"Email","Telefone":"Phone","Adicionado":"Added","Não informado":"Not provided","Visíveis apenas na edição do perfil, neste navegador. Não são enviados para um servidor nem verificados.":"Visible only when editing the profile, in this browser. They are not sent to a server or verified.","Editar dados":"Edit details",
- "Seus dados ficam neste navegador. Não é uma conta online. Pessoas com acesso ao dispositivo podem visualizar os dados; não informe contatos pessoais se não for necessário.":"Your data stays in this browser. This is not an online account. People with access to your device can see the data; avoid entering personal contacts unnecessarily.",
+ "Seus dados ficam neste navegador. Não é uma conta online. Não informe contatos pessoais se não for necessário.":"Your data stays in this browser. This is not an online account. People with access to your device can see the data; avoid entering personal contacts unnecessarily.",
  "Foto e nome":"Personalize your profile","Escolher foto":"Choose photo","Remover foto":"Remove photo","JPEG, PNG, WebP ou GIF, até 10 MB. A foto é recortada em formato quadrado e salva localmente.":"JPEG, PNG, WebP or GIF, up to 10 MB. The photo is cropped into a square and saved locally.",
  "Nome ou apelido":"Name or nickname","Como quer ser chamado?":"What should we call you?","nome@exemplo.com":"name@example.com","E-mail (opcional)":"Email (optional)","Telefone (opcional)":"Phone (optional)","Não é necessário informar contatos para estudar. Se você for menor de idade, prefira não informar dados de contato. Estes campos não são verificados e não são compartilhados.":"Contact details are not required to study. If you are under 18, avoid providing contact information. These fields are not verified or shared.",
  "Escolha seus assuntos de interesse. Isso não conecta você a salas de chat.":"Choose potential study groups. This does not enroll you in any chat room.",
  "Salvar perfil":"Save profile","Cancelar":"Cancel","Privacidade e dados locais":"Privacy and local data","Remova seu nome, foto, telefone, e-mail e interesses deste navegador sem apagar o progresso das matérias.":"Remove your name, photo, phone, email and interests from this browser without deleting subject progress.","Apagar dados do perfil":"Delete profile details",
  "Preparando sua foto…":"Preparing your photo…","Foto pronta. Salve o perfil para aplicar.":"Photo ready. Save your profile to apply it.","Não foi possível abrir a foto. Escolha uma imagem válida de até 10 MB.":"Could not open the photo. Choose a valid image up to 10 MB.",
  "Informe um e-mail válido ou deixe o campo vazio.":"Enter a valid email or leave the field empty.","Informe um telefone válido com 7 a 15 dígitos ou deixe o campo vazio.":"Enter a valid phone number with 7 to 15 digits or leave the field empty.",
- "Não foi possível salvar o perfil neste navegador.":"Could not save the profile in this browser.","Perfil salvo neste dispositivo.":"Profile saved on this device.","Foto removida. Salve o perfil para aplicar.":"Photo removed. Save your profile to apply it.",
+ "Não foi possível salvar o perfil neste navegador.":"Could not save the profile in this browser.","Perfil salvo e criptografado.":"Profile saved on this device.","Foto removida. Salve o perfil para aplicar.":"Photo removed. Save your profile to apply it.",
  "Apagar os dados pessoais deste perfil? Seu progresso será mantido.":"Delete this profile's personal details? Your progress will be kept.","Dados do perfil apagados. Seu progresso foi mantido.":"Profile details deleted. Your progress was kept.","Não foi possível apagar os dados do perfil.":"Could not delete the profile details."
 });

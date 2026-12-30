@@ -54,3 +54,11 @@ Abra https://kalebreus.github.io/go-to-fiap/ uma vez com internet, toque em **Of
 Aulas, questões, diagnóstico, plano adaptativo, revisão, laboratório, mentoria textual local e áudios gravados da Marina são salvos localmente. A última curadoria obtida fica disponível no cache; links externos, serviços em nuvem e downloads de voz neural experimental precisam de acesso à internet. O progresso é mantido no armazenamento do navegador/dispositivo; limpá-lo ou ter os dados removidos pelo sistema pode exigir um novo download. A atualização de conteúdo local é oferecida no painel Offline quando uma nova versão estiver pronta. Não há APK ou publicação em loja.
 
 O build do estúdio gera `studio-dist/offline-version.js` com a versão e os caminhos necessários para o service worker. Nenhuma credencial ou dado pessoal é armazenado no cache do aplicativo.
+
+### Local data protection
+
+Clever Dolphin protects saved learning progress, session history, drafts, profile details and usage statistics in a password-protected local vault. It uses the browser's Web Crypto API: AES-256-GCM with a new random 96-bit nonce per write, a random 128-bit salt and PBKDF2-HMAC-SHA-256 with 600,000 iterations. The non-extractable key is held in memory while unlocked. An encrypted IndexedDB record is the canonical store; a best-effort encrypted localStorage mirror supports recovery. The initial migration checks the legacy copies and removes them only after a successful encrypted transaction. Concurrent writes use a revision check. Guest mode does not save study data or personal details.
+
+The vault is not an online account or an automatic cloud backup. Keep the password and encrypted export separately. There is no password recovery. Clear browser storage only after saving and verifying a backup. Lock the vault on shared devices; it also attempts to lock after five minutes in the background. Browser settings, public lessons and static assets are not secret or encrypted. While unlocked, malicious scripts, compromised devices, browser extensions and people with device access may still access the data. The app uses HTTPS and a restrictive content security policy; these controls are not a substitute for a security audit or server-side authentication for a future online community.
+
+Run `node tests/learning.test.cjs` for the learning and cryptographic regression tests.

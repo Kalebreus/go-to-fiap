@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"vault-security-2026-12-30",date:"2026-12-30",title:"Cofre de segurança",desc:"Perfil e progresso criptografados com senha local. Backup protegido e bloqueio manual.",section:"Plataforma"},
   {id:"ux-isolated-2026-12-30",date:"2026-12-30",title:"Interface mais simples",desc:"Textos curtos, áreas independentes e filtros por matéria. Corrigida a separação de sessões de treino e simulado.",section:"Plataforma"},
   {id:"profile-2026-12-30",date:"2026-12-30",title:"Perfil de aprendizagem",desc:"Perfil local com foto, dados opcionais, progresso por matéria, pontos fortes e interesses de estudo. A comunidade ainda não está conectada.",route:"#perfil",section:"Plataforma"},
   {id:"subject-paths-2026-12-30",date:"2026-12-30",title:"Trilhas e evolução por matéria",desc:"Cada matéria tem sua própria jornada guiada, exercícios, revisões e indicadores de progresso. A escolha e as respostas ficam salvas neste dispositivo.",route:"#trilhas",section:"Plataforma"},

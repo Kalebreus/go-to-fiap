@@ -344,3 +344,54 @@ Object.assign(examTranslations,{
  "O progresso é local. Não apague os dados do navegador.":"Progress is local. Do not clear browser data.",
  "Se o sistema liberar espaço, pode ser necessário baixar novamente.":"If the system frees up storage, another download may be needed."
 });
+
+Object.assign(examTranslations,{
+ "Segurança":"Security","Segurança dos dados":"Data security","Proteger dados":"Protect data","Bloquear dados":"Lock data",
+ "Proteja seus estudos":"Protect your studies","Desbloqueie seus estudos":"Unlock your studies","Cofre indisponível":"Vault unavailable",
+ "Seus dados existentes serão criptografados sem apagar seu progresso.":"Your existing data will be encrypted without erasing your progress.",
+ "Crie uma senha para salvar seu progresso e perfil com segurança.":"Create a password to securely save your progress and profile.",
+ "Digite a senha do seu cofre neste dispositivo.":"Enter your vault password on this device.",
+ "Não foi possível acessar a cópia protegida. Seus dados não serão substituídos.":"The protected copy could not be accessed. Your data will not be replaced.",
+ "Senha de proteção":"Protection password","Confirme a senha":"Confirm password",
+ "Use pelo menos 12 caracteres. Prefira uma frase longa e exclusiva.":"Use at least 12 characters. Choose a long, unique passphrase.",
+ "A senha não é enviada a nenhum servidor.":"Your password is never sent to a server.",
+ "Guarde sua senha. Não existe recuperação de senha neste cofre local.":"Keep your password safe. This local vault has no password recovery.",
+ "Protegendo os dados…":"Protecting your data…","Criar cofre seguro":"Create secure vault","Desbloquear":"Unlock",
+ "Estudar sem salvar":"Study without saving","Modo visitante: suas atividades não serão salvas ao fechar o app.":"Guest mode: your activities are not saved when you close the app.",
+ "Tenho um backup criptografado":"I have an encrypted backup",
+ "Restaurar backup criptografado":"Restore encrypted backup","Arquivo de backup":"Backup file",
+ "Selecione o backup e informe a senha usada para criptografá-lo.":"Choose a backup and enter the password used to encrypt it.",
+ "Restaurar":"Restore","Criptografia AES-256-GCM no dispositivo.":"On-device AES-256-GCM encryption.",
+ "Funciona sem internet após a instalação.":"Works offline after installation.",
+ "Não é uma conta online. Protege os dados enquanto o cofre estiver bloqueado.":"This is not an online account. It protects data while the vault is locked.",
+ "Use uma senha de pelo menos 12 caracteres e confirme corretamente.":"Use a password of at least 12 characters and confirm it correctly.",
+ "Outra janela alterou o cofre. Feche as outras janelas e reabra o app.":"Another window changed the vault. Close the other windows and reopen the app.",
+ "Outra janela alterou o cofre. Reabra para evitar perda de dados.":"Another window changed the vault. Reopen the app to avoid losing data.",
+ "Armazenamento indisponível. Seus dados antigos foram mantidos.":"Storage unavailable. Your previous data was kept.",
+ "A criptografia exige um navegador seguro e atualizado.":"Encryption requires a secure, up-to-date browser.",
+ "Senha incorreta ou arquivo protegido inválido. Nada foi apagado.":"Incorrect password or invalid protected file. Nothing was deleted.",
+ "Não foi possível proteger os dados. Seus dados antigos foram mantidos.":"Could not protect the data. Your previous data was kept.",
+ "Modo visitante: progresso não salvo.":"Guest mode: progress is not saved.",
+ "Criptografando e salvando…":"Encrypting and saving…","Progresso salvo e criptografado.":"Progress saved and encrypted.",
+ "Não foi possível salvar. Exporte um backup criptografado.":"Could not save. Export an encrypted backup.",
+ "Dados protegidos. Cofre bloqueado.":"Data protected. Vault locked.",
+ "Exportar backup criptografado":"Export encrypted backup",
+ "Proteja os dados para exportar um backup criptografado.":"Protect your data to export an encrypted backup.",
+ "Backup criptografado. Guarde a senha separadamente.":"Encrypted backup. Keep the password separately.",
+ "Não foi possível exportar o backup criptografado.":"Could not export the encrypted backup.",
+ "A senha protege os dados locais. Não compartilhe a senha nem deixe o cofre aberto em dispositivos compartilhados.":"The password protects local data. Do not share it or leave the vault unlocked on shared devices.",
+ "Bloqueie o cofre ao compartilhar o dispositivo.":"Lock the vault when sharing the device.",
+ "Proteja seus dados":"Protect your data","Crie um cofre para editar e salvar informações pessoais.":"Create a vault to edit and save personal information.",
+ "O modo visitante não salva informações pessoais.":"Guest mode does not save personal information.",
+ "Perfil salvo e criptografado.":"Profile saved and encrypted.",
+ "Exportar uma cópia de texto sem criptografia?":"Export an unencrypted text copy?",
+ "Altere o idioma após fechar esta janela.":"Change the language after closing this window."
+});
+
+Object.assign(examTranslations,{"O backup criptografado contém seu progresso e perfil. Guardar o arquivo?":"The encrypted backup contains your progress and profile. Save the file?"});
+
+Object.assign(examTranslations,{"Cofre de segurança":"Security vault","Perfil e progresso criptografados com senha local. Backup protegido e bloqueio manual.":"Profile and progress encrypted with a local password. Protected backup and manual locking."});
+
+Object.assign(examTranslations,{"Feche outras abas do Clever Dolphin antes de criar o cofre.":"Close other Clever Dolphin tabs before creating the vault."});
+
+Object.assign(examTranslations,{"Há alterações não salvas. Bloquear mesmo assim? O último progresso protegido será mantido.":"There are unsaved changes. Lock anyway? The last protected progress will be kept.","Reabra o app para acessar o cofre.":"Reopen the app to access the vault."});
