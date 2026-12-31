@@ -2,6 +2,16 @@
   "updated": "2026-12-31",
   "items": [
     {
+      "title": "Funções — cálculo de caixas",
+      "title_en": "Functions — calculating boxes",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a reutilização de instruções. Em 4 minutos, escreva uma função em Python que receba a quantidade de caixas e devolva o total de objetos, sabendo que cada caixa contém 6 objetos. Calcule o resultado para 7 caixas. Pista: use um parâmetro e multiplique por 6. Resolução: def total(caixas): return caixas * 6; total(7) resulta em 42. Erro comum: fixar a quantidade de caixas dentro da função. Se errar, revise parâmetros e retorno; se acertar, acrescente um parâmetro para a quantidade de objetos por caixa. Material complementar gratuito em inglês: vídeo Functions, da Khan Academy.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice reusing instructions. In 4 minutes, write a Python function that takes the number of boxes and returns the total number of objects, knowing that each box contains 6 objects. Calculate the result for 7 boxes. Hint: use a parameter and multiply by 6. Solution: def total(caixas): return caixas * 6; total(7) returns 42 (caixas means boxes). Common mistake: hard-coding the number of boxes inside the function. If incorrect, review parameters and return values; if correct, add a parameter for the number of objects per box. Free supplementary material in English: Functions video by Khan Academy.",
+      "url": "https://www.youtube.com/watch?v=UmNKiV7Lekk",
+      "source": "Khan Academy — vídeo complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Material"
+    },
+    {
       "title": "Frações — partes iguais de uma fita",
       "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, descubra quanto mede cada parte de uma fita de 36 cm dividida em 4 partes iguais e quanto medem 3 dessas partes. Pista: divida primeiro o comprimento total por 4. Resolução: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Erro comum: dividir por 3 em vez de 4. Se errar, desenhe quatro partes iguais; se acertar, calcule 5/6 de 42 cm. Material complementar gratuito: vídeo Introdução às frações, original de Sal Khan, Khan Academy.",
       "title_en": "Fractions — equal parts of a ribbon",
@@ -83,6 +93,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Funções — cálculo de caixas",
+      "title_en": "Functions — calculating boxes",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a reutilização de instruções. Em 4 minutos, escreva uma função em Python que receba a quantidade de caixas e devolva o total de objetos, sabendo que cada caixa contém 6 objetos. Calcule o resultado para 7 caixas. Pista: use um parâmetro e multiplique por 6. Resolução: def total(caixas): return caixas * 6; total(7) resulta em 42. Erro comum: fixar a quantidade de caixas dentro da função. Se errar, revise parâmetros e retorno; se acertar, acrescente um parâmetro para a quantidade de objetos por caixa. Material complementar gratuito em inglês: vídeo Functions, da Khan Academy.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice reusing instructions. In 4 minutes, write a Python function that takes the number of boxes and returns the total number of objects, knowing that each box contains 6 objects. Calculate the result for 7 boxes. Hint: use a parameter and multiply by 6. Solution: def total(caixas): return caixas * 6; total(7) returns 42 (caixas means boxes). Common mistake: hard-coding the number of boxes inside the function. If incorrect, review parameters and return values; if correct, add a parameter for the number of objects per box. Free supplementary material in English: Functions video by Khan Academy.",
+      "url": "https://www.youtube.com/watch?v=UmNKiV7Lekk",
+      "source": "Khan Academy — vídeo complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "id": "cd-python-funcoes-caixas",
+      "type": "Vídeo",
+      "s": "tec"
+    },
     {
       "title": "Frações — partes iguais de uma fita",
       "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, descubra quanto mede cada parte de uma fita de 36 cm dividida em 4 partes iguais e quanto medem 3 dessas partes. Pista: divida primeiro o comprimento total por 4. Resolução: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Erro comum: dividir por 3 em vez de 4. Se errar, desenhe quatro partes iguais; se acertar, calcule 5/6 de 42 cm. Material complementar gratuito: vídeo Introdução às frações, original de Sal Khan, Khan Academy.",
