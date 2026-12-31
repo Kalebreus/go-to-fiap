@@ -8,7 +8,7 @@ const fmtDate=x=>new Date(x+"T12:00:00").toLocaleDateString(window.CDLanguage?.l
 const dateKey=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const dateObj=d=>new Date(d+"T12:00:00-03:00");
 const addDays=(d,n)=>{let t=dateObj(d);t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
-const emptyState=()=>({done:{},attempts:[],errors:{},favorites:[],drafts:{},checks:{},study:{},history:[],goal:60,objective:"geral",selectedSubject:null,theme:"dark",rewardEvidence:{},lessonNotes:{},lessonBookmarks:[],recentLessons:[],updated:0});
+const emptyState=()=>({done:{},attempts:[],errors:{},favorites:[],drafts:{},checks:{},study:{},history:[],goal:60,objective:"geral",selectedSubject:null,theme:"dark",rewardEvidence:{},questionSeen:{},lessonNotes:{},lessonBookmarks:[],recentLessons:[],updated:0});
 let state=emptyState();
 let practiceCustomOpen=false;
 let feed=independentFeed(initialFeed), feedOnline=false, syncStatus="Neste navegador", saveTimer, quiz=null, practiceFilter="todos", practiceLevel=0, libFilter="todos", libType="Todos", libQuery="", libFav=false, trailFilter="todos", trailLevel=0, trailQuery="", trailLimit=12, writingIndex=0, pomodoro={left:1500,running:false,end:0,mode:"Foco"};
@@ -53,7 +53,7 @@ function restoreSession(){
 }
 async function startApp(){await vaultBoot()}
 function finishAppStart(){
- migrateStudyLabels();restoreSession();if(quiz&&!quiz.result&&quiz.mode!=="exam")registerQuizCompletion();appStarted=true;profileStartUsage();setTheme();render();tickStudyTimers();saveProgress(true);boot();
+ migrateStudyLabels();restoreSession();seedQuestionHistory();migrateNovelSessions();if(quiz&&!quiz.result&&quiz.mode!=="exam")registerQuizCompletion();appStarted=true;profileStartUsage();setTheme();render();tickStudyTimers();saveProgress(true);boot();
 }
 /* Confirm internet using a real fresh feed response, not only the network icon. */
 let feedTimer=null,feedRequest=null,feedGeneration=0,failures=0,lastFeedCheck=0,connectionState="checking";
@@ -128,7 +128,7 @@ function stats(){let a=state.attempts, n=a.length, c=a.filter(x=>x.ok).length;re
 function subjInfo(id){return lessons.filter(l=>l.s===id)}
 function subjProgress(id){let items=subjInfo(id),done=items.filter(l=>state.done[l.id]).length,a=state.attempts.filter(x=>x.s===id),good=a.filter(x=>x.ok).length;return{items,done,pct:items.length?Math.round(done/items.length*100):0,n:a.length,good,accuracy:a.length?Math.round(good/a.length*100):null}}
 function subjectLessonOrder(id){const items=subjInfo(id);return id==="mat"?items.sort((a,b)=>mathJourneyIds.indexOf(a.id)-mathJourneyIds.indexOf(b.id)):items.sort((a,b)=>a.n-b.n||learnOrder(a)-learnOrder(b))}
-function subjectNext(id){const ls=subjectLessonOrder(id);return ls.find(l=>!state.done[l.id])||ls[0]}
+function subjectNext(id){const ls=subjectLessonOrder(id);return ls.find(l=>!state.done[l.id])||null}
 function subjectChooser(title="Qual matéria você quer estudar?"){return '<section class="home-section subject-picker"><h2>'+safe(title)+'</h2><div class="subject-picker-grid">'+subjects.map(subjectCard).join("")+'</div></section>'}
 function subjectMetrics(id){
  const p=subjProgress(id),s=SUB[id];return '<section class="panel subject-progress-panel"><div class="row between"><h2>'+safe(s.name)+'</h2><b>'+p.pct+'%</b></div>'+progress(p.pct,s.color)+'<div class="home-metrics simple-metrics">'+[["Aulas concluídas",p.done+"/"+p.items.length],["Respostas registradas",p.n],["Taxa de acertos",p.accuracy===null?"Sem dados":p.accuracy+"%"]].map(([label,value])=>'<div class="home-metric"><div><b>'+value+'</b><small>'+label+'</small></div></div>').join("")+'</div><p class="small muted">Aulas concluídas não comprovam domínio.</p></section>';
@@ -156,7 +156,7 @@ const progress=(n,c="#87ad34")=>`<div class="track"><i style="width:${Math.max(0
 const subjectButtons=(active,action,all=true)=>`<div class="filter">${all?`<button class="${active==="todos"?"active":""}" data-action="${action}:todos">Todas</button>`:""}${subjects.map(s=>`<button class="${active===s.id?"active":""}" data-action="${action}:${s.id}">${safe(s.name)}</button>`).join("")}</div>`;
 function lessonRow(l,i){return `<a class="lesson-row" href="#aula/${l.id}"><span class="lesson-no ${state.done[l.id]?"done":""}">${state.done[l.id]?"✓":String(i+1).padStart(2,"0")}</span><div class="flex"><h3>${safe(l.t)}</h3><p>${SUB[l.s].name} • teoria e prática</p></div>${pill(l.enrichment?"Universitário":levels[l.n],levelClass[l.n])}<span class="btn mini outline">${state.done[l.id]?"Rever":"Estudar"}</span></a>`}
 function subjectCard(s){let p=subjProgress(s.id);return `<a class="panel subject-card" href="#trilhas/${s.id}" aria-label="${safe(s.name)}"><div class="subject-main"><span class="subject-icon" style="background:${s.color}">${s.icon}</span><div><h3>${safe(s.name)}</h3><p>${p.items.length} aulas</p></div></div><p>${safe(s.desc)}</p><div class="row between small"><b>${p.done}/${p.items.length} concluídas</b><span class="muted">${p.pct}%</span></div>${progress(p.pct,s.color)}</a>`}
-function nextLesson(){const recommended=learnPlan().find(l=>!state.done[l.id]);if(recommended)return recommended;let not=lessons.filter(x=>!x.enrichment&&goalIncludes(x.s)&&!state.done[x.id]);if(!not.length)return lessons.find(x=>goalIncludes(x.s))||lessons[0];const weak=subjects.filter(s=>goalIncludes(s.id)).map(s=>({id:s.id,...subjProgress(s.id)})).filter(x=>x.accuracy!==null&&x.accuracy<70&&x.done<x.items.length).sort((a,b)=>a.accuracy-b.accuracy)[0];if(weak)return not.find(l=>l.s===weak.id)||not[0];return not.sort((a,b)=>a.n-b.n)[0]}
+function nextLesson(){const recommended=learnPlan().find(l=>!state.done[l.id]);if(recommended)return recommended;let not=lessons.filter(x=>!x.enrichment&&goalIncludes(x.s)&&!state.done[x.id]);if(!not.length)return null;const weak=subjects.filter(s=>goalIncludes(s.id)).map(s=>({id:s.id,...subjProgress(s.id)})).filter(x=>x.accuracy!==null&&x.accuracy<70&&x.done<x.items.length).sort((a,b)=>a.accuracy-b.accuracy)[0];if(weak)return not.find(l=>l.s===weak.id)||not[0];return not.sort((a,b)=>a.n-b.n)[0]}
 function studyTopic(d){const index=(dateObj(d).getUTCDay()+6)%7;return ["Fundamentos","Lógica","Leitura","Matemática","Desafio","Revisão geral","Descanso e checklist"][index]}
 const homeGroups=[
  {title:"Aprender",description:"Comece no seu nível e avance passo a passo.",tone:"teal",tiles:[
@@ -208,7 +208,7 @@ function resumeTarget(){
  if(paused){const l=lessons.find(l=>l.id===paused.id);if(l)return {t:l.t,href:"#primeiros-passos/"+l.id,cta:"Retomar missão",note:"Missão em andamento",s:l.s}}
  if(draft)return {t:"Descubra seu nível",href:"#diagnostico",cta:"Retomar atividade",note:"Avaliação em andamento"};
  const recent=(Array.isArray(state.recentLessons)?state.recentLessons:[]).map(id=>lessons.find(l=>l.id===id)).filter(Boolean),last=recent.find(l=>!state.done[l.id]),next=last||(s?subjectNext(s):null)||nextLesson();
- return {t:next?.t||"Começar do zero",href:next?"#aula/"+next.id:"#primeiros-passos",cta:last?"Retomar aula":stats().done||stats().n?"Continuar estudando":"Começar a estudar",note:next?SUB[next.s].name:"Trilha guiada",s:next?.s};
+ return {t:next?.t||"Aulas do plano concluídas",href:next?"#aula/"+next.id:"#trilhas",cta:!next?"Explorar cursos":last?"Retomar aula":stats().done||stats().n?"Continuar estudando":"Começar a estudar",note:next?SUB[next.s].name:"Escolha outra área de estudo.",s:next?.s};
 }
 function resumePanel(){
  const current=resumeTarget(),s=SUB[current.s],p=s?subjProgress(s.id):null;
@@ -273,7 +273,7 @@ function renderLesson(id){
  <div class="lesson-banner" style="--course-color:${safe(s.color)}">${courseCover(s)}<div class="lesson-banner-copy"><span>${safe(levels[l.n])} · ${done?"Aula concluída":"Leitura e exercícios"}</span><h1>${safe(l.t)}</h1><p>${at+1}/${order.length} <span>aulas da matéria</span></p></div></div>
  <div class="lesson-toolbar"><button class="btn outline" data-action="lessonBookmark:${safe(id)}" aria-pressed="${lessonSaved(id)}">${lessonSaved(id)?"★ Aula salva":"☆ Salvar aula"}</button><button class="btn outline" data-action="lessonShare:${safe(id)}">Compartilhar aula</button><a class="btn outline" href="#professor">Perguntar à Marina</a></div>
  <div class="lesson-body-grid"><div class="lesson-reading"><section class="panel lesson-header"><div class="row between"><h2>Conceito</h2>${pill(done?"Concluída":"Em estudo",done?"green":"blue")}</div>${learningParagraphs(l.body)}<div class="example"><b>Exemplo resolvido</b>${learningParagraphs(l.ex)}</div><details class="activity-details"><summary>Técnica de estudo</summary><p>Explique a ideia com suas palavras.</p><p>Resolva sem consultar o exemplo.</p></details></section>
- <section class="panel lesson-practice"><h2>Exercícios</h2><p class="muted">Resolva e confira a explicação.</p><div class="row">${btn(quiz&&!quiz.result&&quiz.returnTo==="aula/"+id?"Retomar exercícios":done?"Revisar exercícios":"Resolver exercícios","lessonQuiz:"+id,done?"outline":"primary")}</div>${done?savedLabel("Aula concluída"):'<p class="small muted">Conclua a aula ao responder todas as questões.</p>'}<details class="activity-details"><summary>Controle de conclusão</summary>${btn(done?"Reabrir aula":"Marcar leitura como concluída","complete:"+id,"outline")}<p class="small muted">A leitura não garante domínio.</p></details></section></div>
+ <section class="panel lesson-practice"><h2>Exercícios</h2><p class="muted">Resolva e confira a explicação.</p><div class="row">${btn(quiz&&!quiz.result&&quiz.returnTo==="aula/"+id?"Retomar exercícios":done?"Questões inéditas":"Resolver exercícios","lessonQuiz:"+id,done?"outline":"primary")}</div>${done?savedLabel("Aula concluída"):'<p class="small muted">Conclua a aula ao responder todas as questões.</p>'}<details class="activity-details"><summary>Controle de conclusão</summary>${btn(done?"Reabrir aula":"Marcar leitura como concluída","complete:"+id,"outline")}<p class="small muted">A leitura não garante domínio.</p></details></section></div>
  <div class="lesson-companion"><nav class="lesson-tabs" aria-label="Área da aula">${[["modulos","Módulos"],["anotacoes","Anotações"],["reflexoes","Reflexões"],["materiais","Materiais"]].map(([t,label])=>lessonTab(id,t,label,tab)).join("")}</nav>
  ${tab==="modulos"?`<section class="module-list" aria-label="Módulos">${modules}</section>`:tab==="materiais"?`<section class="panel"><h2>Materiais desta aula</h2>${related.length?related.map(r=>`<a class="lesson-row" href="${safe(r.url)}" target="_blank" rel="noopener noreferrer"><div class="flex"><b>${safe(r.title)}</b><p>${safe(r.source)}</p></div></a>`).join(""):'<p class="muted">Nenhum material externo disponível.</p>'}<p class="small muted">Links externos exigem internet.</p></section>`:lessonNotesPanel(l,tab)}</div></div>
  <nav class="lesson-next" aria-label="Navegação entre aulas">${prev?link("Aula anterior","#aula/"+prev.id,"outline"):""}<div><small>${next?"Próxima aula":"Trilha concluída"}</small><strong>${safe(next?.t||s.name)}</strong></div>${link(next?"Continuar":"Voltar às aulas",next?"#aula/"+next.id:"#trilhas/"+s.id,"primary")}</nav></article>`;
@@ -296,10 +296,116 @@ let kk=rnd(2,6),ini=rnd(2,7);out.push(numQ("mat-16","PG: "+ini+", "+ini*kk+", "+
 let i1=rnd(10,25),i2=rnd(10,25),both=rnd(2,9);out.push(numQ("log-5",i1+" pessoas gostam de A, "+i2+" de B, "+both+" de ambos. Quantas gostam de pelo menos um?",i1+i2-both,[i1+i2,i1+i2+both,both],"Some "+i1+" + "+i2+" = "+(i1+i2)+". As "+both+" pessoas de ambos os grupos foram contadas duas vezes. Subtraia uma vez: "+(i1+i2)+" − "+both+" = "+(i1+i2-both)+". "));
 }return out}
 function allQuestions(){return [...staticBank(),...generatedBank()]}
-function record(q,i,mode,save=true){let ok=i===q.c;const a={id:q.id,s:q.s,lid:q.lid,topic:q.topic,ok,at:Date.now(),day:dateKey(),mode};state.attempts.push(a);state.attempts=state.attempts.slice(-2500);if(ok)rememberRewardAttempt(a);if(ok)delete state.errors[q.id];else state.errors[q.id]={...q,chosen:i,at:Date.now()};reviewAfter(q,ok);if(save)persist();return ok}
-function startQuiz(questions,mode,title,returnTo="pratica",minutes=30){if(quiz&&!quiz.result&&!quiz.completedAt&&!confirm(window.CDLanguage?.tr("Você tem uma sessão em andamento. Deseja substituí-la? As respostas registradas são preservadas.")||"Você tem uma sessão em andamento. Deseja substituí-la? As respostas registradas são preservadas.")){return}if(!questions.length){setToast("Não há questões neste filtro.");return}quiz={questions,mode,title,returnTo,index:0,answers:{},result:false,started:Date.now(),end:mode==="exam"?Date.now()+minutes*60000:0,minutes};go(mode==="exam"?"simulados/ativo":"pratica/ativa");saveSession()}
-function startPractice({s="todos",n=0,size=10}={}){let bank=allQuestions().filter(q=>!q.enrichment&&(s==="todos"||q.s===s)&&(!n||q.n===n));startQuiz(shuffle(bank).slice(0,size),"practice",SUB[s]?"Treino de questões · "+SUB[s].name:"Treino de questões",subjectRoute("pratica",s))}
-function startExam(size,minutes){let bank=allQuestions().filter(q=>!q.enrichment&&["mat","log","por"].includes(q.s));let count=Math.floor(size/3),qs=[];for(let s of ["mat","log","por"])qs.push(...shuffle(bank.filter(q=>q.s===s)).slice(0,count+(s==="mat"?size%3:0)));startQuiz(shuffle(qs),"exam","Simulado objetivo","simulados",minutes)}
+/* Novel questions: stable IDs plus normalized stems, saved in the encrypted state.
+   Seen history is independent of the rolling analytics window and never reset by a new day. */
+let originalQuestionIndex=null;
+function questionOriginals(){
+ if(!originalQuestionIndex)originalQuestionIndex=new Map(lessons.flatMap(l=>l.qs.map((q,i)=>[l.id+"-q"+i,{id:l.id+"-q"+i,q:q.q,s:l.s,lid:l.id,n:l.n,enrichment:!!l.enrichment}])));
+ return originalQuestionIndex;
+}
+function questionStem(q){return typeof q?.q==="string"?q.q.normalize("NFKC").toLocaleLowerCase("pt-BR").replace(/\s+/g," ").trim().replace(/[?!。]+$/,"").trim():""}
+function questionKeys(q){
+ const id=typeof q?.id==="string"?q.id:"",source=questionOriginals().get(id);
+ const generated=id.includes("-g-")?id.slice(id.indexOf("-g-")+3):"";
+ const stem=questionStem(q)||questionStem(source)||questionStem({q:generated});
+ return [...(id?["id:"+id]:[]),...(stem?["text:"+stem]:[])];
+}
+function questionLedger(){if(!state.questionSeen||typeof state.questionSeen!=="object"||Array.isArray(state.questionSeen))state.questionSeen={};return state.questionSeen}
+function rememberQuestion(q){const ledger=questionLedger();let changed=false;for(const k of questionKeys(q))if(!Object.hasOwn(ledger,k)){ledger[k]=true;changed=true}return changed}
+function rememberAttempt(q){rememberQuestion(q);if(typeof q?.id==="string")questionLedger()["answered:"+q.id]=true}
+function seedQuestionHistory(){
+ for(const a of state.attempts||[])rememberAttempt(a);
+ for(const [id,a] of Object.entries(state.rewardEvidence||{}))rememberAttempt({...a,id});
+ for(const [id,q] of Object.entries(state.errors||{}))rememberAttempt({...q,id});
+ for(const q of state.learning?.diagnostic?.questions||[])rememberQuestion(q);
+ const old=state.session?.quiz;
+ if(old?.questions){for(const [i,q] of old.questions.entries())if(old.result||Object.hasOwn(old.answers||{},i)||i===old.index||(old.mode!=="exam"&&i<old.index))rememberQuestion(q)}
+ const draft=state.learning?.draft;
+ if(draft?.qs){for(const [i,q] of draft.qs.entries())if(i<=draft.idx||Object.hasOwn(draft.answers||{},i))rememberQuestion(q)}
+ const pastMissions=[state.session?.mission,...Object.values(state.journey?.paused||{})];
+ for(const m of pastMissions)if(m?.questions)for(const [i,q] of m.questions.entries())if(m.phase==="done"||i<m.index||(i===m.index&&(m.phase==="quiz"||m.checked||m.choice!=null)))rememberQuestion(q);
+ if(state.session?.marina?.exercise?.q)rememberQuestion(state.session.marina.exercise.q);
+ for(const id of state.session?.marina?.used||[])if(typeof id==="string")rememberQuestion({id});
+}
+/* Older saved activities may contain repeated future questions. Keep all answers and the
+   currently displayed question, but remove previously seen questions from their unused tail. */
+function migrateNovelSessions(){
+ const ledger=questionLedger(),seen=new Set(Object.keys(ledger));
+ function trim(list,index,answers={},keepPrior=true,keepCurrent=true){
+  const blocked=new Set(seen),next=[],remapped={};let cursor=0;
+  for(const [i,q] of list.entries()){
+   const keep=Object.hasOwn(answers,i)||(keepPrior&&i<index)||(keepCurrent&&i===index);
+   if(!keep&&questionKeys(q).some(k=>blocked.has(k)))continue;
+   if(i<=index)cursor=next.length;
+   if(Object.hasOwn(answers,i))remapped[next.length]=answers[i];
+   next.push(q);questionKeys(q).forEach(k=>blocked.add(k));
+  }
+  return {questions:next,answers:remapped,index:Math.max(0,Math.min(cursor,next.length-1))};
+ }
+ if(quiz&&!quiz.novelVersion){
+  quiz.review=quiz.review||/^(revisao|revisao-espacada)(\/|$)/.test(quiz.returnTo||"")||quiz.title==="Nova tentativa";
+  if(!quiz.review&&!quiz.result&&!quiz.completedAt){const t=trim(quiz.questions,quiz.index,quiz.answers,quiz.mode!=="exam",true);Object.assign(quiz,t)}
+  quiz.novelVersion=1;
+ }
+ const d=state.learning?.draft;
+ if(d?.qs&&!d.novelVersion){
+  const t=trim(d.qs,d.idx,d.answers);d.qs=t.questions;d.answers=t.answers;d.idx=t.index;d.novelVersion=1;
+ }
+ for(const m of [mission,...Object.values(state.journey?.paused||{})])if(m?.questions&&!m.novelVersion){
+  if(m.phase!=="done"&&!m.completedAt){
+   const keep=m.phase==="quiz"||m.checked||m.choice!=null;
+   const t=trim(m.questions,m.index,{},true,keep);m.questions=t.questions;m.index=t.index;
+   if(!m.questions.length){m.phase="learn";m.index=0;m.choice=null;m.checked=false}
+  }
+  m.novelVersion=1;
+ }
+}
+function markQuestionShown(q){if(q&&rememberQuestion(q)&&appStarted)saveProgress(true)}
+function questionReserved(){
+ const list=[];
+ if(quiz&&!quiz.result&&!quiz.completedAt)list.push(...quiz.questions);
+ const d=state.learning?.draft;if(d?.qs)list.push(...d.qs);
+ for(const m of [mission,...Object.values(state.journey?.paused||{})])if(m?.phase!=="done"&&m?.questions)list.push(...m.questions);
+ if(marinaExercise?.choice===null&&marinaExercise.q)list.push(marinaExercise.q);
+ return list;
+}
+function uniqueQuestions(pool,blocked=new Set()){
+ const keys=new Set(blocked),result=[];
+ for(const q of pool){const qKeys=questionKeys(q);if(!qKeys.length||qKeys.some(k=>keys.has(k)))continue;qKeys.forEach(k=>keys.add(k));result.push(q)}
+ return result;
+}
+function freshQuestions(pool,{reserve=true}={}){
+ seedQuestionHistory();
+ const blocked=new Set(Object.keys(questionLedger()));
+ if(reserve)for(const q of questionReserved())questionKeys(q).forEach(k=>blocked.add(k));
+ return uniqueQuestions(pool,blocked);
+}
+function questionCoverage(s=null,n=0){
+ seedQuestionHistory();const ledger=questionLedger(),pool=[...questionOriginals().values()].filter(q=>!q.enrichment&&(!s||q.s===s)&&(!n||q.n===n));
+ const seen=pool.filter(q=>questionKeys(q).some(k=>Object.hasOwn(ledger,k))).length,practiced=pool.filter(q=>Object.hasOwn(ledger,"answered:"+q.id)).length;return {seen,practiced,total:pool.length,remaining:pool.length-seen};
+}
+const novelEmpty="Não há questões inéditas disponíveis neste filtro. Escolha outra matéria ou nível.";
+/* New study uses the authored curriculum only. No recycled numeric templates. */
+function freshPracticePool(filter,size){
+ return freshQuestions(staticBank().filter(filter)).sort((a,b)=>a.n-b.n||learnOrder(lessons.find(l=>l.id===a.lid))-learnOrder(lessons.find(l=>l.id===b.lid))).slice(0,size);
+}
+function record(q,i,mode,save=true){seedQuestionHistory();rememberAttempt(q);let ok=i===q.c;const a={id:q.id,s:q.s,lid:q.lid,topic:q.topic,ok,at:Date.now(),day:dateKey(),mode};state.attempts.push(a);state.attempts=state.attempts.slice(-2500);if(ok)rememberRewardAttempt(a);if(ok)delete state.errors[q.id];else state.errors[q.id]={...q,chosen:i,at:Date.now()};reviewAfter(q,ok);if(save)persist();return ok}
+function startQuiz(questions,mode,title,returnTo="pratica",minutes=30,{review=false}={}){
+ questions=review?uniqueQuestions(questions):freshQuestions(questions);
+ if(!questions.length){setToast(review?"Não há questões para revisar.":novelEmpty);return false}
+ if(quiz&&!quiz.result&&!quiz.completedAt&&!confirm(window.CDLanguage?.tr("Você tem uma sessão em andamento. Deseja substituí-la? As respostas registradas são preservadas.")||"Você tem uma sessão em andamento. Deseja substituí-la? As respostas registradas são preservadas."))return false;
+ quiz={questions,mode,title,returnTo,review,novelVersion:1,index:0,answers:{},result:false,started:Date.now(),end:mode==="exam"?Date.now()+minutes*60000:0,minutes};markQuestionShown(questions[0]);go(mode==="exam"?"simulados/ativo":"pratica/ativa");saveSession();return true
+}
+function startPractice({s="todos",n=0,size=10}={}){const filter=q=>!q.enrichment&&(s==="todos"||q.s===s)&&(!n||q.n===n);const pool=freshPracticePool(filter,size);if(pool.length&&pool.length<size)setToast("Restam "+pool.length+" questões inéditas neste conjunto.");return startQuiz(pool,"practice",SUB[s]?"Treino de questões · "+SUB[s].name:"Treino de questões",subjectRoute("pratica",s))}
+function freshExamQuestions(areas,size){
+ const pool=freshQuestions(shuffle(staticBank().filter(q=>!q.enrichment&&areas.includes(q.s))));
+ const count=Math.floor(size/areas.length),remainder=size%areas.length;
+ const qs=areas.flatMap((s,i)=>pool.filter(q=>q.s===s).slice(0,count+(i<remainder?1:0)));
+ const used=new Set(qs.map(q=>q.id));for(const q of pool){if(qs.length>=size)break;if(!used.has(q.id)){qs.push(q);used.add(q.id)}}
+ if(qs.length&&qs.length<size)setToast("Simulado com "+qs.length+" questões inéditas disponíveis.");
+ return shuffle(qs)
+}
+function startExam(size,minutes){return startQuiz(freshExamQuestions(["mat","log","por"],size),"exam","Simulado objetivo","simulados",minutes)}
 function registerQuizCompletion(){
  if(!quiz||quiz.completedAt)return;
  const total=quiz.questions.length;
@@ -332,10 +438,10 @@ function renderPractice(){
  const activeRoute=location.hash.endsWith("/ativa");
  if(activeRoute&&quiz&&quiz.mode!=="exam")return renderQuiz();
  if(activeRoute)return head("Resolva a questão","Nenhum treino em andamento.")+empty("Inicie um treino","Defina a matéria e o número de questões.",link("Escolher exercícios","#pratica","primary"));
- const subject=routeSubject();practiceFilter=subject||"todos";
+ const subject=routeSubject();practiceFilter=subject||"todos";const coverage=questionCoverage(subject);
  return head("Exercícios"+(subject?" · "+safe(SUB[subject].name):""),"Uma questão por vez, sem cronômetro.")+sectionSubjectFilter("pratica",subject)+((!subject||quizSubject()===subject)?resumeQuizCard("practice"):"")+(!subject?goalPicker():"")+
- '<div class="panel activity-start ocean-feature"><h2>Treino recomendado</h2><p class="muted">'+(subject?"Questões ajustadas às suas respostas.":"10 questões no seu nível sugerido.")+'</p>'+btn("Começar treino","learnStart"+(subject?":"+subject:""),"primary")+'</div>'+
- '<section class="panel"><h2>Personalizar treino</h2><div class="filter">'+["Todos os níveis",...levels.slice(1)].map((x,i)=>'<button class="'+(practiceLevel===i?"active":"")+'" aria-pressed="'+(practiceLevel===i)+'" data-action="practiceLevel:'+i+'">'+x+'</button>').join("")+'</div><div class="form-row"><label>Quantidade<select id="practiceSize"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label></div>'+btn("Iniciar treino personalizado","practiceStart","primary")+'<p class="small muted">Correção comentada após cada resposta.</p></section>';
+ '<div class="panel activity-start ocean-feature"><h2>Treino recomendado</h2><p class="muted">'+(coverage.remaining?("Questões inéditas, no seu nível e nos próximos níveis."):"Você já viu todas as questões autorais disponíveis nesta seleção.")+'</p>'+(coverage.remaining?btn("Começar treino","learnStart"+(subject?":"+subject:""),"primary"):link("Escolher outra matéria","#pratica","outline"))+'<p class="small muted">'+coverage.practiced+'/'+coverage.total+' questões autorais praticadas · '+coverage.remaining+' inéditas.</p>'+'</div>'+
+ '<section class="panel"><h2>Personalizar treino</h2><div class="filter">'+["Todos os níveis",...levels.slice(1)].map((x,i)=>'<button class="'+(practiceLevel===i?"active":"")+'" aria-pressed="'+(practiceLevel===i)+'" data-action="practiceLevel:'+i+'">'+x+'</button>').join("")+'</div><div class="form-row"><label>Quantidade<select id="practiceSize"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label></div>'+btn("Iniciar treino personalizado","practiceStart","primary")+'<p class="small muted">Correção comentada após cada resposta. Apenas questões inéditas.</p></section>';
 }
 function renderExam(){
  if(location.hash.endsWith("/ativo"))return quiz?.mode==="exam"?renderQuiz():head("Sua avaliação","Nenhum simulado em andamento.")+empty("Escolha uma avaliação","Nenhum simulado está ativo.",link("Escolher simulado","#simulados","primary"));
@@ -351,7 +457,7 @@ function renderQuiz(){
   const p=Math.round(quiz.good/total*100);
   return head(quiz.mode==="exam"?"Avaliação concluída":"Atividade concluída",safe(quiz.title))+`<div class="panel activity-result"><div class="result-score">${p}%</div><h2>${quiz.good} de ${total} acertos</h2><p class="muted">${p>=85?"Ótimo trabalho!":p>=60?"Bom progresso.":"Cada tentativa conta."}</p>${savedLabel("Atividade concluída")} ${progress(p)}<div class="activity-next">${resultNext()}${quiz.questions.some((q,i)=>quiz.answers[i]!==q.c)?btn("Refazer erros","retryQuizErrors","outline"):""}${link("Voltar","#"+quiz.returnTo,"outline")}</div></div><details class="panel activity-details"><summary>Gabarito comentado (${total} questões)</summary><div class="stack">${quiz.questions.map((q,i)=>`<article class="activity-result-question"><h3>${i+1}. ${safe(q.q)}</h3><p class="small"><b>Sua resposta:</b> ${safe(q.a[quiz.answers[i]]??"Em branco")}</p>${mentorPanel(q,quiz.answers[i])}</article>`).join("")}</div></details>`;
  }
- const q=quiz.questions[quiz.index],v=quiz.answers[quiz.index],answered=v!==undefined,immediate=quiz.mode!=="exam",count=Object.keys(quiz.answers).length,p=Math.round(count/total*100),last=quiz.index===total-1;
+ const q=quiz.questions[quiz.index];markQuestionShown(q);const v=quiz.answers[quiz.index],answered=v!==undefined,immediate=quiz.mode!=="exam",count=Object.keys(quiz.answers).length,p=Math.round(count/total*100),last=quiz.index===total-1;
  const lessonId=quiz.returnTo?.startsWith("aula/")?quiz.returnTo.slice(5):null;
  return `<div class="head ocean-page-head activity-head"><div><h1>${immediate?"Resolva a questão":"Sua avaliação"}</h1><p>${safe(quiz.title)} · Questão ${quiz.index+1} de ${total}</p></div>${immediate?btn("Pausar treino","pausePractice","outline"):`<div class="panel"><small class="muted">Tempo restante</small><div class="timer" data-exam>${clock(Math.ceil((quiz.end-Date.now())/1000))}</div></div>`}</div>
  <div class="activity-progress"><div class="row between"><b class="small">${count} de ${total} respondidas</b><span class="small muted">${p}%</span></div>${progress(p)}</div>
@@ -384,7 +490,7 @@ function searchGlobal(q=""){const norm=x=>String(x??"").normalize("NFD").replace
  $("#searchResults").innerHTML=section("Páginas",pages.map(t=>row(t[2],t[3],"#"+t[0])))+section("Aulas",ls.map(l=>row(l.t,"Aula · "+SUB[l.s].name,"#aula/"+l.id)))+section("Biblioteca Viva",rs.map(r=>row(r.title,r.type+" · "+r.source,"#biblioteca",`data-search-library="${safe(r.title)}"`)))+section("Radar",rad.map((r)=>row(r.title,r.type+" · "+r.source,"#radar",`data-search-radar="${safe(r.title)}"`)))||"<p class='muted'>Nenhum resultado. Tente outro termo.</p>";
 }
 document.addEventListener("click",e=>{const step=e.target.closest("[data-shelf]");if(step){const track=step.closest(".course-shelf")?.querySelector(".course-shelf-track");if(track)track.scrollBy({left:Number(step.dataset.shelf)*Math.max(220,track.clientWidth*.8),behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});return;}const b=e.target.closest("[data-action]");const searchLink=e.target.closest("[data-searchlink]");if(searchLink){$("#searchDialog").close();if(searchLink.dataset.searchLibrary!==undefined){e.preventDefault();libFilter="todos";libType="Todos";libFav=false;libQuery=searchLink.dataset.searchLibrary;go("biblioteca");return;}if(searchLink.dataset.searchRadar!==undefined){e.preventDefault();const title=searchLink.dataset.searchRadar;go("radar");setTimeout(()=>{const card=$$(".feed-item").find(el=>el.querySelector("h3")?.textContent===(window.CDLanguage?.tr(title)||title));card?.scrollIntoView({block:"center"});if(card){card.setAttribute("tabindex","-1");card.focus({preventScroll:true})}},120);return;}}if(!b)return;let [act,p,p2]=b.dataset.action.split(":");switch(act){
-case"journeyTheory":case"journeyStart":case"journeyChoose":case"journeyCheck":case"journeyRetry":case"journeyNext":journeyAction(act,p);break;
+case"journeyTheory":case"journeyReadOnly":case"journeyStart":case"journeyChoose":case"journeyCheck":case"journeyRetry":case"journeyNext":journeyAction(act,p);break;
 case"newsFilter":case"newsSeen":newsAction(act,p);break;
 case"learnStart":case"diagnosticStart":case"diagChoose":case"diagPrev":case"diagNext":case"spacedToday":case"spacedOne":case"tutorPrompt":case"labStep":learnAction(act,p);break;
 case"clearSubject":state.selectedSubject=null;persist();go("inicio");break;
@@ -401,8 +507,8 @@ case"practiceFilter":practiceCustomOpen=true;practiceFilter=p;go(subjectRoute("p
 case"practiceLevel":practiceCustomOpen=true;practiceLevel=Number(p);render();break;
 case"practiceStart":startPractice({s:routeSubject()||"todos",n:practiceLevel,size:Number($("#practiceSize")?.value||10)});break;
 case"quick":startPractice({s:p,size:10});break;
-case"dailyPractice":startPractice({s:nextLesson().s,size:10});break;
-case"lessonQuiz":{let l=lessons.find(x=>x.id===p);if(!l)return;if(quiz&&!quiz.result&&quiz.returnTo==="aula/"+p){go("pratica/ativa");return}startQuiz(shuffle([...l.qs.map((q,i)=>qRandom(l,q,i)),...generatedBank().filter(q=>q.lid===p).slice(0,3)]),"practice",l.t,"aula/"+l.id);break}
+case"dailyPractice":startPractice({s:nextLesson()?.s||"todos",size:10});break;
+case"lessonQuiz":{let l=lessons.find(x=>x.id===p);if(!l)return;if(quiz&&!quiz.result&&quiz.returnTo==="aula/"+p){go("pratica/ativa");return}startQuiz(freshPracticePool(q=>q.lid===p,Math.max(3,l.qs.length)),"practice",l.t,"aula/"+l.id);break}
 case"complete":if(state.done[p])delete state.done[p];else state.done[p]=Date.now();persist();setToast(state.done[p]?"Aula concluída. Muito bem!":"Aula reaberta.");render();break;
 case"exam":startExam(Number(p),Number(p2));break;
 case"answer":if(!quiz||quiz.result||!quizRouteMatches())return;let idx=quiz.index,i=Number(p);if(quiz.mode!=="exam"&&quiz.answers[idx]!==undefined)return;quiz.answers[idx]=i;if(quiz.mode!=="exam"){const correct=record(quiz.questions[idx],i,quiz.mode,false);if(quiz.mode==="adaptive")learnAdaptNext(quiz.questions[idx],correct,idx);registerQuizCompletion()}persist();render();if(quiz.mode!=="exam"){const fb=$(".activity-feedback");if(fb){fb.setAttribute("tabindex","-1");fb.focus({preventScroll:true});fb.scrollIntoView({block:"nearest",behavior:"instant"})}}break;
@@ -414,9 +520,9 @@ case"prevQ":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;quiz.
 case"jumpQ":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;quiz.index=Number(p);render();break;
 case"finishQuiz":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;if(confirm("Entregar o simulado? Esta ação revela o gabarito."))finishQuiz();break;
 case"endPractice":if(confirm("Encerrar treino? As respostas já foram salvas.")){quiz=null;go("pratica");saveSession()}break;
-case"retryQuizErrors":{if(!quizRouteMatches()||!quiz.result)return;const wrong=quiz.questions.filter((q,i)=>quiz.answers[i]!==q.c);if(wrong.length)startQuiz(shuffle(wrong),"practice","Nova tentativa",subjectRoute("pratica",quizSubject()));break;}
-case"reviewAll":startQuiz(shuffle(reviewErrors()),"practice","Revisão de erros",subjectRoute("revisao",routeSubject()));break;
-case"reviewOne":{let q=reviewErrors()[Number(p)];if(q)startQuiz([q],"practice","Revisão de erro",subjectRoute("revisao",routeSubject()));break}
+case"retryQuizErrors":{if(!quizRouteMatches()||!quiz.result)return;const wrong=quiz.questions.filter((q,i)=>quiz.answers[i]!==q.c);if(wrong.length)startQuiz(shuffle(wrong),"practice","Nova tentativa",subjectRoute("pratica",quizSubject()),30,{review:true});break;}
+case"reviewAll":startQuiz(shuffle(reviewErrors()),"practice","Revisão de erros",subjectRoute("revisao",routeSubject()),30,{review:true});break;
+case"reviewOne":{let q=reviewErrors()[Number(p)];if(q)startQuiz([q],"practice","Revisão de erro",subjectRoute("revisao",routeSubject()),30,{review:true});break}
 case"clearLibrary":libFilter="todos";libType="Todos";libFav=false;libQuery="";go("biblioteca");break;
 case"libFilter":libFilter=p;go("biblioteca"+(p==="todos"?"":"/"+p));break;
 case"libType":libType=p;render();break;

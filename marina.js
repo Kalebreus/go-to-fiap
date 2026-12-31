@@ -143,19 +143,29 @@ function marinaOpenContext(q,choice){
  marinaStopVoice();marinaStopMic();marinaExercise=null;marinaContext={q,choice,from:location.hash};marinaMood=choice===q.c?"happy":"idle";marinaStatus="";
  marinaSaveMessage(q.q,marinaFeedback(q,choice));go("professor");marinaScroll();
 }
+/* Marina shares the same novelty history as lessons, practice and exams. */
+function marinaFreshExercise(){
+ const previous=marinaExercise;
+ if(previous&&previous.choice===null){markQuestionShown(previous.q);return previous}
+ const lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid);
+ const bank=freshQuestions(staticBank().filter(q=>!q.enrichment||l?.enrichment||previous?.q.enrichment));
+ let pool=[];
+ if(previous&&previous.choice!==null){
+  const subject=previous.q.s,ok=previous.choice===previous.q.c,level=ok?Math.min(previous.q.n+1,learnProfile(subject).level):Math.max(1,previous.q.n-1);
+  pool=bank.filter(q=>q.s===subject&&q.n===level);
+  if(!ok){const same=pool.filter(q=>q.lid===previous.q.lid);if(same.length)pool=same}
+ }else if(l)pool=bank.filter(q=>q.lid===l.id);
+ if(!pool.length)pool=learnAdaptiveBank(previous?.q.s||l?.s||"todos",10);
+ if(!pool.length)pool=learnAdaptiveBank("todos",10);
+ if(!pool.length)pool=bank.sort((a,b)=>a.n-b.n);
+ const q=pool[0];
+ if(!q){marinaExercise=null;saveSession();return null}
+ marinaUsed.add(q.id);marinaExercise={q,choice:null};markQuestionShown(q);saveSession();return marinaExercise;
+}
 function marinaStartExercise(){
  marinaStopVoice();marinaStopMic();
- const previous=marinaExercise,previousOk=previous?.choice===previous?.q.c, lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid);
- let bank=allQuestions().filter(q=>!q.enrichment||l?.enrichment||previous?.q.enrichment),pool;
- if(previous&&previous.choice!==null){
-  let s=previous.q.s,n=previousOk?Math.min(previous.q.n+1,learnProfile(s).level):Math.max(1,previous.q.n-1);
-  pool=bank.filter(q=>q.s===s&&q.n===n&&!marinaUsed.has(q.id));
-  if(!previousOk){const same=pool.filter(q=>q.lid===previous.q.lid);if(same.length)pool=same}
- }else if(l){pool=bank.filter(q=>q.lid===l.id&&!marinaUsed.has(q.id))}
- if(!pool?.length)pool=learnAdaptiveBank(l?.s||"todos",10).filter(q=>!marinaUsed.has(q.id));
- if(!pool.length){marinaUsed.clear();pool=learnAdaptiveBank(l?.s||"todos",10)}
- const q=pool[0];if(!q){setToast("Não há questões disponíveis.");return}
- marinaUsed.add(q.id);marinaExercise={q,choice:null};marinaMood="idle";marinaStatus="";render();
+ if(!marinaFreshExercise()){setToast(novelEmpty);return}
+ marinaMood="idle";marinaStatus="";render();
  document.getElementById("marinaPractice")?.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function marinaChoose(i){
@@ -217,18 +227,7 @@ window.CleverMarinaBridge={
   const q=String(query||"").trim().slice(0,500);if(!q)return null;
   marinaExercise=null;marinaSaveMessage(q,marinaAnswer(q,topic));if(typeof saveSession==="function")saveSession();return marinaChat.at(-1);
  },
- practice(){
-  const previous=marinaExercise;if(previous&&previous.choice===null)return previous;
-  const lid=tutorLast||learnPlan()[0]?.id,l=lessons.find(x=>x.id===lid),bank=allQuestions().filter(q=>!q.enrichment||l?.enrichment||previous?.q.enrichment);let pool;
-  if(previous){
-   const s=previous.q.s,ok=previous.choice===previous.q.c,n=ok?Math.min(previous.q.n+1,learnProfile(s).level):Math.max(1,previous.q.n-1);
-   pool=bank.filter(q=>q.s===s&&q.n===n&&!marinaUsed.has(q.id));
-   if(!ok){const same=pool.filter(q=>q.lid===previous.q.lid);if(same.length)pool=same}
-  }else if(l)pool=bank.filter(q=>q.lid===l.id&&!marinaUsed.has(q.id));
-  if(!pool?.length)pool=learnAdaptiveBank(l?.s||"todos",10).filter(q=>!marinaUsed.has(q.id));
-  if(!pool.length){marinaUsed.clear();pool=learnAdaptiveBank(l?.s||"todos",10)}
-  if(!pool[0])return null;marinaUsed.add(pool[0].id);marinaExercise={q:pool[0],choice:null};if(typeof saveSession==="function")saveSession();return marinaExercise;
- },
+ practice(){return marinaFreshExercise()},
  choose(i){
   const ex=marinaExercise;if(!ex||ex.choice!==null||!Number.isInteger(i)||i<0||i>=ex.q.a.length)return null;
   const ok=record(ex.q,i,"marina",false);ex.choice=i;marinaSaveMessage(ex.q.q,marinaFeedback(ex.q,i));persist();

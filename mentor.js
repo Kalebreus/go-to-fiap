@@ -92,7 +92,7 @@ const mentorGrammarSources=[
  {title:"Ciberdúvidas — Existir vs. haver",url:"https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/existir-vs-haver/32545"}
 ];
 function mentorPanel(q,choice){
- const l=lessons.find(x=>x.id===q.lid), note=mentorNotes[q.id]||generatedTips[q.lid]||q.mentor||{}, empty=choice===undefined||choice===null||choice<0, ok=choice===q.c;
+ const l=lessons.find(x=>x.id===q.lid), note=mentorNotes[q.id]||q.mentor||generatedTips[q.lid]||{}, empty=choice===undefined||choice===null||choice<0, ok=choice===q.c;
  const solution=note.solution||q.e||"Compare o enunciado com a regra da aula e confira a alternativa correta.";
  const trap=note.trap||"Verifique a operação, as unidades ou a relação lógica que a pergunta exige. Compare seu procedimento com o exemplo da aula.";
  const transfer=note.transfer||l?.ex||"Explique a solução com suas palavras e refaça uma questão semelhante.";

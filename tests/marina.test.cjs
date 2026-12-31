@@ -1,13 +1,16 @@
-require("node:process").chdir(require("node:path").resolve(__dirname,".."));
-const vm=require('node:vm'), fs=require('node:fs'), assert=require('node:assert/strict');
-const elements=new Map();
-const makeEl=()=>({textContent:'',innerHTML:'',classList:{toggle(){},remove(){},add(){}},style:{},dataset:{},setAttribute(){},focus(){},scrollIntoView(){}});
-const events={};
-const doc={querySelector(sel){if(!elements.has(sel))elements.set(sel,makeEl());return elements.get(sel)},querySelectorAll(){return []},getElementById(id){return this.querySelector('#'+id)},addEventListener(k,fn){(events[k]??=[]).push(fn)},body:makeEl()};
-const memory={};
-const ctx=vm.createContext({console,document:doc,window:{addEventListener(){}},location:{hash:'#professor'},localStorage:{getItem:k=>memory[k],setItem:(k,v)=>memory[k]=v},setTimeout(){},clearTimeout(){},setInterval(){},requestAnimationFrame:f=>f(),Date,Intl,URL,Blob,fetch:()=>Promise.reject(Error('local test')),confirm:()=>true});
-for(const f of ['content.js','mentor.js','extras.js','learn.js','marina.js','app.js']){const s=fs.readFileSync(f,'utf8').replace(/setTheme\(\);render\(\);boot\(\);/,'');vm.runInContext(s,ctx,{filename:f})}
+const vm=require("node:vm"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const root=path.resolve(__dirname,"..");
+const elements=new Map(),storage={};
+const el=()=>({textContent:"",innerHTML:"",classList:{toggle(){},remove(){},add(){}},style:{},dataset:{},setAttribute(){},focus(){},scrollIntoView(){}});
+const doc={querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},querySelectorAll(){return []},getElementById(id){return this.querySelector("#"+id)},addEventListener(){},body:el()};
+const ctx=vm.createContext({console,navigator:{onLine:false},document:doc,window:{addEventListener(){},isSecureContext:true},crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,atob,btoa,location:{hash:"#inicio"},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},setTimeout(){},clearTimeout(){},setInterval(){},Date,Intl,URL,Blob,fetch:()=>Promise.reject(Error("local test")),confirm:()=>true});
+for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","app.js"]){
+ let code=fs.readFileSync(path.join(root,file),"utf8");
+ if(file==="app.js")code=code.replace(/\nstartApp\(\);\s*$/,"");
+ vm.runInContext(code,ctx,{filename:file});
+}
 const run=s=>vm.runInContext(s,ctx);
+const js=s=>JSON.parse(run("JSON.stringify("+s+")"));
 assert.match(run('renderMarinaTutor()'),/Sala da Marina/);
 run('marinaSend("Como faço 49 + 13?")');
 assert.match(run('marinaChat.at(-1).answer.body'),/62/);
@@ -42,13 +45,15 @@ run('marinaChoose((marinaExercise.q.c+1)%marinaExercise.q.a.length)');
 assert.equal(run('state.attempts.at(-1).ok'),false);
 assert.match(run('marinaChat.at(-1).answer.body'),/Resposta correta/);
 assert.ok(run('learnDue().length')>=1);
-assert.match(run('mentorPanel(marinaExercise.q,marinaExercise.choice)'),/Conversar com Marina/);
+assert.match(run('mentorPanel(marinaExercise.q,marinaExercise.choice)'),/Pedir ajuda nesta questão/);
 run('location.hash="#pratica/ativa";marinaOpenContext(marinaExercise.q,marinaExercise.choice)');
-assert.equal(run('location.hash'),'professor');
+assert.equal(run('location.hash').replace(/^#/,''),'professor');
 assert.match(run('renderMarinaTutor()'),/Voltar à questão/);
-assert.ok(JSON.parse(memory['foco-fiap-v1']).attempts.length===2);
+assert.equal(run('state.attempts.length'),2);
+assert.equal(storage['foco-fiap-v1'],undefined);
+assert.equal(run('Object.keys(state.questionSeen).filter(k=>k.startsWith("answered:")).length'),2);
 assert.match(run('marinaAnswer("1+2+3","").body'),/várias operações/);
-console.log('PASS: interface HTML, cálculo, lousa, porcentagem, sequência, gramática, prática adaptativa, acerto, erro, revisão, persistência e contexto da questão.');
+console.log('PASS: interface HTML, cálculo, lousa, porcentagem, sequência, gramática, prática adaptativa, acerto, erro, revisão, registro local e contexto da questão.');
 const liveBridge=run('window.CleverMarinaBridge');
 assert.ok(liveBridge.snapshot().lessons.length>0);
 assert.equal(liveBridge.ask("Quanto é 25% de 200?").answer.board.kind,"percent");

@@ -12,35 +12,64 @@ function reviewAfter(q,ok){if(!q.lid)return;const map=learnReviewMap(),today=dat
 function learnDue(){let map=learnReviewMap(),today=dateKey();return lessons.filter(l=>map[l.id]&&map[l.id].due<=today).sort((a,b)=>map[a.id].due.localeCompare(map[b.id].due));}
 function learnOrder(l){let i=learnFoundation.indexOf(l.id);return i<0?100+lessons.indexOf(l):i}
 function learnPriority(l){const sk=learnSkill(l.id),p=learnProfile(l.s),due=learnReviewMap()[l.id];let v=0;if(sk.score!==null&&sk.score<.75)v+=65+(1-sk.score)*30;if(due&&due.due<=dateKey())v+=30;if(!state.done[l.id]&&sk.n<2)v+=25;if(l.n>p.level)v-=60;if(l.n===1)v+=8;if(sk.score>=.85&&sk.n>=2)v-=35;return v-learnOrder(l)*.045;}
-function learnPlan(){const due=learnDue().filter(l=>!l.enrichment&&goalIncludes(l.s)),by=lessons.filter(l=>!l.enrichment&&goalIncludes(l.s)&&l.n<=learnProfile(l.s).level).sort((a,b)=>learnPriority(b)-learnPriority(a));const selected=[];for(const l of [...due,...by]){if(selected.length>=3)break;if(!selected.some(x=>x.id===l.id))selected.push(l)}return selected;}
-function learnAdaptiveBank(s="todos",size=10){let bank=allQuestions().filter(q=>!q.enrichment&&(s==="todos"?goalIncludes(q.s):q.s===s)),eligible=bank.filter(q=>q.n<=learnProfile(q.s).level);const score=q=>learnPriority(lessons.find(l=>l.id===q.lid));const today=dateKey(),used=new Set(state.attempts.filter(a=>a.day===today).map(a=>a.id));eligible=shuffle(eligible).sort((a,b)=>(used.has(a.id)-used.has(b.id))*1000+score(b)-score(a));let selected=[],counts={};if(s==="todos"){const first=goalAreas().map(area=>eligible.find(q=>q.s===area)).filter(Boolean).sort((a,b)=>(used.has(a.id)-used.has(b.id))*1000+score(b)-score(a));for(const q of first.slice(0,size)){selected.push(q);counts[q.lid]=1}}for(const q of eligible){if(selected.length>=size)break;if(counts[q.lid]>=2||selected.some(x=>x.id===q.id))continue;selected.push(q);counts[q.lid]=(counts[q.lid]||0)+1;}for(const q of eligible)if(selected.length<size&&!selected.some(x=>x.id===q.id))selected.push(q);return selected;}
+function learnPlan(){
+ const fresh=freshQuestions(staticBank().filter(q=>!q.enrichment&&goalIncludes(q.s))),ids=new Set(fresh.map(q=>q.lid));
+ const eligible=lessons.filter(l=>!l.enrichment&&goalIncludes(l.s)&&!state.done[l.id]&&ids.has(l.id)),by=eligible.filter(l=>l.n<=learnProfile(l.s).level);
+ const pool=(by.length?by:eligible).sort((a,b)=>a.n-b.n||learnPriority(b)-learnPriority(a));
+ return pool.slice(0,3);
+}
+function learnAdaptiveBank(s="todos",size=10){
+ const bank=freshQuestions(staticBank().filter(q=>!q.enrichment&&(s==="todos"?goalIncludes(q.s):q.s===s)));
+ const areas=s==="todos"?goalAreas():[s],eligible=[];
+ for(const area of areas){
+  const all=bank.filter(q=>q.s===area),level=learnProfile(area).level,atLevel=all.filter(q=>q.n<=level);
+  // Only advance once all unseen questions at the suggested level are exhausted.
+  eligible.push(...(atLevel.length?atLevel:all.filter(q=>q.n===Math.min(...all.map(x=>x.n)))));
+ }
+ const score=q=>learnPriority(lessons.find(l=>l.id===q.lid));
+ eligible.sort((a,b)=>a.n-b.n||score(b)-score(a));
+ let selected=[],counts={};
+ if(s==="todos")for(const area of areas){const q=eligible.find(x=>x.s===area);if(q&&selected.length<size){selected.push(q);counts[q.lid]=1}}
+ for(const q of eligible){if(selected.length>=size)break;if(counts[q.lid]>=2||selected.some(x=>x.id===q.id))continue;selected.push(q);counts[q.lid]=(counts[q.lid]||0)+1}
+ for(const q of eligible)if(selected.length<size&&!selected.some(x=>x.id===q.id))selected.push(q);
+ return selected;
+}
 function learnStart(s="todos"){startQuiz(learnAdaptiveBank(s,10),"adaptive",SUB[s]?"Treino adaptativo · "+SUB[s].name:"Treino adaptativo",SUB[s]?subjectRoute("pratica",s):"meu-plano");}
 function learnAdaptNext(q,ok,index){
- if(!quiz||quiz.mode!=="adaptive"||index>=quiz.questions.length-1)return;
+ if(!quiz||quiz.review||quiz.mode!=="adaptive"||index>=quiz.questions.length-1)return;
  const previous=quiz.questions[index-1],previousOk=previous&&quiz.answers[index-1]===previous.c&&previous.s===q.s;
  const goal=ok?(previousOk?Math.min(q.n+1,learnProfile(q.s).level):q.n):Math.max(1,q.n-1);
  if(ok&&!previousOk){quiz.adaptNotice="Continue consolidando o raciocínio.";return;}
  const used=new Set(quiz.questions.slice(0,index+1).map(x=>x.id));
  const remaining=new Set(quiz.questions.slice(index+2).map(x=>x.id));
- let pool=allQuestions().filter(x=>!x.enrichment&&x.s===q.s&&x.n===goal&&!used.has(x.id)&&!remaining.has(x.id));
+ let pool=freshQuestions(staticBank().filter(x=>!x.enrichment&&x.s===q.s&&x.n===goal&&!used.has(x.id)&&!remaining.has(x.id)));
  if(!ok)pool.sort((a,b)=>(b.lid===q.lid)-(a.lid===q.lid)||learnPriority(lessons.find(l=>l.id===b.lid))-learnPriority(lessons.find(l=>l.id===a.lid)));
  if(pool.length){quiz.questions[index+1]=pool[0];quiz.adaptNotice=ok&&goal>q.n?"Dois acertos na área: a próxima questão amplia o desafio.":!ok?"A próxima questão reforça a base antes de avançar.":"A próxima questão consolida o nível atual."}
- else quiz.adaptNotice="Continue no ritmo atual; seu plano será revisto ao concluir.";
+ else quiz.adaptNotice="Continue com a próxima questão inédita.";
 }
 function learnLevel(n){return ["","Fundamentos","Intermediário","Desafio avançado"][n]||"Fundamentos"}
 function learnReason(l){let sk=learnSkill(l.id);if(sk.score!==null&&sk.score<.75)return "Pratique: houve erros recentes.";if(learnDue().some(x=>x.id===l.id))return "Revisão prevista para hoje.";return state.done[l.id]?"Reforce este assunto.":"Assunto indicado para seu nível."}
 function learnPlanCard(l){return '<article class="learn-topic"><div class="learn-topic-icon" style="background:'+safe(SUB[l.s].color)+'">'+safe(SUB[l.s].icon)+'</div><div><small>'+safe(SUB[l.s].name)+' · '+safe(learnLevel(l.n))+'</small><h3>'+safe(l.t)+'</h3><p>'+safe(learnReason(l))+'</p></div>'+link("Estudar","#aula/"+l.id,"mini outline")+'</article>'}
 function renderLearning(){
- const plan=learnPlan(),diagnostic=learnData().diagnostic;
+ const plan=learnPlan(),diagnostic=learnData().diagnostic,available=learnAdaptiveBank("todos",10).length;
  return head("Plano de estudos","Assuntos e níveis sugeridos pelas respostas.")+
- '<section class="panel"><h2>Assuntos recomendados</h2><div class="stack">'+plan.map(learnPlanCard).join("")+'</div>'+btn("Iniciar estudo recomendado","learnStart","primary")+'</section>'+
+ '<section class="panel"><h2>Assuntos recomendados</h2><div class="stack">'+(plan.length?plan.map(learnPlanCard).join(""):'<p class="muted">Nenhuma aula inédita recomendada neste momento.</p>')+'</div>'+(available?btn("Iniciar estudo recomendado","learnStart","primary"):link("Escolher outra matéria","#pratica","outline"))+'</section>'+
  '<section class="panel"><h2>Nível sugerido por matéria</h2><div class="learn-profile">'+subjects.map(s=>{const p=learnProfile(s.id);return '<div class="learn-profile-row"><div><b>'+safe(s.name)+'</b><small>'+safe(p.n<4&&!diagnostic?.subjects?.[s.id]?.total?"Poucas respostas registradas":learnLevel(p.level))+'</small></div>'+btn("Treinar","learnStart:"+s.id,"mini outline")+'</div>'}).join("")+'</div><p class="small muted">Nível estimado, não uma classificação oficial.</p><p class="small muted">Sugestões baseadas nas respostas recentes.</p></section>';
 }
 function learnHome(){const d=learnData().diagnostic,p=learnPlan()[0],n=learnDue().length;return '<section class="learn-home panel"><div><span class="eyebrow">APRENDIZAGEM PERSONALIZADA</span><h2>'+(!d?'Qual é seu ponto de partida?':'Seu próximo passo: '+safe(p?.t||"Revisão"))+'</h2><p>'+(!d?'Comece com um diagnóstico sem pressão e descubra o nível sugerido em cada matéria.':'Plano ajustado com base nas respostas recentes e nos tópicos que precisam de revisão.')+'</p></div><div class="learn-home-actions">'+link(!d?"Fazer diagnóstico":"Meu plano","#"+(!d?"diagnostico":"meu-plano"),"primary")+link(n+" revisões previstas","#revisao-espacada","outline")+link("Perguntar ao mentor","#professor","outline")+'</div></section>'}
-function diagnosticStart(){const qs=staticBank().filter(q=>learnDiagnosticIds.includes(q.id));const order=learnDiagnosticIds.map(id=>qs.find(q=>q.id===id)).filter(Boolean);learnData().draft={qs:order,idx:0,answers:{}};persist();render();}
+function diagnosticStart(){
+ const L=learnData();if(L.draft){render();return}
+ const bank=freshQuestions(staticBank().filter(q=>!q.enrichment));
+ const qs=subjects.flatMap(s=>{
+  const pool=bank.filter(q=>q.s===s.id),preferred=learnDiagnosticIds.map(id=>pool.find(q=>q.id===id)).filter(Boolean),used=new Set(preferred.map(q=>q.id));
+  return [...preferred,...pool.filter(q=>!used.has(q.id)).sort((a,b)=>a.n-b.n)].slice(0,3)
+ });
+ if(!qs.length){setToast(novelEmpty);return}
+ L.draft={qs,idx:0,answers:{},novelVersion:1};persist();render();
+}
 function renderDiagnostic(){const L=learnData(),run=L.draft,result=L.diagnostic;
-if(!run)return head("Diagnóstico de aprendizagem","Sem tempo limite.")+'<section class="learn-hero"><div><h2>'+ (result?"Seu diagnóstico foi concluído":"Avalie seus conhecimentos")+'</h2><p>21 questões em sete matérias.</p><p>Responda sem consultar as respostas.</p><p>Correção ao finalizar.</p><p class="small muted">Não é uma classificação oficial.</p>'+btn(result?"Refazer diagnóstico":"Começar diagnóstico","diagnosticStart","primary")+'</div><div class="learn-hero-symbol">◎</div></section>'+(result?diagnosticResult(result):"");
-let q=run.qs[run.idx],selected=run.answers[run.idx];if(!q){delete L.draft;return renderDiagnostic()}
+if(!run)return head("Diagnóstico de aprendizagem","Sem tempo limite.")+'<section class="learn-hero"><div><h2>'+ (result?"Seu diagnóstico foi concluído":"Avalie seus conhecimentos")+'</h2><p>Até 21 questões inéditas em sete matérias.</p><p>Responda sem consultar as respostas.</p><p>Correção ao finalizar.</p><p class="small muted">Não é uma classificação oficial.</p>'+btn(result?"Novo diagnóstico":"Começar diagnóstico","diagnosticStart","primary")+'</div><div class="learn-hero-symbol">◎</div></section>'+(result?diagnosticResult(result):"");
+let q=run.qs[run.idx],selected=run.answers[run.idx];if(!q){delete L.draft;return renderDiagnostic()}markQuestionShown(q);
 return head("Diagnóstico de aprendizagem","O gabarito aparece ao terminar.")+'<div class="panel diagnostic-quiz"><div class="row between"><b>Questão '+(run.idx+1)+' de '+run.qs.length+'</b>'+pill(SUB[q.s].name)+'</div>'+progress(Math.round(Object.keys(run.answers).length/run.qs.length*100))+'<h2>'+safe(q.q)+'</h2><div class="options">'+q.a.map((a,i)=>'<button class="option '+(i===selected?"selected":"")+'" data-action="diagChoose:'+i+'" aria-pressed="'+(selected===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+safe(a)+'</span></button>').join("")+'</div><div class="row between">'+(run.idx?btn("Anterior","diagPrev","outline"):"<span></span>")+'<button class="btn primary" data-action="diagNext" '+(selected===undefined?"disabled":"")+'>'+(run.idx===run.qs.length-1?"Ver diagnóstico":"Próxima questão →")+'</button></div></div>';
 }
 function diagnosticResult(r){return '<div class="panel" style="margin-top:18px"><h2>Resultado por matéria</h2><p class="small muted">Resultado estimado. Não prevê aprovação.</p><div class="learn-profile">'+subjects.map(s=>{let p=r.subjects[s.id];if(!p?.total)return '<div class="learn-profile-row"><div><b>'+safe(s.name)+'</b><small>Ainda não avaliado</small></div></div>';return '<div class="learn-profile-row"><div><b>'+safe(s.name)+'</b><small>'+p.good+'/'+p.total+' · '+safe(learnLevel(p.level))+'</small></div>'+progress(p.good/p.total*100,s.color)+'</div>'}).join("")+'</div>'+'</div>'+section("Correção do diagnóstico")+'<div class="stack">'+r.questions.map((q,i)=>'<article class="panel"><details><summary><b>'+safe(q.q)+'</b> '+pill(r.answers[i]===q.c?"Acertou":"Revisar",r.answers[i]===q.c?"green":"orange")+'</summary>'+mentorPanel(q,r.answers[i])+'</details></article>').join("")+'</div>'}
@@ -52,7 +81,7 @@ function renderSpaced(){
  section("Próximas revisões")+(all.length?'<div class="stack">'+all.map(l=>'<div class="panel spaced-row"><div><b>'+safe(l.t)+'</b><p class="small muted">'+safe(SUB[l.s].name)+' · '+safe(map[l.id].due<=dateKey()?"Disponível hoje":"Próxima revisão: "+fmtDate(map[l.id].due))+'</p></div>'+btn("Revisar","spacedOne:"+l.id,"mini outline")+'</div>').join("")+'</div>':empty("Ainda não há revisões","Nenhum assunto programado."))+
  '<details class="panel activity-details"><summary>Calendário de revisão</summary><ul class="short-list"><li>Intervalos: 1, 3, 7, 14 e 30 dias.</li><li>Um erro reinicia o intervalo.</li><li>Acertos no mesmo dia não avançam o prazo.</li></ul></details><p class="small muted">Intervalos estimados. Histórico neste navegador.</p>';
 }
-function spacedStart(id){const s=routeSubject();let ls=(id?lessons.filter(l=>l.id===id):learnDue()).filter(l=>!s||l.s===s);let bank=staticBank();let questions=ls.slice(0,10).flatMap(l=>shuffle(bank.filter(q=>q.lid===l.id)).slice(0,2));startQuiz(questions,"practice","Revisão espaçada",subjectRoute("revisao-espacada",s))}
+function spacedStart(id){const s=routeSubject();let ls=(id?lessons.filter(l=>l.id===id):learnDue()).filter(l=>!s||l.s===s);let bank=staticBank();let questions=ls.slice(0,10).flatMap(l=>shuffle(bank.filter(q=>q.lid===l.id)).slice(0,2));startQuiz(questions,"practice","Revisão espaçada",subjectRoute("revisao-espacada",s),30,{review:true})}
 
 /* Tutor de conteúdo local: matemática básica exata e busca guiada de conceitos.
    Não inventa respostas fora do material e nunca executa o texto digitado. */

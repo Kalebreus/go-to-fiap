@@ -11,6 +11,7 @@ let mission = null;
 let newsFilter = "all";
 let newsDay = "all";
 const featureLog = [
+  {id:"novel-questions-2026-12-31",date:"2026-12-31",title:"Questões inéditas e progresso contínuo",desc:"Histórico compartilhado de questões já vistas. Treinos, simulados, diagnóstico, missões e Marina selecionam questões inéditas. Repetições apenas em revisões escolhidas.",section:"Plataforma"},
   {id:"ocean-autonomy-2026-12-31",date:"2026-12-31",title:"Identidade visual em todas as abas",desc:"Textos diretos e blocos independentes. Cores, cartões e botões iguais em todas as áreas. Filtros de matéria locais. A sala da Marina mantém a navegação do aplicativo.",section:"Plataforma"},
   {id:"vault-security-2026-12-30",date:"2026-12-30",title:"Cofre de segurança",desc:"Perfil e progresso criptografados com senha local. Backup protegido e bloqueio manual.",section:"Plataforma"},
   {id:"ocean-learning-2026-12-31",date:"2026-12-31",title:"Nova experiência de estudo",desc:"Catálogo visual com capas originais, aulas recentes e salvas, módulos por nível, anotações e reflexões privadas no cofre, perfil com XP e conquistas calculados pelo estudo real.",route:"#inicio",section:"Plataforma"},
@@ -62,7 +63,7 @@ function renderJourneyStart(){
  const paths=subjects.map(s=>({s,j:journeySummary(s.id),active:journeyActive(s.id)}));
  const resume=paths.find(x=>x.active&&x.s.id===selectedSubject())||paths.find(x=>x.active)||paths.find(x=>x.s.id===selectedSubject()&&x.j.done>0&&x.j.next)||paths.find(x=>x.j.done>0&&x.j.next);
  return `<div class="guided-start"><header class="guided-start-hero"><div><h1>Trilhas para iniciantes</h1><p>Atividades guiadas, sem cronômetro.</p></div><img src="./assets/clever-dolphin.svg" width="112" height="112" alt=""></header>
- <section class="guided-method" aria-label="Como funciona"><div><span aria-hidden="true">1</span><b>Entenda</b><small>Leia um exemplo</small></div><div><span aria-hidden="true">2</span><b>Pratique</b><small>Com pistas e correções</small></div><div><span aria-hidden="true">3</span><b>Avance</b><small>Avance ao acertar</small></div></section>
+ <section class="guided-method" aria-label="Como funciona"><div><span aria-hidden="true">1</span><b>Entenda</b><small>Leia um exemplo</small></div><div><span aria-hidden="true">2</span><b>Pratique</b><small>Com pistas e correções</small></div><div><span aria-hidden="true">3</span><b>Avance</b><small>Avance após responder</small></div></section>
  ${resume?`<section class="guided-resume"><div><small>Missão em andamento</small><h2>${safe(resume.s.name)}</h2><p>${safe(lessons.find(l=>l.id===(resume.active?.id||resume.j.next))?.t||"")}</p></div>${journeyLink("Retomar missão →","#primeiros-passos/"+(resume.active?.id||resume.j.next))}</section>`:""}
  <section class="guided-paths"><h2>Escolha sua jornada</h2><div class="guided-path-list">${paths.map(({s,j,active})=>{const next=active?.id||j.next||journeyPathIds(s.id)[0],group=journeySubjectGroups[s.id].find(g=>g.ids.includes(next)),pct=Math.round(j.done/j.total*100);return `<a class="guided-path-card" href="#primeiros-passos/${s.id}"><span class="guided-path-icon" aria-hidden="true">${s.icon}</span><div class="guided-path-info"><h3>${safe(s.name)}</h3><p>${j.next?safe(group.name):"Trilha concluída"} · ${safe(lessons.find(l=>l.id===next).t)}</p><div class="guided-path-progress"><div class="journey-progress" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small>${j.done}/${j.total} <span>missões</span></small></div></div><span class="guided-path-cta">${j.next?(j.done||active?"Continuar":"Começar"):"Revisar"} <span aria-hidden="true">›</span></span></a>`}).join("")}</div></section></div>`;
 }
@@ -102,43 +103,48 @@ function renderMission(id){
   const j=journeyData();
   if(mission&&mission.phase!=="done")j.paused[mission.id]=mission;
   const previous=j.paused[id];delete j.paused[id];
-  mission=previous&&Array.isArray(previous.questions)&&previous.questions.length?previous:{id,phase:"learn",questions:l.qs.map((q,i)=>qRandom(l,q,i)),index:0,choice:null,checked:false,errors:0,start:Date.now()};
+  mission=previous&&Array.isArray(previous.questions)?previous:{id,phase:"learn",questions:state.done[id]?[]:freshQuestions(l.qs.map((q,i)=>qRandom(l,q,i))),index:0,choice:null,checked:false,errors:0,correct:0,novelVersion:1,start:Date.now()};
  }
- const m=mission,total=m.questions.length,guide=mathGuide[id],groupIndex=journeySubjectGroups[path].findIndex(x=>x.ids.includes(id));
+ const m=mission,total=m.questions.length;if(!Number.isInteger(m.correct))m.correct=m.phase==="done"?total:m.index+(m.checked&&m.questions[m.index]?.c===m.choice?1:0);const guide=mathGuide[id],groupIndex=journeySubjectGroups[path].findIndex(x=>x.ids.includes(id));
  let body=`<div class="mission-top"><a href="${mapUrl}" class="mission-back">← Minha trilha</a><span>Etapa ${groupIndex+1} · ${safe(g.name)}</span></div>`;
  if(m.phase==="done"){
   const next=journeyNextId(id);
-  return body+`<div class="mission-screen ${g.color} mission-finish"><div class="celebrate" aria-hidden="true">✓</div><h1>Missão concluída!</h1><p>Você acertou todas as questões de ${safe(l.t)}.</p>${savedLabel("Missão concluída")}<div class="mission-results"><div><strong>${m.earned?"+20":"0"} XP</strong><small>Experiência</small></div><div><strong>${total}/${total}</strong><small>Questões concluídas</small></div><div><strong>${m.errors}</strong><small>Tentativas extras</small></div></div>${next?journeyLink("Próxima atividade →","#primeiros-passos/"+next):journeyLink("Ver minha trilha",mapUrl)}${journeyLink("Voltar à trilha",mapUrl,"journey-btn ghost")}</div>`;
+  return body+`<div class="mission-screen ${g.color} mission-finish"><div class="celebrate" aria-hidden="true">✓</div><h1>Missão concluída!</h1><p>Estudo de ${safe(l.t)} concluído.</p>${savedLabel("Missão concluída")}<div class="mission-results"><div><strong>${m.earned?"+20":"0"} XP</strong><small>Experiência</small></div><div><strong>${total}/${total}</strong><small>Questões respondidas</small></div><div><strong>${m.correct||0}</strong><small>Acertos</small></div></div>${next?journeyLink("Próxima atividade →","#primeiros-passos/"+next):journeyLink("Ver minha trilha",mapUrl)}${journeyLink("Voltar à trilha",mapUrl,"journey-btn ghost")}</div>`;
  }
  if(m.phase==="learn"){
-  return body+`<div class="mission-screen ${g.color} guided-lesson"><div class="mission-concept"><span class="concept-icon" aria-hidden="true">${safe(g.icon)}</span><div><span class="journey-kicker">Missão ${ids.indexOf(id)+1} de ${ids.length} ${l.enrichment?"· Aprofundamento opcional":""}</span><h1>${safe(l.t)}</h1></div></div>${missionTeaching(l)}<p class="mission-reassure">Use uma pista se precisar.</p>${journeyButton(m.index||m.choice!==null?"Voltar à prática →":"Vamos praticar →","journeyStart")}</div>`;
+  return body+`<div class="mission-screen ${g.color} guided-lesson"><div class="mission-concept"><span class="concept-icon" aria-hidden="true">${safe(g.icon)}</span><div><span class="journey-kicker">Missão ${ids.indexOf(id)+1} de ${ids.length} ${l.enrichment?"· Aprofundamento opcional":""}</span><h1>${safe(l.t)}</h1></div></div>${missionTeaching(l)}${total?'<p class="mission-reassure">Questões inéditas. Use uma pista se precisar.</p>'+journeyButton(m.index||m.choice!==null?"Voltar à prática →":"Vamos praticar →","journeyStart"):'<p class="mission-reassure">Não há questões inéditas disponíveis nesta missão. Conclua a leitura sem repetir exercícios.</p>'+journeyButton("Concluir leitura e avançar","journeyReadOnly")}</div>`;
  }
- const q=m.questions[m.index],ok=m.checked&&m.choice===q.c,mastered=m.index+(ok?1:0),p=Math.round(mastered/total*100);
- return body+`<div class="mission-screen ${g.color} mission-quiz guided-lesson"><div class="mission-qtop"><span>Questão ${m.index+1} de ${total}</span><span>✓ ${mastered} concluídas</span></div><div class="journey-progress" role="progressbar" aria-label="Questões concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><h1>${safe(q.q)}</h1><div class="mission-options">${q.a.map((answer,i)=>`<button type="button" class="mission-option ${m.checked?(i===q.c?"correct":i===m.choice?"incorrect":""):i===m.choice?"chosen":""}" data-action="journeyChoose:${i}" aria-pressed="${i===m.choice}" ${m.checked?"disabled":""}><span>${String.fromCharCode(65+i)}</span>${safe(answer)}</button>`).join("")}</div>
+ const q=m.questions[m.index];if(!q){m.phase="learn";return renderMission(id)}markQuestionShown(q);const ok=m.checked&&m.choice===q.c,mastered=m.index+(m.checked?1:0),p=Math.round(mastered/total*100);
+ return body+`<div class="mission-screen ${g.color} mission-quiz guided-lesson"><div class="mission-qtop"><span>Questão ${m.index+1} de ${total}</span><span>✓ ${mastered} concluídas</span></div><div class="journey-progress" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><h1>${safe(q.q)}</h1><div class="mission-options">${q.a.map((answer,i)=>`<button type="button" class="mission-option ${m.checked?(i===q.c?"correct":i===m.choice?"incorrect":""):i===m.choice?"chosen":""}" data-action="journeyChoose:${i}" aria-pressed="${i===m.choice}" ${m.checked?"disabled":""}><span>${String.fromCharCode(65+i)}</span>${safe(answer)}</button>`).join("")}</div>
  ${!m.checked?`<details class="mission-hint"><summary>Preciso de uma pista</summary>${learningParagraphs(q.hint||guide?.hint||l.body)}</details>`:`${compactFeedback(q,m.choice)}${!ok&&guide?`<div class="mission-common"><strong>Vamos por partes</strong>${learningParagraphs(guide.hint)}<p>Veja este erro comum: ${safe(guide.trap)}</p></div>`:""}${savedLabel(ok&&m.index===total-1?"Missão concluída":"Resposta registrada")}`}
- <div class="guided-action">${m.checked?journeyButton(ok?"Próxima atividade →":"Tentar novamente",ok?"journeyNext":"journeyRetry"):journeyButton("Conferir resposta","journeyCheck","journey-btn",m.choice===null)}${journeyButton("Rever explicação","journeyTheory","journey-btn ghost")}</div></div>`;
+ <div class="guided-action">${m.checked?journeyButton(m.index===total-1?"Próxima atividade →":"Próxima questão →","journeyNext"):journeyButton("Conferir resposta","journeyCheck","journey-btn",m.choice===null)}${journeyButton("Rever explicação","journeyTheory","journey-btn ghost")}</div></div>`;
 }
 function journeyAction(act,p){
-  const m=mission;
-  if(!m||route()!=="primeiros-passos"||!journeyUnlocked(m.id))return;
-  if(act==="journeyStart"&&m.phase==="learn"){m.phase="quiz";persist();render();focusQuestion(".mission-quiz h1");return}
-  if(act==="journeyTheory"&&m.phase==="quiz"){m.phase="learn";persist();render();focusQuestion(".mission-concept h1");return}
-  if(m.phase!=="quiz")return;
-  const q=m.questions[m.index];
-  function registerMission(){
-    if(m.completedAt)return;
-    const j=journeyData();m.completedAt=Date.now();m.earned=!j.completed[m.id];j.completed[m.id]??=m.completedAt;j.days[dateKey()]=true;state.done[m.id]??=m.completedAt;const spent=Math.min(30,Math.max(1,Math.round((m.completedAt-m.start)/60000)));state.study[dateKey()]=(state.study[dateKey()]||0)+spent;state.history.unshift({title:lessons.find(x=>x.id===m.id).t,subject:journeyPathOf(m.id),mode:"journey",good:m.questions.length,total:m.questions.length,date:dateKey(),spent});state.history=state.history.slice(0,100);
-  }
-  if(act==="journeyChoose"&&!m.checked&&Number.isInteger(Number(p))&&Number(p)>=0&&Number(p)<q.a.length){m.choice=Number(p);render()}
-  if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey",false);if(m.choice!==q.c)m.errors++;else if(m.index===m.questions.length-1)registerMission();persist();render();focusQuestion(".activity-feedback")}
-  if(act==="journeyRetry"&&m.checked&&m.choice!==q.c){m.choice=null;m.checked=false;render()}
-  if(act==="journeyNext"&&m.checked&&m.choice===q.c){
-    if(m.index+1<m.questions.length){m.index++;m.choice=null;m.checked=false}
-    else{registerMission();m.phase="done";persist();setToast(m.earned?"Missão concluída. +20 XP!":"Revisão concluída!");const next=journeyNextId(m.id);if(next){go("primeiros-passos/"+next);return}}
-    
-    persist();render();focusQuestion(".mission-quiz h1")
-  }
+ const m=mission;
+ if(!m||route()!=="primeiros-passos"||!journeyUnlocked(m.id))return;
+ function registerMission(){
+  if(m.completedAt)return;
+  const j=journeyData();m.completedAt=Date.now();m.earned=!journeyDone(m.id)&&m.questions.length>0;j.completed[m.id]??=m.completedAt;j.days[dateKey()]=true;state.done[m.id]??=m.completedAt;
+  const spent=Math.min(30,Math.max(1,Math.round((m.completedAt-m.start)/60000)));state.study[dateKey()]=(state.study[dateKey()]||0)+spent;
+  state.history.unshift({title:lessons.find(x=>x.id===m.id).t,subject:journeyPathOf(m.id),mode:"journey",good:m.correct||0,total:m.questions.length,date:dateKey(),spent});state.history=state.history.slice(0,100);
+ }
+ function advance(){
+  registerMission();m.phase="done";persist();setToast("Missão concluída.");const next=journeyNextId(m.id);if(next){go("primeiros-passos/"+next);return}render();
+ }
+ if(act==="journeyReadOnly"&&m.phase==="learn"&&!m.questions.length){advance();return}
+ if(act==="journeyStart"&&m.phase==="learn"&&m.questions.length){m.phase="quiz";persist();render();focusQuestion(".mission-quiz h1");return}
+ if(act==="journeyTheory"&&m.phase==="quiz"){m.phase="learn";persist();render();focusQuestion(".mission-concept h1");return}
+ if(m.phase!=="quiz")return;
+ const q=m.questions[m.index];if(!q)return;
+ if(!Number.isInteger(m.correct))m.correct=m.index+(m.checked&&m.choice===q.c?1:0);
+ if(act==="journeyChoose"&&!m.checked&&Number.isInteger(Number(p))&&Number(p)>=0&&Number(p)<q.a.length){m.choice=Number(p);render()}
+ if(act==="journeyCheck"&&!m.checked&&m.choice!==null){m.checked=true;record(q,m.choice,"journey",false);if(m.choice!==q.c)m.errors++;else m.correct++;if(m.index===m.questions.length-1)registerMission();persist();render();focusQuestion(".activity-feedback")}
+ if(act==="journeyNext"&&m.checked){
+  if(m.index+1<m.questions.length){m.index++;m.choice=null;m.checked=false;persist();render();focusQuestion(".mission-quiz h1")}
+  else advance();
+ }
 }
+
 function newsEntries(){
   const map=new Map(), normalize=s=>String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const add=(r,part)=>{

@@ -48,20 +48,18 @@ function studyEvidence(s=null){
  return {today:today.size,unique:latest.size,recovered:recovered.size,strengthened,practiced};
 }
 function dailyStudyCard(){
- const ev=studyEvidence(),n=Math.min(5,ev.today);
- return '<section class="panel daily-study"><div><h2>Seu treino de hoje</h2><p class="muted">'+(n>=5?"Meta de hoje concluída.":"Cinco questões sem cronômetro.")+'</p><div class="row between small"><b>'+n+'/5</b><span>'+safe(n>=5?"Meta concluída":"Questões diferentes respondidas hoje")+'</span></div>'+progress(n/5*100)+'</div>'+btn(n>=5?"Continuar praticando":"Praticar agora","dailyFive","primary")+'</section>';
+ const ev=studyEvidence(),n=Math.min(5,ev.today),available=learnAdaptiveBank("todos",5).length;
+ return '<section class="panel daily-study"><div><h2>Seu treino de hoje</h2><p class="muted">'+(n>=5?"Meta de hoje concluída.":available?"Questões inéditas sem cronômetro.":"Questões inéditas deste objetivo esgotadas.")+'</p><div class="row between small"><b>'+n+'/5</b><span>'+safe(n>=5?"Meta concluída":"Questões diferentes respondidas hoje")+'</span></div>'+progress(n/5*100)+'</div>'+(available?btn(n>=5?"Continuar praticando":"Praticar agora","dailyFive","primary"):link("Escolher outra matéria","#pratica","outline"))+'</section>';
 }
 function evidencePanel(s=null){
- const e=studyEvidence(s);
+ const e=studyEvidence(s),coverage=questionCoverage(s);
  const rows=e.strengthened.slice(-5).map(l=>'<li>'+safe(l.t)+'</li>').join("");
- return '<section class="panel evidence-panel"><h2>Evolução comprovada por respostas</h2><div class="evidence-grid"><div><b>'+e.unique+'</b><small>Questões diferentes praticadas</small></div><div><b>'+e.recovered+'</b><small>Erros corrigidos</small></div><div><b>'+e.strengthened.length+'</b><small>Conteúdos reforçados</small></div></div><p class="small muted">Critério: questões diferentes, 80% de acertos recentes e acertos em dois dias.</p><p class="small muted">Indicador de estudo, não garantia de domínio.</p>'+(rows?'<ul>'+rows+'</ul>':'<p>Ainda não há conteúdos reforçados.</p>')+'</section>';
+ return '<section class="panel evidence-panel"><h2>Evolução comprovada por respostas</h2><div class="evidence-grid"><div><b>'+e.unique+'</b><small>Questões diferentes praticadas</small></div><div><b>'+e.recovered+'</b><small>Erros corrigidos</small></div><div><b>'+e.strengthened.length+'</b><small>Conteúdos reforçados</small></div></div><div class="row between small"><b>Questões autorais praticadas</b><span>'+coverage.practiced+'/'+coverage.total+'</span></div>'+progress(coverage.total?coverage.practiced/coverage.total*100:0,"var(--course-accent)")+'<p class="small muted">'+coverage.remaining+' questões inéditas disponíveis.</p><p class="small muted">Critério: questões diferentes, 80% de acertos recentes e acertos em dois dias.</p><p class="small muted">Indicador de estudo, não garantia de domínio.</p>'+(rows?'<ul>'+rows+'</ul>':'<p>Ainda não há conteúdos reforçados.</p>')+'</section>';
 }
 function goalExamStart(size,minutes){
- const areas=studyGoals[studyGoal()].exam,bank=allQuestions().filter(q=>!q.enrichment&&areas.includes(q.s));
- const count=Math.floor(size/areas.length),remainder=size%areas.length;
- const qs=areas.flatMap((s,i)=>shuffle(bank.filter(q=>q.s===s)).slice(0,count+(i<remainder?1:0)));
+ const areas=studyGoals[studyGoal()].exam;
  const title=studyGoal()==="multidisciplinar"?"Simulado multidisciplinar":studyGoal()==="raciocinio"?"Simulado de raciocínio e leitura":"Simulado multidisciplinar e lógica";
- startQuiz(shuffle(qs),"exam",title,"simulados",minutes);
+ return startQuiz(freshExamQuestions(areas,size),"exam",title,"simulados",minutes);
 }
 function studyGoalExamCards(){
  const options=[[10,20,"Prática rápida"],[20,40,"Prática intermediária"],[40,80,"Desafio completo"]];

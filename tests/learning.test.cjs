@@ -4,7 +4,7 @@ const elements=new Map(),storage={};
 const el=()=>({textContent:"",innerHTML:"",classList:{toggle(){},remove(){},add(){}},style:{},dataset:{},setAttribute(){},focus(){},scrollIntoView(){}});
 const doc={querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},querySelectorAll(){return []},getElementById(id){return this.querySelector("#"+id)},addEventListener(){},body:el()};
 const ctx=vm.createContext({console,navigator:{onLine:false},document:doc,window:{addEventListener(){},isSecureContext:true},crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,atob,btoa,location:{hash:"#inicio"},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},setTimeout(){},clearTimeout(){},setInterval(){},Date,Intl,URL,Blob,fetch:()=>Promise.reject(Error("local test")),confirm:()=>true});
-for(const file of ["content.js","math-journey.js","exam-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","app.js"]){
+for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","app.js"]){
  let code=fs.readFileSync(path.join(root,file),"utf8");
  if(file==="app.js")code=code.replace(/\nstartApp\(\);\s*$/,"");
  vm.runInContext(code,ctx,{filename:file});
@@ -20,9 +20,9 @@ run('vaultCommit=commitTest');
 await run('(async()=>{const c=await VaultCrypto.create("test-only long passphrase 123",vaultPayload());await vaultCommit(c.envelope,0,true);vaultKey=c.key;vaultSalt=c.salt;vaultRecord=c.envelope;vaultCanonicalRevision=1;vaultMode="unlocked";vaultLastPayload=vaultSnapshot()})()');
 const decoded=async()=>JSON.parse(JSON.stringify(await run('VaultCrypto.decrypt(vaultKey,vaultRecord)')));
 assert.equal(run("lessons.length"),92);
-assert.equal(run("staticBank().length"),235);
+assert.equal(run("staticBank().length"),256);
 assert.equal(run("lessons.filter(x=>/^(nat|hum)-/.test(x.id)).length"),16);
-assert.equal(run("new Set(staticBank().map(q=>q.id)).size"),235);
+assert.equal(run("new Set(staticBank().map(q=>q.id)).size"),256);
 assert.equal(run("lessons.filter(x=>/^(nat|hum)-/.test(x.id)).flatMap(l=>l.qs).every(q=>q.a.length===5&&new Set(q.a).size===5&&q.c>=0&&q.c<5&&[q.q,q.e,q.mentor.trap,q.mentor.transfer,...q.a].every(s=>examTranslations[s]))"),true);
 run('state.objective="multidisciplinar"');
 const qs=js('learnAdaptiveBank("todos",5)');
@@ -75,7 +75,7 @@ for(const fn of ["renderHome()","renderPractice()","renderExam()","renderAgenda(
  assert.doesNotMatch(run(fn).replaceAll("go-to-fiap","app"),/\b(?:FIAP|ENEM|INEP|FGV|VUNESP)\b/i,fn);
 }
 console.log("PASS: Neutral public pages, stable resource IDs, saved session migration and filtering of old or future exam-specific materials.");
-console.log("PASS: 92 lessons, 235 unique questions, bilingual coverage, balanced practice and mocks, old diagnostics, saved answers, no duplicate history, corrected errors and strengthened topics.");
+console.log("PASS: 92 lessons, 256 unique questions, bilingual coverage, balanced practice and mocks, old diagnostics, saved answers, no duplicate history, corrected errors and strengthened topics.");
 
 // A subject selection is never a global or mathematics-only plan.
 run('state=emptyState();quiz=null;mission=null;location.hash="#inicio";appStarted=true;');
