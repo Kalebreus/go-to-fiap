@@ -2,6 +2,16 @@
   "updated": "2026-12-31",
   "items": [
     {
+      "title": "HTML semântico — formulário acessível",
+      "title_en": "Semantic HTML — accessible form",
+      "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: você está criando um formulário de inscrição em uma oficina de desenho. Em 4 minutos, escreva um campo de nome com rótulo associado e um botão de envio. Pista: o atributo for do label deve corresponder ao id do input. Resolução possível: <form><label for=\"nome\">Nome</label><input id=\"nome\" name=\"nome\"><button type=\"submit\">Enviar</button></form>. Erro comum: usar apenas placeholder como rótulo. Se errar, revise a associação entre label e input; se acertar, acrescente um campo de e-mail com rótulo próprio e teste a navegação por teclado. Leia gratuitamente o guia de acessibilidade HTML da MDN Web Docs, em português.",
+      "desc_en": "Beginner to intermediate level. Original Clever Dolphin exercise: you are creating a registration form for a drawing workshop. In 4 minutes, write a name field with an associated label and a submit button. Hint: the label's for attribute must match the input's id. Possible solution: <form><label for=\"nome\">Nome</label><input id=\"nome\" name=\"nome\"><button type=\"submit\">Enviar</button></form> (Nome means Name; Enviar means Submit). Common mistake: using only a placeholder as a label. If incorrect, review the association between label and input; if correct, add an email field with its own label and test keyboard navigation. Read the free MDN Web Docs HTML accessibility guide in Portuguese.",
+      "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility/HTML",
+      "source": "MDN Web Docs — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Material"
+    },
+    {
       "title": "Geografia — densidade demográfica",
       "title_en": "Geography — population density",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: compare duas cidades fictícias. A tem 12.000 habitantes e 30 km²; B tem 18.000 habitantes e 60 km². Qual é mais densamente povoada? Tente por 4 minutos. Pista: divida a população pela área. Resolução: A tem 400 habitantes/km² e B tem 300 habitantes/km²; A é mais densa. Erro comum: comparar somente o total de habitantes. Se errar, revise a divisão e as unidades; se acertar, calcule a densidade conjunta das duas cidades. Consulte gratuitamente o Atlas Geográfico Escolar do IBGE, em português.",
@@ -63,6 +73,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "HTML semântico — formulário acessível",
+      "title_en": "Semantic HTML — accessible form",
+      "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: você está criando um formulário de inscrição em uma oficina de desenho. Em 4 minutos, escreva um campo de nome com rótulo associado e um botão de envio. Pista: o atributo for do label deve corresponder ao id do input. Resolução possível: <form><label for=\"nome\">Nome</label><input id=\"nome\" name=\"nome\"><button type=\"submit\">Enviar</button></form>. Erro comum: usar apenas placeholder como rótulo. Se errar, revise a associação entre label e input; se acertar, acrescente um campo de e-mail com rótulo próprio e teste a navegação por teclado. Leia gratuitamente o guia de acessibilidade HTML da MDN Web Docs, em português.",
+      "desc_en": "Beginner to intermediate level. Original Clever Dolphin exercise: you are creating a registration form for a drawing workshop. In 4 minutes, write a name field with an associated label and a submit button. Hint: the label's for attribute must match the input's id. Possible solution: <form><label for=\"nome\">Nome</label><input id=\"nome\" name=\"nome\"><button type=\"submit\">Enviar</button></form> (Nome means Name; Enviar means Submit). Common mistake: using only a placeholder as a label. If incorrect, review the association between label and input; if correct, add an email field with its own label and test keyboard navigation. Read the free MDN Web Docs HTML accessibility guide in Portuguese.",
+      "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility/HTML",
+      "source": "MDN Web Docs — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "id": "cd-html-formulario-acessivel",
+      "type": "Site",
+      "s": "tec"
+    },
     {
       "title": "Geografia — densidade demográfica",
       "title_en": "Geography — population density",
