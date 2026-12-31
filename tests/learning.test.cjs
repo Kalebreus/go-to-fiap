@@ -261,6 +261,17 @@ for(const id of js('lessons.map(l=>l.id)')){
  run('location.hash="#aula/'+id+'";render()');
  assert.match(run('main.innerHTML'),/lesson-header/,id);
 }
+// All route variants share the Ocean shell and avoid narrative cross-references.
+const oceanRoutes=js('Object.keys(names)').concat(["perfil/dados","perfil/recompensas","perfil/privacidade","perfil/editar",...js('subjects.flatMap(s=>["trilhas","pratica","progresso","revisao","revisao-espacada","biblioteca","primeiros-passos"].map(r=>r+"/"+s.id))'),...js('labModes.map(x=>"laboratorio/"+x[0])'),...js('["modulos","anotacoes","reflexoes","materiais"].map(t=>"aula/mat-1/"+t)')]);
+for(const r of oceanRoutes){
+ run('location.hash="#'+r+'";render()');
+ const html=run('main.innerHTML');
+ assert.match(html,/class="page [^"]+ ocean-page"/,r);
+ assert.doesNotMatch(html.replace(/<[^>]*>/g," "),/veja acima|como visto em|conforme a seção|continue lendo|saiba mais em/i,r);
+}
+assert.equal(run('Object.keys(names).length'),20);
+assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/studio-dist\/studio\.css[^"]*"[^>]*><link rel="stylesheet" href="\.\/ocean-system\.css/);
+console.log("PASS: Ocean shell and narrative-remission audit across "+oceanRoutes.length+" route variants.");
 console.log("PASS: practice/exam mode isolation, all primary routes and all 92 lessons render.");
 
 await run("vaultQueue");

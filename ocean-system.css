@@ -1,0 +1,60 @@
+/* Ocean: the same learning surfaces, hierarchy and navigation on every route. */
+.ocean-page{min-width:0;display:grid;gap:24px;align-content:start}
+.ocean-page>*{min-width:0}
+.ocean-page:not(.inicio){animation-name:arrive}
+.ocean-page .head.ocean-page-head{padding:0 0 15px;margin:0;border-bottom:1px solid var(--line);align-items:center;gap:14px}
+.ocean-page .head h1,.ocean-page .profile-page-head h1,.ocean-page .catalog-hero h1,.ocean-page .guided-start-hero h1{font-size:clamp(25px,3.5vw,39px);line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
+.ocean-page .head p{font-size:15px;line-height:1.45;color:var(--muted);margin-top:8px;max-width:65ch}
+.ocean-page .panel,.ocean-page .feed-item,.ocean-page .news-entry,.ocean-page .goal-card,.ocean-page .learn-topic,.ocean-page .subject-card,.ocean-page .guided-unit,.ocean-page .guided-subject-card,.ocean-page .reward-card,.ocean-page .profile-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.ocean-page .panel h2,.ocean-page .section-head h2,.ocean-page .profile-card h2{font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-.025em}
+.ocean-page .panel h3,.ocean-page .feed-item h3,.ocean-page .news-entry h3{line-height:1.3;overflow-wrap:anywhere}
+.ocean-page .section-head{gap:10px;align-items:center;flex-wrap:wrap}
+.ocean-page .section-head a,.ocean-page .lesson-back{color:var(--course-accent)}
+.ocean-page .btn{border-radius:12px;font-weight:750;min-height:44px;white-space:normal;text-align:center}
+.ocean-page .btn.primary{background:var(--course-accent);border-color:var(--course-accent);color:#fff}
+body.dark .ocean-page .btn.primary{color:#102a2d}
+.ocean-page .btn.outline{border:1px solid var(--line);color:var(--course-accent);background:var(--panel)}
+.ocean-page .btn.outline:hover,.ocean-page .panel a:hover,.ocean-page .filter button:hover{border-color:var(--course-accent)}
+.ocean-page .filter,.ocean-page .lab-tabs,.ocean-page .catalog-chips,.ocean-page .profile-tabs,.ocean-page .lesson-tabs{min-width:0;gap:8px}
+.ocean-page .filter button,.ocean-page .lab-tabs a,.ocean-page .catalog-chips button,.ocean-page .catalog-chips a,.ocean-page .profile-tabs a,.ocean-page .lesson-tabs a{border-radius:12px;min-height:44px}
+.ocean-page .filter .active,.ocean-page .lab-tabs .active,.ocean-page .profile-tabs .active,.ocean-page .lesson-tabs .active{background:var(--course-soft);color:var(--course-accent);border-color:var(--course-accent)}
+.ocean-page .track{border-radius:99px;overflow:hidden;background:var(--line)}
+.ocean-page .track>i,.ocean-page .track>span{background:var(--course-accent)}
+.ocean-page .catalog-hero,.ocean-page .guided-start-hero,.ocean-page .guided-journey-head,.ocean-page .learn-hero,.ocean-page .lesson-banner{background:linear-gradient(120deg,#133d50,#17374d);border:1px solid #386c7c;border-radius:22px;color:#efffff}
+.ocean-page .catalog-hero p,.ocean-page .guided-start-hero p,.ocean-page .guided-journey-head p,.ocean-page .learn-hero p,.ocean-page .lesson-banner p{color:#d2e8ee}
+.ocean-page .catalog-hero-icon,.ocean-page .guided-start-hero .guided-hero-icon{color:#90ebda;background:#ffffff16}
+.ocean-page .ocean-notice{border:1px solid var(--line);border-radius:16px;background:var(--course-soft);color:var(--txt);padding:16px;display:grid;gap:8px}
+.ocean-page .ocean-notice p{color:var(--muted);font-size:14px}
+.ocean-page .panel input:not([type=range]):not([type=checkbox]):not([type=radio]),.ocean-page .panel textarea,.ocean-page .panel select{max-width:100%;border-radius:12px;border-color:var(--line);background:var(--bg);color:var(--txt)}
+.ocean-page input[type=range],.ocean-page input[type=checkbox],.ocean-page input[type=radio]{accent-color:var(--course-accent)}
+.ocean-page a:focus-visible,.ocean-page button:focus-visible,.ocean-page input:focus-visible,.ocean-page textarea:focus-visible,.ocean-page select:focus-visible{outline:3px solid var(--course-accent);outline-offset:3px}
+.ocean-page .reward-card>ul{grid-column:1/-1;margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.5}
+.ocean-page .short-copy{display:grid;gap:8px}
+.ocean-page .panel ul,.ocean-page .panel ol{overflow-wrap:anywhere}
+.ocean-page .panel .small,.ocean-page .notice .small{line-height:1.5}
+.ocean-page .grid>*{min-width:0}
+.ocean-page .row{min-width:0;flex-wrap:wrap}
+.ocean-page .row>*{min-width:0}
+.ocean-page .profile-tabs,.ocean-page .lesson-tabs{scroll-padding-inline:8px}
+.ocean-page .guided-subject-card:hover,.ocean-page .guided-unit:hover{border-color:var(--course-accent)}
+/* The studio is an ordinary app route; the original room/avatar and controls remain. */
+#marina-react-root{position:relative;inset:auto;width:100%;height:clamp(620px,76dvh,850px);z-index:auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#123b4d}
+#marina-react-root .marina-studio-loading{height:100%;padding:24px}
+#marina-react-root .ms-shell{--ink:var(--txt);--muted:var(--studio-muted,var(--navText));--mint:var(--course-soft);--accent:var(--course-accent);--paper:var(--panel);font-family:inherit}
+#marina-react-root .ms-top{padding:16px 20px;justify-content:space-between}
+#marina-react-root .ms-brand{position:static;transform:none;color:#fff}
+#marina-react-root .ms-brand b{color:white}
+#marina-react-root .ms-panel,#marina-react-root .ms-reply,#marina-react-root .ms-board,#marina-react-root .ms-auth input,#marina-react-root .ms-composer,#marina-react-root .ms-options button:not(.correct):not(.wrong){background:var(--panel);color:var(--txt);border-color:var(--line)}
+#marina-react-root .ms-panel{border-radius:18px}
+#marina-react-root .ms-soft,#marina-react-root .ms-suggestions button,#marina-react-root .ms-stat-grid>div,#marina-react-root .ms-example{color:var(--txt);background:var(--course-soft);border-color:var(--line)}
+#marina-react-root .ms-primary{background:var(--course-accent);color:#fff}
+body.dark #marina-react-root .ms-primary{color:#102a2d}
+body:not(.dark) #marina-react-root .ms-shell{--studio-muted:#536874}
+#marina-react-root .ms-dialog,#marina-react-root .ms-nav{background:#102d40f2;border:1px solid #416679;color:#efffff}
+#marina-react-root .ms-nav button{color:#d4eafa}
+#marina-react-root .ms-nav button.selected{background:#2b575d;color:#a2f8e6}
+#marina-react-root .ms-dialog-text p,#marina-react-root .ms-dialog-text small{color:#dceef6}
+#marina-react-root .ms-panel-tools .ms-icon{color:var(--txt)}
+@media(max-width:850px){.ocean-page{gap:20px}.ocean-page .head.ocean-page-head{align-items:flex-start;flex-wrap:wrap}.ocean-page .lesson-tabs,.ocean-page .profile-tabs{scrollbar-width:thin}.ocean-page .panel{padding:17px}.ocean-page .grid{min-width:0}}
+@media(max-width:570px){.ocean-page{gap:17px}.ocean-page .head.ocean-page-head{padding-bottom:12px;gap:10px}.ocean-page .head p{font-size:14px}.ocean-page .panel{padding:15px;border-radius:16px}.ocean-page .panel p{line-height:1.55}.ocean-page .btn{min-height:44px}.ocean-page .section-head h2{font-size:21px}.ocean-page .row{gap:8px}.ocean-page .catalog-hero,.ocean-page .guided-start-hero,.ocean-page .learn-hero,.ocean-page .lesson-banner{border-radius:18px}#marina-react-root{height:max(640px,calc(100dvh - 120px));border-radius:18px}#marina-react-root .ms-top{padding:12px}#marina-react-root .ms-brand{font-size:14px}#marina-react-root .ms-brand small{display:none}}
+@media(prefers-reduced-motion:reduce){.ocean-page{animation:none}.ocean-page *{scroll-behavior:auto!important}}
