@@ -2,6 +2,16 @@
   "updated": "2026-12-31",
   "items": [
     {
+      "title": "Frações — partes iguais de uma fita",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, descubra quanto mede cada parte de uma fita de 36 cm dividida em 4 partes iguais e quanto medem 3 dessas partes. Pista: divida primeiro o comprimento total por 4. Resolução: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Erro comum: dividir por 3 em vez de 4. Se errar, desenhe quatro partes iguais; se acertar, calcule 5/6 de 42 cm. Material complementar gratuito: vídeo Introdução às frações, original de Sal Khan, Khan Academy.",
+      "title_en": "Fractions — equal parts of a ribbon",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: in 2 minutes, find the length of each part of a 36 cm ribbon divided into 4 equal parts and the combined length of 3 of those parts. Hint: first divide the total length by 4. Solution: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Common mistake: dividing by 3 instead of 4. If incorrect, draw four equal parts; if correct, calculate 5/6 of 42 cm. Free supplementary material: Introduction to fractions video, originally created by Sal Khan, Khan Academy.",
+      "url": "https://pt.khanacademy.org/math/arithmetic/fraction-arithmetic/v/fraction-basics",
+      "source": "Khan Academy — Sal Khan; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Material"
+    },
+    {
       "title": "HTML semântico — formulário acessível",
       "title_en": "Semantic HTML — accessible form",
       "desc": "Nível básico a intermediário. Exercício autoral do Clever Dolphin: você está criando um formulário de inscrição em uma oficina de desenho. Em 4 minutos, escreva um campo de nome com rótulo associado e um botão de envio. Pista: o atributo for do label deve corresponder ao id do input. Resolução possível: <form><label for=\"nome\">Nome</label><input id=\"nome\" name=\"nome\"><button type=\"submit\">Enviar</button></form>. Erro comum: usar apenas placeholder como rótulo. Se errar, revise a associação entre label e input; se acertar, acrescente um campo de e-mail com rótulo próprio e teste a navegação por teclado. Leia gratuitamente o guia de acessibilidade HTML da MDN Web Docs, em português.",
@@ -73,6 +83,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Frações — partes iguais de uma fita",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, descubra quanto mede cada parte de uma fita de 36 cm dividida em 4 partes iguais e quanto medem 3 dessas partes. Pista: divida primeiro o comprimento total por 4. Resolução: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Erro comum: dividir por 3 em vez de 4. Se errar, desenhe quatro partes iguais; se acertar, calcule 5/6 de 42 cm. Material complementar gratuito: vídeo Introdução às frações, original de Sal Khan, Khan Academy.",
+      "title_en": "Fractions — equal parts of a ribbon",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: in 2 minutes, find the length of each part of a 36 cm ribbon divided into 4 equal parts and the combined length of 3 of those parts. Hint: first divide the total length by 4. Solution: 36 ÷ 4 = 9 cm; 3 × 9 = 27 cm. Common mistake: dividing by 3 instead of 4. If incorrect, draw four equal parts; if correct, calculate 5/6 of 42 cm. Free supplementary material: Introduction to fractions video, originally created by Sal Khan, Khan Academy.",
+      "url": "https://pt.khanacademy.org/math/arithmetic/fraction-arithmetic/v/fraction-basics",
+      "source": "Khan Academy — Sal Khan; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "id": "cd-fracoes-fita-partes-iguais",
+      "type": "Vídeo",
+      "s": "mat"
+    },
     {
       "title": "HTML semântico — formulário acessível",
       "title_en": "Semantic HTML — accessible form",
