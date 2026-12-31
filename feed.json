@@ -2,6 +2,16 @@
   "updated": "2026-12-30",
   "items": [
     {
+      "title": "Estações do ano — dois hemisférios",
+      "title_en": "Seasons — two hemispheres",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: imagine duas hortas, uma a 35° de latitude sul e outra a 35° norte. Em dezembro, qual tende a receber mais horas de luz por dia? Tente por 3 minutos. Pista: observe qual hemisfério está inclinado em direção ao Sol. Resolução: a horta do sul, pois nesse período o hemisfério sul recebe dias mais longos. Erro comum: atribuir as estações à distância da Terra ao Sol. Se errar, revise a inclinação do eixo terrestre; se acertar, explique o que muda em junho. Leia o material gratuito da NASA Space Place, em inglês.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: imagine two vegetable gardens, one at latitude 35° south and the other at 35° north. In December, which tends to receive more hours of daylight per day? Try for 3 minutes. Hint: consider which hemisphere is tilted toward the Sun. Solution: the southern garden, because the Southern Hemisphere experiences longer days at that time. Common mistake: attributing seasons to Earth's distance from the Sun. If incorrect, review Earth's axial tilt; if correct, explain what changes in June. Read the free NASA Space Place material in English.",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "source": "NASA Space Place (NASA/JPL-Caltech) — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "type": "Material"
+    },
+    {
       "title": "Escrita — conectores de contraste",
       "title_en": "Writing — contrast connectors",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: una as frases «A biblioteca estava aberta. Não havia lugares livres.» em uma frase que expresse contraste. Tente por 3 minutos. Pista: escolha um conector de oposição. Resolução possível: «A biblioteca estava aberta, mas não havia lugares livres.» Erro comum: usar «portanto», que indica conclusão. Se errar, revise a diferença entre oposição e conclusão; se acertar, reescreva usando «embora» e ajuste o verbo. Explore gratuitamente os materiais de leitura e escrita da RTP Ensina, em português europeu.",
@@ -43,6 +53,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Estações do ano — dois hemisférios",
+      "title_en": "Seasons — two hemispheres",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: imagine duas hortas, uma a 35° de latitude sul e outra a 35° norte. Em dezembro, qual tende a receber mais horas de luz por dia? Tente por 3 minutos. Pista: observe qual hemisfério está inclinado em direção ao Sol. Resolução: a horta do sul, pois nesse período o hemisfério sul recebe dias mais longos. Erro comum: atribuir as estações à distância da Terra ao Sol. Se errar, revise a inclinação do eixo terrestre; se acertar, explique o que muda em junho. Leia o material gratuito da NASA Space Place, em inglês.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: imagine two vegetable gardens, one at latitude 35° south and the other at 35° north. In December, which tends to receive more hours of daylight per day? Try for 3 minutes. Hint: consider which hemisphere is tilted toward the Sun. Solution: the southern garden, because the Southern Hemisphere experiences longer days at that time. Common mistake: attributing seasons to Earth's distance from the Sun. If incorrect, review Earth's axial tilt; if correct, explain what changes in June. Read the free NASA Space Place material in English.",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "source": "NASA Space Place (NASA/JPL-Caltech) — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-30",
+      "id": "cd-estacoes-dois-hemisferios",
+      "type": "Site",
+      "s": "nat"
+    },
     {
       "title": "Escrita — conectores de contraste",
       "title_en": "Writing — contrast connectors",
