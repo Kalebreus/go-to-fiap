@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
+    {
+      "title": "Geografia — densidade demográfica",
+      "title_en": "Geography — population density",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: compare duas cidades fictícias. A tem 12.000 habitantes e 30 km²; B tem 18.000 habitantes e 60 km². Qual é mais densamente povoada? Tente por 4 minutos. Pista: divida a população pela área. Resolução: A tem 400 habitantes/km² e B tem 300 habitantes/km²; A é mais densa. Erro comum: comparar somente o total de habitantes. Se errar, revise a divisão e as unidades; se acertar, calcule a densidade conjunta das duas cidades. Consulte gratuitamente o Atlas Geográfico Escolar do IBGE, em português.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: compare two fictional cities. A has 12,000 residents and 30 km²; B has 18,000 residents and 60 km². Which is more densely populated? Try for 4 minutes. Hint: divide population by area. Solution: A has 400 residents/km² and B has 300 residents/km²; A is denser. Common mistake: comparing only total population. If incorrect, review division and units; if correct, calculate the combined density of both cities. Consult IBGE’s free School Geographic Atlas in Portuguese.",
+      "url": "https://www.ibge.gov.br/geociencias/atlas/nacional/16633-.html",
+      "source": "IBGE — Atlas Geográfico Escolar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Material"
+    },
     {
       "title": "Estações do ano — dois hemisférios",
       "title_en": "Seasons — two hemispheres",
@@ -53,6 +63,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Geografia — densidade demográfica",
+      "title_en": "Geography — population density",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: compare duas cidades fictícias. A tem 12.000 habitantes e 30 km²; B tem 18.000 habitantes e 60 km². Qual é mais densamente povoada? Tente por 4 minutos. Pista: divida a população pela área. Resolução: A tem 400 habitantes/km² e B tem 300 habitantes/km²; A é mais densa. Erro comum: comparar somente o total de habitantes. Se errar, revise a divisão e as unidades; se acertar, calcule a densidade conjunta das duas cidades. Consulte gratuitamente o Atlas Geográfico Escolar do IBGE, em português.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: compare two fictional cities. A has 12,000 residents and 30 km²; B has 18,000 residents and 60 km². Which is more densely populated? Try for 4 minutes. Hint: divide population by area. Solution: A has 400 residents/km² and B has 300 residents/km²; A is denser. Common mistake: comparing only total population. If incorrect, review division and units; if correct, calculate the combined density of both cities. Consult IBGE’s free School Geographic Atlas in Portuguese.",
+      "url": "https://www.ibge.gov.br/geociencias/atlas/nacional/16633-.html",
+      "source": "IBGE — Atlas Geográfico Escolar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "id": "cd-geografia-densidade-demografica",
+      "type": "Livro",
+      "s": "hum"
+    },
     {
       "title": "Estações do ano — dois hemisférios",
       "title_en": "Seasons — two hemispheres",
