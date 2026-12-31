@@ -133,7 +133,7 @@ assert.match(run("main.innerHTML"),/Quem é você/);
 assert.match(run("main.innerHTML"),/Iniciante/);
 assert.equal(run('profileLearningSummary().strong.length'),0);
 assert.equal(run('profileLearningSummary().per.length'),7);
-assert.match(run("main.innerHTML"),/Salas de chat: nenhuma conectada/);
+assert.match(run('renderProfile("dados")'),/Salas de chat: nenhuma conectada/);
 assert.equal(run('profilePhoneValid("+55 (11) 99999-9999")'),true);
 assert.equal(run('profilePhoneValid("123")'),false);
 assert.equal(run('profileEmailValid("test@example.invalid")'),true);
@@ -174,6 +174,23 @@ assert.equal(run('privateProfile.email'),"");
 assert.equal(run('state.done["nat-1"]>0'),true);
 assert.equal(run('examTranslations["Meu perfil"]'),"My profile");
 assert.equal(run('examTranslations["Progresso por matéria"]'),"Progress by subject");
+// New mobile learning experience, private notes, actual/repeat-proof XP.
+run('state=emptyState();state.done["mat-1"]=Date.now();state.attempts=[{id:"mat-1-q0",lid:"mat-1",ok:true,at:Date.now()},{id:"mat-1-q0",lid:"mat-1",ok:true,at:Date.now()}]');
+assert.equal(run('rewardSummary().xp'),60);
+assert.equal(run('rewardSummary().events.length'),2);
+run('state.attempts=[]');
+assert.equal(run('rewardSummary().xp'),60);
+assert.match(run('renderProfile("recompensas")'),/60 XP/);
+assert.match(run('renderHome()'),/course-shelf-track/);
+run('location.hash="#aula/mat-1";render()');
+assert.match(run('main.innerHTML'),/module-timeline/);
+assert.match(run('renderContinue()'),/#aula\/mat-1/);
+run('state.lessonBookmarks=["mat-1"];state.lessonNotes={"mat-1":{note:"<script>private note</script>"}};location.hash="#aula/mat-1/anotacoes";render()');
+assert.match(run('main.innerHTML'),/&lt;script&gt;private note&lt;\/script&gt;/);
+await run('persist()');await run("vaultQueue");
+assert.equal((await decoded()).state.lessonNotes["mat-1"].note,"<script>private note</script>");
+assert.doesNotMatch(JSON.stringify(storage),/private note/);
+console.log("PASS: original course cards, modules, recent lessons, non-duplicating XP and encrypted private notes.");
 console.log("PASS: profile routing, private contact persistence, safe photo format, no plaintext contact data, separate subject strengths and progress, usage accounting, non-destructive profile deletion.");
 
 // The open catalog and guided journey are intentionally different, even with a saved subject.
