@@ -8,14 +8,61 @@ Object.assign(dict,{"Questões inéditas e progresso contínuo":"New questions a
 Object.assign(dict,{"Questões inéditas sem cronômetro.":"Unseen questions with no timer.","Questões inéditas deste objetivo esgotadas.":"No unseen questions remain for this goal.","Nenhuma aula inédita recomendada neste momento.":"No new lesson is recommended at the moment.","Questões autorais praticadas":"Original questions practised"});
 Object.assign(dict,{"Estude no seu ritmo":"Study at your own pace","Aprenda com aulas, questões inéditas e progresso real.":"Learn with lessons, new questions and real progress.","Começar agora":"Start now","Gratuito. Funciona offline após a instalação.":"Free. Works offline after installation.","Crie seu perfil gratuito":"Create your free profile","Salve seu progresso com proteção por senha.":"Save your progress with password protection.","E-mail":"Email","Senha de proteção":"Protection password","Use 12 caracteres ou mais. Guarde a senha: não há recuperação.":"Use at least 12 characters. Keep your password safe: it cannot be recovered.","Perfil local. O e-mail não é verificado nem enviado. Os dados ficam criptografados neste navegador.":"Local profile. Email is not verified or sent. Data is encrypted in this browser.","Criar perfil":"Create profile","Continuar sem cadastro":"Continue as a guest","No modo visitante, o progresso não é salvo.":"Guest progress is not saved.","Tenho um backup criptografado":"I have an encrypted backup","Seu perfil está pronto!":"Your profile is ready!","Seu progresso será salvo neste navegador.":"Your progress will be saved in this browser.","Perfil protegido":"Protected profile","Adicione seu nome (opcional)":"Add your name (optional)","Personalize quando quiser":"Customize anytime","Faça sua primeira aula":"Complete your first lesson","Pendente":"Pending","Começar primeira aula":"Start first lesson","Continuar estudando":"Keep studying","Seu avanço":"Your progress","aulas concluídas.":"lessons completed.","Todas as aulas concluídas.":"All lessons completed.","Reserve alguns minutos para uma aula inédita.":"Set aside a few minutes for a new lesson.","Registros de uso nesta sessão":"Usage events in this session","eventos do cadastro.":"signup events.","Somente neste navegador. Nenhum dado enviado.":"Only in this browser. No data sent.","Informe um e-mail válido.":"Enter a valid email.","Use uma senha de 12 a 256 caracteres.":"Use a password of 12 to 256 characters.","Já existem dados protegidos. Reabra o aplicativo.":"Protected data already exists. Reopen the app.","Armazenamento indisponível. Tente novamente.":"Storage unavailable. Try again.","Use um navegador seguro e atualizado.":"Use a secure, up-to-date browser.","Não foi possível criar o perfil. Tente novamente.":"Unable to create the profile. Try again.","Seu perfil está protegido":"Your profile is protected","Seu progresso fica criptografado neste navegador.":"Your progress is encrypted in this browser.","Reabra o aplicativo para acessar seus dados.":"Reopen the app to access your data.","Sessão temporária indisponível. Digite a senha após recarregar.":"Temporary session unavailable. Enter your password after reloading.","Progresso criptografado. Sessão temporária indisponível; a senha será pedida após recarregar.":"Encrypted progress. Temporary session unavailable; your password is required after reloading."});
 Object.assign(dict,{"Ver eventos desta sessão":"View events for this session"});
+Object.assign(dict,window.CD_EN_UI||{});
 let saved;try{saved=localStorage.getItem(key)}catch{}
 const requested=new URL(location.href).searchParams.get("lang");
 const lang=requested==="en"?"en":requested==="pt-BR"||requested==="pt"?"pt-BR":saved==="en"?"en":"pt-BR";
 try{localStorage.setItem(key,lang)}catch{}
 document.documentElement.lang=lang;
 const en=lang==="en";
+if(en){const manifest=document.querySelector('link[rel="manifest"]');if(manifest)manifest.setAttribute("href","./assets/manifest.en.webmanifest");const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content","Clever Dolphin: independent learning with guided lessons, original exercises and a living library.");}
 const exact=s=>Object.prototype.hasOwnProperty.call(dict,s)?dict[s]:undefined;
 const patterns=[
+
+// Templates must be translated as complete messages, not isolated words.
+[/^(\d+\.\s+)(.+)$/,(m,n,body)=>n+tr(body)],
+[/^([★☆↗›‹←→🔊🎙]\s+)(.+)$/u,(m,p,body)=>p+tr(body)],
+[/^(.+?)\s+([·•↗→])$/,(m,body,p)=>tr(body)+" "+p],
+[/^Trilha de (.+)$/,(m,s)=>tr(s)+" learning path"],
+[/^Estudo de (.+) concluído\.$/,(m,s)=>"Study of "+tr(s)+" complete."],
+[/^(\d+) de (\d+) acertos$/,(m,a,b)=>a+" of "+b+" correct"],
+[/^Gabarito comentado \((\d+) questões?\)$/,(m,n)=>"Explained answer key ("+n+(n==="1"?" question)":" questions)")],
+[/^(\d+) questão\(ões\) ficaram em branco\.$/,(m,n)=>n+(n==="1"?" question was left unanswered.":" questions were left unanswered.")],
+[/^(\d+) pontos percentuais de acerto nos últimos 10 exercícios\.$/,"$1 percentage points in accuracy over the last 10 exercises."],
+[/^(\d+) pontos percentuais nos últimos 10 exercícios\. Revise os temas difíceis\.$/,"$1 percentage points over the last 10 exercises. Review difficult topics."],
+[/^(.+) — material complementar; exercício autoral Clever Dolphin$/,"$1 — supplementary resource; original Clever Dolphin exercise"],
+[/^(.+); exercício autoral Clever Dolphin$/,"$1; original Clever Dolphin exercise"],
+[/^Separe o segundo número: (.+)$/,"Split the second number: $1"],
+[/^(.+)\. Agora faltam (\d+) unidades\.$/,"$1. Now $2 units remain."],
+[/^([0-9+−×÷=., /-]+)\. Confira: (.+)$/,"$1. Check: $2"],
+[/^(\d+) linhas com (\d+) unidades em cada uma\. Conte os quadradinhos: (.+)$/,"$1 rows with $2 units in each. Count the squares: $3"],
+[/^(\d+) por (\d+) quadrados$/,"$1 by $2 squares"],
+[/^(\d+) linhas e (\d+) colunas$/,"$1 rows and $2 columns"],
+[/^Do quadrado anterior para este, acrescente (\d+) unidades \(uma nova linha e coluna sem contar o canto duas vezes\)\.$/,"Add $1 units to go from the previous square to this one (a new row and column without counting the corner twice)."],
+[/^O inteiro foi dividido em (\d+) partes iguais; (\d+) foram selecionadas\.$/,"The whole is divided into $1 equal parts; $2 are selected."],
+[/^(\d+) de (\d+) partes preenchidas$/,"$1 of $2 shaded parts"],
+[/^Cada parte tem tamanho (.+?)\. Somar (\d+) partes iguais gera (.+?)\. O denominador indica o número total de partes\.$/,"Each part has size $1. Adding $2 equal parts gives $3. The denominator indicates the total number of parts."],
+[/^(.+) \(valor arredondado quando necessário\)$/,"$1 (rounded when necessary)"],
+[/^(\d+) quadrados preenchidos entre 100$/,"$1 shaded squares out of 100"],
+[/^Por cento significa de cada 100\. Calcule (.+?)\. Num desconto, subtraia esse valor do preço original\.$/,"Percent means out of 100. Calculate $1. For a discount, subtract that amount from the original price."],
+[/^Retire (\d+) dos dois lados da igualdade\.$/,"Subtract $1 from both sides of the equation."],
+[/^Agora (.+?)\. Divida os dois lados por (\d+)\.$/,"Now $1. Divide both sides by $2."],
+[/^(x = [0-9.,-]+)\. Verifique: (.+)$/,"$1. Verify: $2"],
+[/^Etapa (\d+) de (\d+)$/,"Step $1 of $2"],
+[/^(\d+(?:[.,]\d+)?) por cento$/,"$1 percent"],
+[/^(\d+(?:[.,]\d+)?) de (\d+(?:[.,]\d+)?)$/,"$1 of $2"],
+[/^Carregando voz neural local… (\d+)%$/,"Loading local neural voice… $1%"],
+[/^(.+) arquivos\. Mantenha o aplicativo aberto\.$/,"$1 files. Keep the app open."],
+[/^(.+) arquivos disponíveis\. A preparação será retomada quando houver conexão\.$/,"$1 files available. Preparation will resume when connected."],
+[/^Falha ao baixar (.+)$/,"Download failed: $1"],
+[/^(.+)% equivale a (.+?)\. Multiplique pelo valor: (.+)$/,"$1% is equal to $2. Multiply by the value: $3"],
+[/^Vamos encontrar um denominador comum\. O menor múltiplo comum de (\d+) e (\d+) é (\d+)\. Reescreva as frações: (.+?) e (.+?)\. Agora (some|subtraia) os numeradores: (.+?)\. O resultado é (.+?)(?:, que simplifica para (.+?))?\.$/,(m,b,d,den,l,r,op,calc,result,simple)=>"Let's find a common denominator. The least common multiple of "+b+" and "+d+" is "+den+". Rewrite the fractions: "+l+" and "+r+". Now "+(op==="some"?"add":"subtract")+" the numerators: "+calc+". The result is "+result+(simple?", which simplifies to "+simple:"")+"."],
+[/^O primeiro número já está em uma dezena ou a soma é direta\. Some (.+?); você pode separar o segundo número em dezenas e unidades\.$/,"The first number is already a multiple of ten, or the addition is straightforward. Add $1; you can split the second number into tens and ones."],
+[/^Some os valores com atenção aos sinais e às casas decimais: (.+)$/,"Add the values, paying attention to signs and decimal places: $1"],
+[/^Retire (.+?) de (.+?)\. A diferença é (.+?); confira pelo caminho inverso: (.+)$/,"Subtract $1 from $2. The difference is $3; check using the inverse operation: $4"],
+[/^Multiplique (.+?) por (.+?) = (.+?)\. Para inteiros não negativos, pense em (.+?) grupos de (.+?); com sinais, aplique a regra da multiplicação\.$/,"Multiply $1 by $2 = $3. For nonnegative integers, think of $4 groups of $5; for signed numbers, apply the multiplication sign rule."],
+[/^Dividir pergunta quantas vezes o divisor cabe no dividendo, ou como repartir uma quantidade\. (.+?)(?: \(aproximadamente\))?\.$/,(m,calc)=>"Division asks how many times the divisor fits into the dividend, or how to share a quantity. "+calc+(m.includes("(aproximadamente)")?" (approximately)":"")+"."],
+
 [/^(\d+) questões inéditas disponíveis\.$/,"$1 unseen questions available."],
 [/^(\d+)\/(\d+) questões autorais praticadas · (\d+) inéditas\.$/,"$1/$2 original questions practised · $3 unseen."],
 [/^Restam (\d+) questões inéditas neste conjunto\.$/,"$1 unseen questions remain in this set."],
@@ -118,11 +165,11 @@ if(selector){
  selector.addEventListener("change",()=>{const next=selector.value;try{localStorage.setItem(key,next)}catch{};const u=new URL(location.href);u.searchParams.set("lang",next);location.assign(u.href)});
 }
 function matchText(s){return String(s||"")+" "+tr(s)}
-function registerFeed(feed){if(!en)return;for(const r of [...(feed?.items||[]),...(feed?.resources||[])])for(const k of ["title","desc"]){if(typeof r[k]==="string"&&typeof r[k+"_en"]==="string"&&r[k+"_en"].trim())dict[r[k].trim()]=r[k+"_en"].trim()}}
+function registerFeed(feed){if(!en)return;for(const r of [...(feed?.items||[]),...(feed?.resources||[])])for(const k of ["title","desc","source","type"]){if(typeof r[k]==="string"&&typeof r[k+"_en"]==="string"&&r[k+"_en"].trim())dict[r[k].trim()]=r[k+"_en"].trim()}}
 window.CDLanguage={lang,en,tr,original,matchText,registerFeed};
 if(!en)return;
 const attrs=["placeholder","title","aria-label","alt"];
-const skip="script,style,noscript,textarea,input,[contenteditable],.tutor-user,.marina-user,.ms-chat-user,[data-no-translate]";
+const skip="script,style,noscript,textarea,input,[contenteditable],.tutor-user p,.marina-user p,.ms-user-chat p,.ms-chat-user p,[data-no-translate]";
 function nodeText(n){if(n.nodeType!==3||!n.parentElement||n.parentElement.closest(skip))return;const val=tr(n.nodeValue);if(val!==n.nodeValue)n.nodeValue=val}
 function nodeAttrs(el){if(el.nodeType!==1||el.closest("script,style,[data-no-translate]"))return;for(const a of attrs){if(!el.hasAttribute(a))continue;const prev=el.getAttribute(a),val=tr(prev);if(val!==prev)el.setAttribute(a,val)}}
 function walk(node){if(node.nodeType===3){nodeText(node);return}if(node.nodeType!==1&&node.nodeType!==9&&node.nodeType!==11)return;if(node.nodeType===1&&node.matches("script,style,noscript,[data-no-translate]"))return;nodeAttrs(node);const w=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeType===3)nodeText(n);else nodeAttrs(n)}}

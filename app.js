@@ -12,7 +12,7 @@ const emptyState=()=>({done:{},attempts:[],errors:{},favorites:[],drafts:{},chec
 let state=emptyState();
 let practiceCustomOpen=false;
 let feed=independentFeed(initialFeed), feedOnline=false, syncStatus="Neste navegador", saveTimer, quiz=null, practiceFilter="todos", practiceLevel=0, libFilter="todos", libType="Todos", libQuery="", libFav=false, trailFilter="todos", trailLevel=0, trailQuery="", trailLimit=12, writingIndex=0, pomodoro={left:1500,running:false,end:0,mode:"Foco"};
-const setToast=(msg)=>{const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2800)};
+const setToast=(msg)=>{const t=$("#toast");t.textContent=window.CDLanguage?.tr(msg)??msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2800)};
 /* Local progress: synchronous primary copy + IndexedDB recovery copy. */
 let lastSessionJSON="",dbPromise=null,appStarted=false,progressAvailable=false;
 const DB_NAME="clever-dolphin-progress";
@@ -54,7 +54,7 @@ function restoreSession(){
 }
 async function startApp(){await vaultBoot()}
 function finishAppStart(){
- migrateStudyLabels();restoreSession();seedQuestionHistory();migrateNovelSessions();if(quiz&&!quiz.result&&quiz.mode!=="exam")registerQuizCompletion();appStarted=true;funnelOnBoot();profileStartUsage();setTheme();render();tickStudyTimers();saveProgress(true);boot();
+ window.CDLanguage?.registerFeed(feed);migrateStudyLabels();restoreSession();seedQuestionHistory();migrateNovelSessions();if(quiz&&!quiz.result&&quiz.mode!=="exam")registerQuizCompletion();appStarted=true;funnelOnBoot();profileStartUsage();setTheme();render();tickStudyTimers();saveProgress(true);boot();
 }
 /* Confirm internet using a real fresh feed response, not only the network icon. */
 let feedTimer=null,feedRequest=null,feedGeneration=0,failures=0,lastFeedCheck=0,connectionState="checking";
@@ -453,6 +453,7 @@ function renderExam(){
  return head("Simulados","Escolha a quantidade e o tempo.")+resumeQuizCard("exam")+studyGoalExamCards()+section("Resultados anteriores")+'<div class="panel">'+(exams.length?historyHtml(exams.slice(0,8)):'<p class="muted">Ainda não há resultados.</p>')+'</div>';
 }
 function clock(sec){return String(Math.floor(Math.max(0,sec)/60)).padStart(2,"0")+":"+String(Math.max(0,sec)%60).padStart(2,"0")}
+function grammarLanguageNote(id){return window.CDLanguage?.en&&["por-6","por-7"].includes(id)?'<p class="small muted" lang="en">Portuguese grammar examples are kept in Portuguese so the exercise tests the original wording.</p>':""}
 function quizRouteMatches(){return !!quiz&&(quiz.mode==="exam"?location.hash==="#simulados/ativo":location.hash==="#pratica/ativa")}
 function renderQuiz(){
  if(!quiz)return empty("Nenhum treino em andamento","Inicie uma atividade para praticar.",link("Escolher atividade","#pratica","primary"));
@@ -465,7 +466,7 @@ function renderQuiz(){
  const lessonId=quiz.returnTo?.startsWith("aula/")?quiz.returnTo.slice(5):null;
  return `<div class="head ocean-page-head activity-head"><div><h1>${immediate?"Resolva a questão":"Sua avaliação"}</h1><p>${safe(quiz.title)} · Questão ${quiz.index+1} de ${total}</p></div>${immediate?btn("Pausar treino","pausePractice","outline"):`<div class="panel"><small class="muted">Tempo restante</small><div class="timer" data-exam>${clock(Math.ceil((quiz.end-Date.now())/1000))}</div></div>`}</div>
  <div class="activity-progress"><div class="row between"><b class="small">${count} de ${total} respondidas</b><span class="small muted">${p}%</span></div>${progress(p)}</div>
- <div class="${immediate?"activity-layout":"grid lesson-layout"}"><div class="panel qbox"><div class="row">${pill(SUB[q.s].name)}${pill(levels[q.n],levelClass[q.n])}</div><h2>${safe(q.q)}</h2><div class="options">${q.a.map((x,i)=>`<button type="button" class="option ${answered&&immediate?(i===q.c?"correct":i===v?"wrong":""):i===v?"selected":""}" data-action="answer:${i}" aria-pressed="${i===v}" ${answered&&immediate?"disabled":""}><span class="letter">${String.fromCharCode(65+i)}</span><span>${safe(x)}</span></button>`).join("")}</div>
+ <div class="${immediate?"activity-layout":"grid lesson-layout"}"><div class="panel qbox"><div class="row">${pill(SUB[q.s].name)}${pill(levels[q.n],levelClass[q.n])}</div><h2>${safe(q.q)}</h2>${grammarLanguageNote(q.lid)}<div class="options">${q.a.map((x,i)=>`<button type="button" class="option ${answered&&immediate?(i===q.c?"correct":i===v?"wrong":""):i===v?"selected":""}" data-action="answer:${i}" aria-pressed="${i===v}" ${answered&&immediate?"disabled":""}><span class="letter">${String.fromCharCode(65+i)}</span><span>${safe(x)}</span></button>`).join("")}</div>
  ${immediate?(answered?`${compactFeedback(q,v)}${savedLabel(last&&lessonId?"Aula concluída":last?"Atividade concluída":"Resposta registrada")}${quiz.mode==="adaptive"&&quiz.adaptNotice?`<p class="small muted">${safe(quiz.adaptNotice)}</p>`:""}<div class="activity-next">${last&&lessonId?`${btn("Próxima atividade →","advanceLesson","primary")}${btn("Ver resultado","nextQ","outline")}`:btn(last?"Ver resultado da atividade":"Próxima atividade →","nextQ","primary")}</div>`:"<p class='small muted'>Escolha uma alternativa para receber a correção.</p>"):`<div class="row between" style="margin-top:18px">${quiz.index>0?btn("Anterior","prevQ","outline"):"<span></span>"}${btn(last?"Entregar simulado":"Próxima questão →","nextQ","primary")}</div>`}</div>
  ${!immediate?`<aside class="panel lesson-side"><h3>Questões</h3><div class="question-nav">${quiz.questions.map((_,i)=>`<button class="${quiz.index===i?"current":""} ${quiz.answers[i]!==undefined?"answered":""}" data-action="jumpQ:${i}">${i+1}</button>`).join("")}</div><p class="muted small">O gabarito aparece após a entrega.</p>${btn("Entregar simulado","finishQuiz","secondary")}</aside>`:""}</div>`;
 }
@@ -516,14 +517,14 @@ case"lessonQuiz":{let l=lessons.find(x=>x.id===p);if(!l)return;if(quiz&&!quiz.re
 case"complete":if(state.done[p])delete state.done[p];else state.done[p]=Date.now();persist();setToast(state.done[p]?"Aula concluída. Muito bem!":"Aula reaberta.");render();break;
 case"exam":startExam(Number(p),Number(p2));break;
 case"answer":if(!quiz||quiz.result||!quizRouteMatches())return;let idx=quiz.index,i=Number(p);if(quiz.mode!=="exam"&&quiz.answers[idx]!==undefined)return;quiz.answers[idx]=i;if(quiz.mode!=="exam"){const correct=record(quiz.questions[idx],i,quiz.mode,false);if(quiz.mode==="adaptive")learnAdaptNext(quiz.questions[idx],correct,idx);registerQuizCompletion()}persist();render();if(quiz.mode!=="exam"){const fb=$(".activity-feedback");if(fb){fb.setAttribute("tabindex","-1");fb.focus({preventScroll:true});fb.scrollIntoView({block:"nearest",behavior:"instant"})}}break;
-case"nextQ":if(!quiz||quiz.result||!quizRouteMatches()||(quiz.mode!=="exam"&&quiz.answers[quiz.index]===undefined))return;if(quiz.index===quiz.questions.length-1){if(quiz.mode==="exam"&&!confirm("Entregar o simulado e revelar o gabarito?"))return;finishQuiz()}else{quiz.index++;persist();render();focusQuestion()}break;
+case"nextQ":if(!quiz||quiz.result||!quizRouteMatches()||(quiz.mode!=="exam"&&quiz.answers[quiz.index]===undefined))return;if(quiz.index===quiz.questions.length-1){if(quiz.mode==="exam"&&!confirm(window.CDLanguage?.tr("Entregar o simulado e revelar o gabarito?")??"Entregar o simulado e revelar o gabarito?"))return;finishQuiz()}else{quiz.index++;persist();render();focusQuestion()}break;
  case"nextPractice":if(!quizRouteMatches()||!quiz.result||quiz.mode==="exam")return;learnStart(quizSubject()||"todos");break;
  case"advanceLesson":{if(!quizRouteMatches()||!quiz||!quiz.returnTo?.startsWith("aula/")||!quiz.questions.every((_,i)=>quiz.answers[i]!==undefined))return;registerQuizCompletion();quiz.result=true;const next=nextActivityLesson(quiz.returnTo.slice(5));persist();go(next?"aula/"+next.id:subjectRoute("trilhas",quizSubject()));break;}
  case"pausePractice":if(!quizRouteMatches()||quiz.mode==="exam")return;saveSession();go(subjectRoute("pratica",quizSubject()));break;
 case"prevQ":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;quiz.index=Math.max(0,quiz.index-1);render();break;
 case"jumpQ":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;quiz.index=Number(p);render();break;
-case"finishQuiz":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;if(confirm("Entregar o simulado? Esta ação revela o gabarito."))finishQuiz();break;
-case"endPractice":if(confirm("Encerrar treino? As respostas já foram salvas.")){quiz=null;go("pratica");saveSession()}break;
+case"finishQuiz":if(!quizRouteMatches()||quiz.mode!=="exam"||quiz.result)return;if(confirm(window.CDLanguage?.tr("Entregar o simulado? Esta ação revela o gabarito.")??"Entregar o simulado? Esta ação revela o gabarito."))finishQuiz();break;
+case"endPractice":if(confirm(window.CDLanguage?.tr("Encerrar treino? As respostas já foram salvas.")??"Encerrar treino? As respostas já foram salvas.")){quiz=null;go("pratica");saveSession()}break;
 case"retryQuizErrors":{if(!quizRouteMatches()||!quiz.result)return;const wrong=quiz.questions.filter((q,i)=>quiz.answers[i]!==q.c);if(wrong.length)startQuiz(shuffle(wrong),"practice","Nova tentativa",subjectRoute("pratica",quizSubject()),30,{review:true});break;}
 case"reviewAll":startQuiz(shuffle(reviewErrors()),"practice","Revisão de erros",subjectRoute("revisao",routeSubject()),30,{review:true});break;
 case"reviewOne":{let q=reviewErrors()[Number(p)];if(q)startQuiz([q],"practice","Revisão de erro",subjectRoute("revisao",routeSubject()),30,{review:true});break}

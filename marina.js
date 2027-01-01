@@ -7,7 +7,7 @@ const marinaPresets=[
  ["Porcentagem","Quanto é 25% de 200?"],
  ["Outra explicação","Explique de novo"]
 ];
-const marinaNum=n=>Number(n.toFixed(8)).toLocaleString("pt-BR",{maximumFractionDigits:8});
+const marinaNum=n=>Number(n.toFixed(8)).toLocaleString(window.CDLanguage?.lang||"pt-BR",{maximumFractionDigits:8});
 function marinaFormat(n){return marinaNum(Number(n))}
 function marinaProfile(){
  const attempts=state.attempts.filter(a=>a.mode==="marina");
@@ -108,11 +108,14 @@ function marinaSpeak(a){
  if(marinaSpeaking){marinaStopVoice();marinaStatus="";marinaUpdateVoice();return}
  if(!a||!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){marinaStatus="A síntese de voz não está disponível neste navegador.";marinaUpdateVoice();return}
  marinaStopMic();marinaStopVoice();
- const u=new SpeechSynthesisUtterance(marinaReadText(a));
+ const english=!!window.CDLanguage?.en,tr=value=>window.CDLanguage?.tr(value)??value;
  const voices=window.speechSynthesis.getVoices();
- const voice=voices.find(v=>v.lang.toLowerCase()==="pt-br")||voices.find(v=>v.lang.toLowerCase().startsWith("pt"));
+ const voice=english?voices.find(v=>v.lang.toLowerCase().startsWith("en")&&v.localService):voices.find(v=>v.lang.toLowerCase()==="pt-br")||voices.find(v=>v.lang.toLowerCase().startsWith("pt"));
+ if(english&&!voice){marinaStatus="English device voice unavailable. Enable an English text-to-speech voice in your device settings.";marinaUpdateVoice();return}
+ const speech=english?[a.title,a.body,a.example&&"Example. "+tr(a.example),a.tip&&"Watch out. "+tr(a.tip),a.transfer&&"Now apply it. "+tr(a.transfer)].filter(Boolean).map(tr).join(" "):marinaReadText(a);
+ const u=new SpeechSynthesisUtterance(speech);
  if(voice)u.voice=voice;
- u.lang="pt-BR";u.rate=.93;u.pitch=1.08;
+ u.lang=english?(voice?.lang||"en-US"):"pt-BR";u.rate=.93;u.pitch=1.08;
  marinaSpeech=u;marinaSpeaking=true;marinaStatus="";
  u.onstart=()=>{if(marinaSpeech===u){marinaSpeaking=true;marinaUpdateVoice()}};
  u.onend=()=>{if(marinaSpeech===u){marinaSpeech=null;marinaSpeaking=false;marinaUpdateVoice()}};
