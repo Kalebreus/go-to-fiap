@@ -4,7 +4,7 @@ const elements=new Map(),storage={};
 const el=()=>({textContent:"",innerHTML:"",classList:{toggle(){},remove(){},add(){}},style:{},dataset:{},setAttribute(){},focus(){},scrollIntoView(){}});
 const doc={querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},querySelectorAll(){return []},getElementById(id){return this.querySelector("#"+id)},addEventListener(){},body:el()};
 const ctx=vm.createContext({console,navigator:{onLine:false},document:doc,window:{addEventListener(){},isSecureContext:true},crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,atob,btoa,location:{hash:"#inicio"},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},setTimeout(){},clearTimeout(){},setInterval(){},Date,Intl,URL,Blob,fetch:()=>Promise.reject(Error("local test")),confirm:()=>true});
-for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","app.js"]){
+for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","funnel.js","app.js"]){
  let code=fs.readFileSync(path.join(root,file),"utf8");
  if(file==="app.js")code=code.replace(/\nstartApp\(\);\s*$/,"");
  vm.runInContext(code,ctx,{filename:file});
@@ -269,7 +269,7 @@ for(const r of oceanRoutes){
  assert.match(html,/class="page [^"]+ ocean-page"/,r);
  assert.doesNotMatch(html.replace(/<[^>]*>/g," "),/veja acima|como visto em|conforme a seção|continue lendo|saiba mais em/i,r);
 }
-assert.equal(run('Object.keys(names).length'),20);
+assert.equal(run('Object.keys(names).length'),21);
 assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/studio-dist\/studio\.css[^"]*"[^>]*><link rel="stylesheet" href="\.\/ocean-system\.css/);
 console.log("PASS: Ocean shell and narrative-remission audit across "+oceanRoutes.length+" route variants.");
 console.log("PASS: practice/exam mode isolation, all primary routes and all 92 lessons render.");

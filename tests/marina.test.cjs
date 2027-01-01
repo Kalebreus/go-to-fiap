@@ -4,7 +4,7 @@ const elements=new Map(),storage={};
 const el=()=>({textContent:"",innerHTML:"",classList:{toggle(){},remove(){},add(){}},style:{},dataset:{},setAttribute(){},focus(){},scrollIntoView(){}});
 const doc={querySelector(s){if(!elements.has(s))elements.set(s,el());return elements.get(s)},querySelectorAll(){return []},getElementById(id){return this.querySelector("#"+id)},addEventListener(){},body:el()};
 const ctx=vm.createContext({console,navigator:{onLine:false},document:doc,window:{addEventListener(){},isSecureContext:true},crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,atob,btoa,location:{hash:"#inicio"},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},setTimeout(){},clearTimeout(){},setInterval(){},Date,Intl,URL,Blob,fetch:()=>Promise.reject(Error("local test")),confirm:()=>true});
-for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","app.js"]){
+for(const file of ["content.js","math-journey.js","exam-content.js","progress-content.js","study-goals.js","mentor.js","extras.js","learn.js","marina.js","profile.js","security.js","funnel.js","app.js"]){
  let code=fs.readFileSync(path.join(root,file),"utf8");
  if(file==="app.js")code=code.replace(/\nstartApp\(\);\s*$/,"");
  vm.runInContext(code,ctx,{filename:file});

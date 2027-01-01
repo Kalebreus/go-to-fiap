@@ -1,0 +1,23 @@
+/* A focused onboarding screen, using the existing Ocean design tokens. */
+.ocean-page .funnel-card{width:min(100%,470px);margin:12px auto;padding:clamp(20px,5vw,38px);display:grid;gap:14px;align-content:start}
+.funnel-card h1{font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.funnel-card p{margin:0;line-height:1.45;color:var(--muted)}
+.funnel-intro,.funnel-welcome{text-align:center}
+.funnel-card img{margin:0 auto;object-fit:contain}
+.funnel-card form{display:grid;gap:7px}
+.funnel-card label{font-weight:700;color:var(--txt);margin-top:5px}
+.funnel-card input{width:100%;min-width:0;min-height:48px;padding:12px 14px;font:inherit;border:1px solid var(--line)}
+.funnel-card input[aria-invalid="true"]{border-color:#e16c6c}
+.funnel-card .btn{width:100%;justify-content:center}
+.funnel-error{color:#e16c6c;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.funnel-error:empty{display:none}
+.funnel-card .funnel-privacy{border-top:1px solid var(--line);padding-top:12px;margin-top:5px}
+.funnel-secondary{border:0;background:transparent;color:var(--course-accent);font:inherit;font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+.funnel-checklist{list-style:none;display:grid;gap:10px;text-align:left;padding:0;margin:4px 0}
+.funnel-checklist li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.funnel-checklist li>span{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;color:var(--course-accent);font-size:22px;font-weight:800}
+.funnel-checklist li div{display:grid;gap:2px;min-width:0}
+.funnel-checklist small{color:var(--muted)}
+.funnel-retention{display:grid;gap:7px}
+.funnel-retention p{margin:0}
+@media(max-width:480px){.ocean-page .funnel-card{margin:0 auto;padding:20px 16px}.funnel-card input{font-size:16px}}
