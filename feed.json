@@ -2,6 +2,16 @@
   "updated": "2027-01-01",
   "items": [
     {
+      "title": "Química — conservação da massa",
+      "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a conservação da massa em sistemas fechados. Tente por 5 minutos: em um recipiente fechado, 84 g de reagentes produzem 51 g de sólido, 12 g de líquido e um gás. Qual é a massa do gás, supondo reação completa e nenhum outro produto? Pista: some as massas conhecidas e subtraia do total. Resolução: 84 − (51 + 12) = 21 g. Erro comum: ignorar a massa do gás. Se errar, revise a conservação da massa; se acertar, explique por que a massa medida pode diminuir em um recipiente aberto. Material complementar gratuito: biblioteca de Ciências da Khan Academy, seção de reações químicas.",
+      "title_en": "Chemistry — conservation of mass",
+      "desc_en": "Advanced level. Original Clever Dolphin exercise: practice conservation of mass in closed systems. Try for 5 minutes: in a closed container, 84 g of reactants produce 51 g of solid, 12 g of liquid and a gas. What is the mass of the gas, assuming a complete reaction and no other products? Hint: add the known masses and subtract from the total. Solution: 84 − (51 + 12) = 21 g. Common mistake: ignoring the mass of the gas. If incorrect, review conservation of mass; if correct, explain why measured mass may decrease in an open container. Free supplementary material: Khan Academy Science library, chemical reactions section.",
+      "url": "https://pt.khanacademy.org/science",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
+    {
       "title": "Estatística — produção de mudas",
       "title_en": "Statistics — seedling production",
       "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a comparação de dados. Tente por 3 minutos: uma horta produziu 18 mudas na segunda-feira, 26 na terça-feira e 21 na quarta-feira. Desenhe três barras e calcule quanto a maior produção supera a menor. Pista: subtraia o menor valor do maior. Resolução: 26 − 18 = 8 mudas. Erro comum: somar os extremos. Se errar, revise a leitura da escala; se acertar, calcule a produção total. Material complementar gratuito: Interpretação de informações, da Khan Academy.",
@@ -133,6 +143,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Química — conservação da massa",
+      "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a conservação da massa em sistemas fechados. Tente por 5 minutos: em um recipiente fechado, 84 g de reagentes produzem 51 g de sólido, 12 g de líquido e um gás. Qual é a massa do gás, supondo reação completa e nenhum outro produto? Pista: some as massas conhecidas e subtraia do total. Resolução: 84 − (51 + 12) = 21 g. Erro comum: ignorar a massa do gás. Se errar, revise a conservação da massa; se acertar, explique por que a massa medida pode diminuir em um recipiente aberto. Material complementar gratuito: biblioteca de Ciências da Khan Academy, seção de reações químicas.",
+      "title_en": "Chemistry — conservation of mass",
+      "desc_en": "Advanced level. Original Clever Dolphin exercise: practice conservation of mass in closed systems. Try for 5 minutes: in a closed container, 84 g of reactants produce 51 g of solid, 12 g of liquid and a gas. What is the mass of the gas, assuming a complete reaction and no other products? Hint: add the known masses and subtract from the total. Solution: 84 − (51 + 12) = 21 g. Common mistake: ignoring the mass of the gas. If incorrect, review conservation of mass; if correct, explain why measured mass may decrease in an open container. Free supplementary material: Khan Academy Science library, chemical reactions section.",
+      "url": "https://pt.khanacademy.org/science",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Site",
+      "id": "cd-quimica-conservacao-massa",
+      "s": "nat"
+    },
     {
       "title": "Estatística — produção de mudas",
       "title_en": "Statistics — seedling production",
