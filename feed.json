@@ -2,6 +2,16 @@
   "updated": "2027-01-01",
   "items": [
     {
+      "title": "Tecnologia — separando estrutura, estilo e comportamento",
+      "title_en": "Technology — separating structure, style and behavior",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a distinção entre HTML, CSS e JavaScript. Tente por 3 minutos: em uma página de uma feira de livros, você precisa criar um título, mudar sua cor e fazer um contador aumentar ao clicar em um botão. Qual tecnologia é mais adequada para cada tarefa? Pista: separe conteúdo, aparência e interação. Resolução: HTML para o título, CSS para a cor e JavaScript para atualizar o contador. Erro comum: confundir CSS com a lógica de atualização de dados. Se errar, revise a função de cada tecnologia; se acertar, planeje um contador que também possa diminuir. Material complementar gratuito em português: Aprendendo desenvolvimento web, da comunidade MDN Web Docs.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: practice distinguishing HTML, CSS and JavaScript. Try for 3 minutes: on a book fair webpage, you need to create a heading, change its color and make a counter increase when a button is clicked. Which technology is most appropriate for each task? Hint: separate content, appearance and interaction. Solution: HTML for the heading, CSS for the color and JavaScript to update the counter. Common mistake: confusing CSS with data update logic. If incorrect, review the role of each technology; if correct, plan a counter that can also decrease. Free supplementary material in Portuguese: Learn web development, by the MDN Web Docs community.",
+      "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "source": "MDN Web Docs — comunidade MDN; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
+    {
       "title": "Química — conservação da massa",
       "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a conservação da massa em sistemas fechados. Tente por 5 minutos: em um recipiente fechado, 84 g de reagentes produzem 51 g de sólido, 12 g de líquido e um gás. Qual é a massa do gás, supondo reação completa e nenhum outro produto? Pista: some as massas conhecidas e subtraia do total. Resolução: 84 − (51 + 12) = 21 g. Erro comum: ignorar a massa do gás. Se errar, revise a conservação da massa; se acertar, explique por que a massa medida pode diminuir em um recipiente aberto. Material complementar gratuito: biblioteca de Ciências da Khan Academy, seção de reações químicas.",
       "title_en": "Chemistry — conservation of mass",
@@ -143,6 +153,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Tecnologia — separando estrutura, estilo e comportamento",
+      "title_en": "Technology — separating structure, style and behavior",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a distinção entre HTML, CSS e JavaScript. Tente por 3 minutos: em uma página de uma feira de livros, você precisa criar um título, mudar sua cor e fazer um contador aumentar ao clicar em um botão. Qual tecnologia é mais adequada para cada tarefa? Pista: separe conteúdo, aparência e interação. Resolução: HTML para o título, CSS para a cor e JavaScript para atualizar o contador. Erro comum: confundir CSS com a lógica de atualização de dados. Se errar, revise a função de cada tecnologia; se acertar, planeje um contador que também possa diminuir. Material complementar gratuito em português: Aprendendo desenvolvimento web, da comunidade MDN Web Docs.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: practice distinguishing HTML, CSS and JavaScript. Try for 3 minutes: on a book fair webpage, you need to create a heading, change its color and make a counter increase when a button is clicked. Which technology is most appropriate for each task? Hint: separate content, appearance and interaction. Solution: HTML for the heading, CSS for the color and JavaScript to update the counter. Common mistake: confusing CSS with data update logic. If incorrect, review the role of each technology; if correct, plan a counter that can also decrease. Free supplementary material in Portuguese: Learn web development, by the MDN Web Docs community.",
+      "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "source": "MDN Web Docs — comunidade MDN; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "id": "cd-tec-estrutura-estilo-comportamento",
+      "type": "Site",
+      "s": "tec"
+    },
     {
       "title": "Química — conservação da massa",
       "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a conservação da massa em sistemas fechados. Tente por 5 minutos: em um recipiente fechado, 84 g de reagentes produzem 51 g de sólido, 12 g de líquido e um gás. Qual é a massa do gás, supondo reação completa e nenhum outro produto? Pista: some as massas conhecidas e subtraia do total. Resolução: 84 − (51 + 12) = 21 g. Erro comum: ignorar a massa do gás. Se errar, revise a conservação da massa; se acertar, explique por que a massa medida pode diminuir em um recipiente aberto. Material complementar gratuito: biblioteca de Ciências da Khan Academy, seção de reações químicas.",
