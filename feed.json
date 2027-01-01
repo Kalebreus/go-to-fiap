@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "items": [
+    {
+      "title": "Português — concordância verbal com sujeito composto",
+      "title_en": "Portuguese — verb agreement with a compound subject",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a concordância entre sujeito e verbo. Em 3 minutos, corrija «O mapa e a bússola estava na mochila». Pista: identifique os dois núcleos do sujeito antes do verbo. Resolução: «O mapa e a bússola estavam na mochila», pois o sujeito composto exige aqui o plural. Erro comum: concordar apenas com o substantivo mais próximo. Se errar, revise sujeito e número verbal; se acertar, crie uma frase com três núcleos. Consulte gratuitamente os recursos linguísticos do Portal da Língua Portuguesa.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice subject–verb agreement. In 3 minutes, correct the Portuguese sentence «O mapa e a bússola estava na mochila» (The map and compass was in the backpack). Hint: identify the two heads of the subject before the verb. Solution: «O mapa e a bússola estavam na mochila» (The map and compass were in the backpack), because the compound subject requires the plural here. Common mistake: agreeing only with the nearest noun. If incorrect, review subjects and verb number; if correct, create a sentence with three subject heads. Consult the free linguistic resources of the Portal da Língua Portuguesa.",
+      "url": "https://www.portaldalinguaportuguesa.org/gramatica/exercicios/recursos.html",
+      "source": "Portal da Língua Portuguesa — equipa do Portal; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
     {
       "title": "Geografia — leitura de legendas",
       "title_en": "Geography — reading map legends",
@@ -103,6 +113,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Português — concordância verbal com sujeito composto",
+      "title_en": "Portuguese — verb agreement with a compound subject",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a concordância entre sujeito e verbo. Em 3 minutos, corrija «O mapa e a bússola estava na mochila». Pista: identifique os dois núcleos do sujeito antes do verbo. Resolução: «O mapa e a bússola estavam na mochila», pois o sujeito composto exige aqui o plural. Erro comum: concordar apenas com o substantivo mais próximo. Se errar, revise sujeito e número verbal; se acertar, crie uma frase com três núcleos. Consulte gratuitamente os recursos linguísticos do Portal da Língua Portuguesa.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice subject–verb agreement. In 3 minutes, correct the Portuguese sentence «O mapa e a bússola estava na mochila» (The map and compass was in the backpack). Hint: identify the two heads of the subject before the verb. Solution: «O mapa e a bússola estavam na mochila» (The map and compass were in the backpack), because the compound subject requires the plural here. Common mistake: agreeing only with the nearest noun. If incorrect, review subjects and verb number; if correct, create a sentence with three subject heads. Consult the free linguistic resources of the Portal da Língua Portuguesa.",
+      "url": "https://www.portaldalinguaportuguesa.org/gramatica/exercicios/recursos.html",
+      "source": "Portal da Língua Portuguesa — equipa do Portal; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Site",
+      "id": "cd-portugues-concordancia-sujeito-composto",
+      "s": "por"
+    },
     {
       "title": "Geografia — leitura de legendas",
       "title_en": "Geography — reading map legends",
