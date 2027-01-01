@@ -2,6 +2,16 @@
   "updated": "2027-01-01",
   "items": [
     {
+      "title": "Física — densidade de uma peça",
+      "title_en": "Physics — density of a component",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: aprenda a relacionar massa e volume. Tente por 4 minutos: uma peça maciça tem massa de 360 g e volume de 120 cm³. Qual é sua densidade? Pista: divida a massa pelo volume. Resolução: 360 ÷ 120 = 3 g/cm³. Erro comum: inverter a divisão. Se errar, revise as unidades; se acertar, calcule a massa de uma peça do mesmo material com 200 cm³. Explore a simulação gratuita Densidade do PhET, em português.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: learn to relate mass and volume. Try for 4 minutes: a solid component has a mass of 360 g and a volume of 120 cm³. What is its density? Hint: divide mass by volume. Solution: 360 ÷ 120 = 3 g/cm³. Common mistake: reversing the division. If incorrect, review the units; if correct, calculate the mass of a component made of the same material with a volume of 200 cm³. Explore PhET's free Density simulation in Portuguese.",
+      "url": "https://phet.colorado.edu/pt_BR/simulations/density",
+      "source": "PhET Interactive Simulations — University of Colorado Boulder; simulação complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
+    {
       "title": "Português — concordância verbal com sujeito composto",
       "title_en": "Portuguese — verb agreement with a compound subject",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a concordância entre sujeito e verbo. Em 3 minutos, corrija «O mapa e a bússola estava na mochila». Pista: identifique os dois núcleos do sujeito antes do verbo. Resolução: «O mapa e a bússola estavam na mochila», pois o sujeito composto exige aqui o plural. Erro comum: concordar apenas com o substantivo mais próximo. Se errar, revise sujeito e número verbal; se acertar, crie uma frase com três núcleos. Consulte gratuitamente os recursos linguísticos do Portal da Língua Portuguesa.",
@@ -113,6 +123,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Física — densidade de uma peça",
+      "title_en": "Physics — density of a component",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: aprenda a relacionar massa e volume. Tente por 4 minutos: uma peça maciça tem massa de 360 g e volume de 120 cm³. Qual é sua densidade? Pista: divida a massa pelo volume. Resolução: 360 ÷ 120 = 3 g/cm³. Erro comum: inverter a divisão. Se errar, revise as unidades; se acertar, calcule a massa de uma peça do mesmo material com 200 cm³. Explore a simulação gratuita Densidade do PhET, em português.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: learn to relate mass and volume. Try for 4 minutes: a solid component has a mass of 360 g and a volume of 120 cm³. What is its density? Hint: divide mass by volume. Solution: 360 ÷ 120 = 3 g/cm³. Common mistake: reversing the division. If incorrect, review the units; if correct, calculate the mass of a component made of the same material with a volume of 200 cm³. Explore PhET's free Density simulation in Portuguese.",
+      "url": "https://phet.colorado.edu/pt_BR/simulations/density",
+      "source": "PhET Interactive Simulations — University of Colorado Boulder; simulação complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Site",
+      "id": "cd-fisica-densidade-peca",
+      "s": "nat"
+    },
     {
       "title": "Português — concordância verbal com sujeito composto",
       "title_en": "Portuguese — verb agreement with a compound subject",
