@@ -2,6 +2,16 @@
   "updated": "2026-12-31",
   "items": [
     {
+      "title": "Geografia — leitura de legendas",
+      "title_en": "Geography — reading map legends",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, interprete um mapa fictício cuja legenda usa círculos para bibliotecas e triângulos para hospitais. Um bairro tem 3 círculos e 2 triângulos. Quantas bibliotecas existem no bairro? Pista: associe cada símbolo à legenda. Resolução: 3 bibliotecas. Erro comum: contar todos os símbolos. Se errar, revise a legenda; se acertar, desenhe um mapa com uma terceira categoria. Material complementar gratuito: mapas e informações municipais do IBGE Educa, em português.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: in 2 minutes, interpret a fictional map whose legend uses circles for libraries and triangles for hospitals. A neighborhood has 3 circles and 2 triangles. How many libraries are in the neighborhood? Hint: match each symbol to the legend. Solution: 3 libraries. Common mistake: counting all symbols. If incorrect, review the legend; if correct, draw a map with a third category. Free supplementary material: maps and municipal information from IBGE Educa, in Portuguese.",
+      "url": "https://educa.ibge.gov.br/professores/educa-atividades/17630-conhecendo-seu-municipio.html",
+      "source": "IBGE Educa — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Material"
+    },
+    {
       "title": "Funções — cálculo de caixas",
       "title_en": "Functions — calculating boxes",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a reutilização de instruções. Em 4 minutos, escreva uma função em Python que receba a quantidade de caixas e devolva o total de objetos, sabendo que cada caixa contém 6 objetos. Calcule o resultado para 7 caixas. Pista: use um parâmetro e multiplique por 6. Resolução: def total(caixas): return caixas * 6; total(7) resulta em 42. Erro comum: fixar a quantidade de caixas dentro da função. Se errar, revise parâmetros e retorno; se acertar, acrescente um parâmetro para a quantidade de objetos por caixa. Material complementar gratuito em inglês: vídeo Functions, da Khan Academy.",
@@ -93,6 +103,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Geografia — leitura de legendas",
+      "title_en": "Geography — reading map legends",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: em 2 minutos, interprete um mapa fictício cuja legenda usa círculos para bibliotecas e triângulos para hospitais. Um bairro tem 3 círculos e 2 triângulos. Quantas bibliotecas existem no bairro? Pista: associe cada símbolo à legenda. Resolução: 3 bibliotecas. Erro comum: contar todos os símbolos. Se errar, revise a legenda; se acertar, desenhe um mapa com uma terceira categoria. Material complementar gratuito: mapas e informações municipais do IBGE Educa, em português.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: in 2 minutes, interpret a fictional map whose legend uses circles for libraries and triangles for hospitals. A neighborhood has 3 circles and 2 triangles. How many libraries are in the neighborhood? Hint: match each symbol to the legend. Solution: 3 libraries. Common mistake: counting all symbols. If incorrect, review the legend; if correct, draw a map with a third category. Free supplementary material: maps and municipal information from IBGE Educa, in Portuguese.",
+      "url": "https://educa.ibge.gov.br/professores/educa-atividades/17630-conhecendo-seu-municipio.html",
+      "source": "IBGE Educa — material complementar; exercício autoral Clever Dolphin",
+      "date": "2026-12-31",
+      "type": "Site",
+      "id": "cd-geografia-leitura-legendas",
+      "s": "hum"
+    },
     {
       "title": "Funções — cálculo de caixas",
       "title_en": "Functions — calculating boxes",
