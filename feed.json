@@ -2,6 +2,16 @@
   "updated": "2027-01-01",
   "items": [
     {
+      "title": "Estatística — produção de mudas",
+      "title_en": "Statistics — seedling production",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a comparação de dados. Tente por 3 minutos: uma horta produziu 18 mudas na segunda-feira, 26 na terça-feira e 21 na quarta-feira. Desenhe três barras e calcule quanto a maior produção supera a menor. Pista: subtraia o menor valor do maior. Resolução: 26 − 18 = 8 mudas. Erro comum: somar os extremos. Se errar, revise a leitura da escala; se acertar, calcule a produção total. Material complementar gratuito: Interpretação de informações, da Khan Academy.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: practice comparing data. Try for 3 minutes: a garden produced 18 seedlings on Monday, 26 on Tuesday and 21 on Wednesday. Draw three bars and calculate how much the highest output exceeds the lowest. Hint: subtract the smallest value from the largest. Solution: 26 − 18 = 8 seedlings. Common mistake: adding the extremes. If incorrect, review how to read the scale; if correct, calculate the total output. Free supplementary material: Interpretação de informações (Interpreting information), by Khan Academy.",
+      "url": "https://pt.khanacademy.org/math/brazil-math-grades/6-ano-matematica/probabilidade-e-estatistica/probabilidade-e-estatistica/interpretacao-e-producao/v/interpretao-de-informaes",
+      "source": "Khan Academy — vídeo complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
+    {
       "title": "Física — densidade de uma peça",
       "title_en": "Physics — density of a component",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: aprenda a relacionar massa e volume. Tente por 4 minutos: uma peça maciça tem massa de 360 g e volume de 120 cm³. Qual é sua densidade? Pista: divida a massa pelo volume. Resolução: 360 ÷ 120 = 3 g/cm³. Erro comum: inverter a divisão. Se errar, revise as unidades; se acertar, calcule a massa de uma peça do mesmo material com 200 cm³. Explore a simulação gratuita Densidade do PhET, em português.",
@@ -123,6 +133,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Estatística — produção de mudas",
+      "title_en": "Statistics — seedling production",
+      "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a comparação de dados. Tente por 3 minutos: uma horta produziu 18 mudas na segunda-feira, 26 na terça-feira e 21 na quarta-feira. Desenhe três barras e calcule quanto a maior produção supera a menor. Pista: subtraia o menor valor do maior. Resolução: 26 − 18 = 8 mudas. Erro comum: somar os extremos. Se errar, revise a leitura da escala; se acertar, calcule a produção total. Material complementar gratuito: Interpretação de informações, da Khan Academy.",
+      "desc_en": "Beginner level. Original Clever Dolphin exercise: practice comparing data. Try for 3 minutes: a garden produced 18 seedlings on Monday, 26 on Tuesday and 21 on Wednesday. Draw three bars and calculate how much the highest output exceeds the lowest. Hint: subtract the smallest value from the largest. Solution: 26 − 18 = 8 seedlings. Common mistake: adding the extremes. If incorrect, review how to read the scale; if correct, calculate the total output. Free supplementary material: Interpretação de informações (Interpreting information), by Khan Academy.",
+      "url": "https://pt.khanacademy.org/math/brazil-math-grades/6-ano-matematica/probabilidade-e-estatistica/probabilidade-e-estatistica/interpretacao-e-producao/v/interpretao-de-informaes",
+      "source": "Khan Academy — vídeo complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Vídeo",
+      "id": "cd-estatistica-producao-mudas",
+      "s": "mat"
+    },
     {
       "title": "Física — densidade de uma peça",
       "title_en": "Physics — density of a component",
