@@ -2,6 +2,16 @@
   "updated": "2027-01-02",
   "items": [
     {
+      "title": "Ecologia — energia em uma cadeia alimentar",
+      "title_en": "Ecology — energy in a food chain",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a interpretação da transferência de energia. Tente por 4 minutos: em um modelo fictício de lagoa, as algas armazenam 5.000 kJ e os pequenos crustáceos recebem 12% dessa energia. Quantos kJ chegam aos crustáceos? Pista: transforme 12% em 0,12. Resolução: 5.000 × 0,12 = 600 kJ. Erro comum: supor que toda a energia passa ao próximo nível. Se errar, revise porcentagens e níveis tróficos; se acertar, calcule a energia recebida por peixes que aproveitam 15% dos 600 kJ. As porcentagens são hipóteses didáticas, não constantes naturais. Leia gratuitamente a seção Energy Flow through Ecosystems do livro Concepts of Biology, da OpenStax, em inglês.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice interpreting energy transfer. Try for 4 minutes: in a fictional pond model, algae store 5,000 kJ and small crustaceans receive 12% of that energy. How many kJ reach the crustaceans? Hint: convert 12% to 0.12. Solution: 5,000 × 0.12 = 600 kJ. Common mistake: assuming all energy passes to the next level. If incorrect, review percentages and trophic levels; if correct, calculate the energy received by fish that obtain 15% of the 600 kJ. The percentages are teaching assumptions, not natural constants. Read the free Energy Flow through Ecosystems section of OpenStax's Concepts of Biology textbook in English.",
+      "url": "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems",
+      "source": "OpenStax — Concepts of Biology; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Material"
+    },
+    {
       "title": "Português — o sujeito depois do verbo",
       "title_en": "Portuguese — the subject after the verb",
       "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a identificação do sujeito mesmo quando aparece depois do verbo. Tente por 5 minutos: corrija «Na estante da oficina, falta três manuais» e explique a concordância. Pista: pergunte o que está faltando. Resolução: «Na estante da oficina, faltam três manuais». O sujeito é «três manuais», no plural. Erro comum: concordar com «estante», que indica lugar. Se errar, revise a identificação do sujeito; se acertar, reescreva a frase com uma locução verbal usando «estar». Consulte a seção de concordância verbal do Manual de Produção Editorial da Embrapa, gratuitamente.",
@@ -183,6 +193,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Ecologia — energia em uma cadeia alimentar",
+      "title_en": "Ecology — energy in a food chain",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a interpretação da transferência de energia. Tente por 4 minutos: em um modelo fictício de lagoa, as algas armazenam 5.000 kJ e os pequenos crustáceos recebem 12% dessa energia. Quantos kJ chegam aos crustáceos? Pista: transforme 12% em 0,12. Resolução: 5.000 × 0,12 = 600 kJ. Erro comum: supor que toda a energia passa ao próximo nível. Se errar, revise porcentagens e níveis tróficos; se acertar, calcule a energia recebida por peixes que aproveitam 15% dos 600 kJ. As porcentagens são hipóteses didáticas, não constantes naturais. Leia gratuitamente a seção Energy Flow through Ecosystems do livro Concepts of Biology, da OpenStax, em inglês.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice interpreting energy transfer. Try for 4 minutes: in a fictional pond model, algae store 5,000 kJ and small crustaceans receive 12% of that energy. How many kJ reach the crustaceans? Hint: convert 12% to 0.12. Solution: 5,000 × 0.12 = 600 kJ. Common mistake: assuming all energy passes to the next level. If incorrect, review percentages and trophic levels; if correct, calculate the energy received by fish that obtain 15% of the 600 kJ. The percentages are teaching assumptions, not natural constants. Read the free Energy Flow through Ecosystems section of OpenStax's Concepts of Biology textbook in English.",
+      "url": "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems",
+      "source": "OpenStax — Concepts of Biology; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Livro",
+      "id": "cd-ecologia-energia-lagoa",
+      "s": "nat"
+    },
     {
       "title": "Português — o sujeito depois do verbo",
       "title_en": "Portuguese — the subject after the verb",
