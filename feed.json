@@ -2,6 +2,16 @@
   "updated": "2027-01-02",
   "items": [
     {
+      "title": "Português — o sujeito depois do verbo",
+      "title_en": "Portuguese — the subject after the verb",
+      "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a identificação do sujeito mesmo quando aparece depois do verbo. Tente por 5 minutos: corrija «Na estante da oficina, falta três manuais» e explique a concordância. Pista: pergunte o que está faltando. Resolução: «Na estante da oficina, faltam três manuais». O sujeito é «três manuais», no plural. Erro comum: concordar com «estante», que indica lugar. Se errar, revise a identificação do sujeito; se acertar, reescreva a frase com uma locução verbal usando «estar». Consulte a seção de concordância verbal do Manual de Produção Editorial da Embrapa, gratuitamente.",
+      "desc_en": "Advanced level. Original Clever Dolphin exercise: practice identifying the subject even when it follows the verb. Try for 5 minutes: correct «Na estante da oficina, falta três manuais» (Three manuals are missing from the workshop shelf) and explain the agreement. Hint: ask what is missing. Solution: «Na estante da oficina, faltam três manuais». The subject is «três manuais» (three manuals), which is plural. Common mistake: agreeing with «estante» (shelf), which indicates location. If incorrect, review subject identification; if correct, rewrite the sentence with a verb phrase using «estar» (to be). Consult the verb agreement section of Embrapa's Editorial Production Manual for free.",
+      "url": "https://www.embrapa.br/en/manual-de-producao-editorial/gramatica",
+      "source": "Embrapa — Manual de Produção Editorial; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Material"
+    },
+    {
       "title": "Lógica — ordem de entrega de livros",
       "title_en": "Logic — book delivery order",
       "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a ordenação por restrições. Tente por 4 minutos: três caixas A, B e C devem ser entregues uma de cada vez. B deve chegar antes de A, e C depois de A. Qual é a única ordem possível? Pista: coloque A entre as outras duas. Resolução: B, A, C. Erro comum: interpretar antes como depois. Se errar, desenhe três posições e marque as restrições; se acertar, acrescente uma caixa D que deve chegar antes de C e liste todas as ordens possíveis. Material complementar gratuito: Matemática, Khan Academy, para estudar padrões e raciocínio algébrico.",
@@ -173,6 +183,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Português — o sujeito depois do verbo",
+      "title_en": "Portuguese — the subject after the verb",
+      "desc": "Nível avançado. Exercício autoral do Clever Dolphin: pratique a identificação do sujeito mesmo quando aparece depois do verbo. Tente por 5 minutos: corrija «Na estante da oficina, falta três manuais» e explique a concordância. Pista: pergunte o que está faltando. Resolução: «Na estante da oficina, faltam três manuais». O sujeito é «três manuais», no plural. Erro comum: concordar com «estante», que indica lugar. Se errar, revise a identificação do sujeito; se acertar, reescreva a frase com uma locução verbal usando «estar». Consulte a seção de concordância verbal do Manual de Produção Editorial da Embrapa, gratuitamente.",
+      "desc_en": "Advanced level. Original Clever Dolphin exercise: practice identifying the subject even when it follows the verb. Try for 5 minutes: correct «Na estante da oficina, falta três manuais» (Three manuals are missing from the workshop shelf) and explain the agreement. Hint: ask what is missing. Solution: «Na estante da oficina, faltam três manuais». The subject is «três manuais» (three manuals), which is plural. Common mistake: agreeing with «estante» (shelf), which indicates location. If incorrect, review subject identification; if correct, rewrite the sentence with a verb phrase using «estar» (to be). Consult the verb agreement section of Embrapa's Editorial Production Manual for free.",
+      "url": "https://www.embrapa.br/en/manual-de-producao-editorial/gramatica",
+      "source": "Embrapa — Manual de Produção Editorial; material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Site",
+      "id": "cd-portugues-sujeito-posposto",
+      "s": "por"
+    },
     {
       "title": "Lógica — ordem de entrega de livros",
       "title_en": "Logic — book delivery order",
