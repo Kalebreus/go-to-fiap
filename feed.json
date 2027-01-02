@@ -2,6 +2,16 @@
   "updated": "2027-01-01",
   "items": [
     {
+      "title": "Geografia — população absoluta e proporções",
+      "title_en": "Geography — total population and proportions",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a leitura de dados demográficos. Tente por 4 minutos: uma região fictícia tem três municípios com 8.000, 12.000 e 20.000 habitantes. Que porcentagem da população regional vive no maior município? Pista: some as três populações antes de calcular a proporção. Resolução: 20.000 ÷ 40.000 × 100 = 50%. Erro comum: dividir pela população de apenas outro município. Se errar, revise a relação parte-todo; se acertar, calcule a porcentagem dos outros dois municípios. Material complementar gratuito do IBGE Educa sobre população e leitura de mapas.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice interpreting demographic data. Try for 4 minutes: a fictional region has three municipalities with 8,000, 12,000 and 20,000 residents. What percentage of the regional population lives in the largest municipality? Hint: add the three populations before calculating the proportion. Solution: 20,000 ÷ 40,000 × 100 = 50%. Common mistake: dividing by the population of just one other municipality. If incorrect, review part-to-whole relationships; if correct, calculate the percentages for the other two municipalities. Free supplementary material from IBGE Educa on population and map reading.",
+      "url": "https://educa.ibge.gov.br/professores/educa-atividades/17633-populacao-total-consulta-ao-mapa-e-uso-da-legenda.html",
+      "source": "IBGE Educa — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Material"
+    },
+    {
       "title": "Tecnologia — separando estrutura, estilo e comportamento",
       "title_en": "Technology — separating structure, style and behavior",
       "desc": "Nível básico. Exercício autoral do Clever Dolphin: pratique a distinção entre HTML, CSS e JavaScript. Tente por 3 minutos: em uma página de uma feira de livros, você precisa criar um título, mudar sua cor e fazer um contador aumentar ao clicar em um botão. Qual tecnologia é mais adequada para cada tarefa? Pista: separe conteúdo, aparência e interação. Resolução: HTML para o título, CSS para a cor e JavaScript para atualizar o contador. Erro comum: confundir CSS com a lógica de atualização de dados. Se errar, revise a função de cada tecnologia; se acertar, planeje um contador que também possa diminuir. Material complementar gratuito em português: Aprendendo desenvolvimento web, da comunidade MDN Web Docs.",
@@ -153,6 +163,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Geografia — população absoluta e proporções",
+      "title_en": "Geography — total population and proportions",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a leitura de dados demográficos. Tente por 4 minutos: uma região fictícia tem três municípios com 8.000, 12.000 e 20.000 habitantes. Que porcentagem da população regional vive no maior município? Pista: some as três populações antes de calcular a proporção. Resolução: 20.000 ÷ 40.000 × 100 = 50%. Erro comum: dividir pela população de apenas outro município. Se errar, revise a relação parte-todo; se acertar, calcule a porcentagem dos outros dois municípios. Material complementar gratuito do IBGE Educa sobre população e leitura de mapas.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice interpreting demographic data. Try for 4 minutes: a fictional region has three municipalities with 8,000, 12,000 and 20,000 residents. What percentage of the regional population lives in the largest municipality? Hint: add the three populations before calculating the proportion. Solution: 20,000 ÷ 40,000 × 100 = 50%. Common mistake: dividing by the population of just one other municipality. If incorrect, review part-to-whole relationships; if correct, calculate the percentages for the other two municipalities. Free supplementary material from IBGE Educa on population and map reading.",
+      "url": "https://educa.ibge.gov.br/professores/educa-atividades/17633-populacao-total-consulta-ao-mapa-e-uso-da-legenda.html",
+      "source": "IBGE Educa — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-01",
+      "type": "Site",
+      "id": "cd-geografia-populacao-proporcoes",
+      "s": "hum"
+    },
     {
       "title": "Tecnologia — separando estrutura, estilo e comportamento",
       "title_en": "Technology — separating structure, style and behavior",
