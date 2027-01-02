@@ -1,6 +1,16 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
+    {
+      "title": "Lógica — ordem de entrega de livros",
+      "title_en": "Logic — book delivery order",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a ordenação por restrições. Tente por 4 minutos: três caixas A, B e C devem ser entregues uma de cada vez. B deve chegar antes de A, e C depois de A. Qual é a única ordem possível? Pista: coloque A entre as outras duas. Resolução: B, A, C. Erro comum: interpretar antes como depois. Se errar, desenhe três posições e marque as restrições; se acertar, acrescente uma caixa D que deve chegar antes de C e liste todas as ordens possíveis. Material complementar gratuito: Matemática, Khan Academy, para estudar padrões e raciocínio algébrico.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice ordering under constraints. Try for 4 minutes: three boxes A, B and C must be delivered one at a time. B must arrive before A, and C after A. What is the only possible order? Hint: place A between the other two. Solution: B, A, C. Common mistake: interpreting before as after. If incorrect, draw three positions and mark the constraints; if correct, add a box D that must arrive before C and list all possible orders. Free supplementary material: Khan Academy Mathematics, for studying patterns and algebraic reasoning.",
+      "url": "https://pt.khanacademy.org/math",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Material"
+    },
     {
       "title": "Geografia — população absoluta e proporções",
       "title_en": "Geography — total population and proportions",
@@ -163,6 +173,18 @@
     }
   ],
   "resources": [
+    {
+      "title": "Lógica — ordem de entrega de livros",
+      "title_en": "Logic — book delivery order",
+      "desc": "Nível intermediário. Exercício autoral do Clever Dolphin: pratique a ordenação por restrições. Tente por 4 minutos: três caixas A, B e C devem ser entregues uma de cada vez. B deve chegar antes de A, e C depois de A. Qual é a única ordem possível? Pista: coloque A entre as outras duas. Resolução: B, A, C. Erro comum: interpretar antes como depois. Se errar, desenhe três posições e marque as restrições; se acertar, acrescente uma caixa D que deve chegar antes de C e liste todas as ordens possíveis. Material complementar gratuito: Matemática, Khan Academy, para estudar padrões e raciocínio algébrico.",
+      "desc_en": "Intermediate level. Original Clever Dolphin exercise: practice ordering under constraints. Try for 4 minutes: three boxes A, B and C must be delivered one at a time. B must arrive before A, and C after A. What is the only possible order? Hint: place A between the other two. Solution: B, A, C. Common mistake: interpreting before as after. If incorrect, draw three positions and mark the constraints; if correct, add a box D that must arrive before C and list all possible orders. Free supplementary material: Khan Academy Mathematics, for studying patterns and algebraic reasoning.",
+      "url": "https://pt.khanacademy.org/math",
+      "source": "Khan Academy — material complementar; exercício autoral Clever Dolphin",
+      "date": "2027-01-02",
+      "type": "Site",
+      "id": "cd-logica-ordem-entrega-livros",
+      "s": "log"
+    },
     {
       "title": "Geografia — população absoluta e proporções",
       "title_en": "Geography — total population and proportions",
