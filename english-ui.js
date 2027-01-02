@@ -1,5 +1,8 @@
 /* Additional, reviewed English UI strings. Shared by classic screens and Marina. */
 window.CD_EN_UI={
+ "E-mail (opcional)": "Email (optional)",
+ "Não foi possível verificar o offline": "Offline status could not be verified",
+ "Tente novamente quando houver conexão.": "Try again when connected.",
  "Clever Dolphin | Minha preparação": "Clever Dolphin | My learning journey",
  "Minha preparação": "My learning journey",
  "Português": "Portuguese",

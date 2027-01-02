@@ -14,7 +14,7 @@ function build(lang){
 const en=build("en"),pt=build("pt-BR"),{run,tr}=en;
 assert.equal(en.ctx.document.documentElement.lang,"en");assert.equal(pt.ctx.document.documentElement.lang,"pt-BR");
 const pairs=[
- ["Começar agora","Start now"],["Desafios","Challenges"],["Pesquisar materiais, canais, livros...","Search resources, channels, books..."],["Sáb","Sat"],["Tempo restante","Time remaining"],
+ ["Começar agora","Start now"],["E-mail (opcional)","Email (optional)"],["Não foi possível verificar o offline","Offline status could not be verified"],["Tente novamente quando houver conexão.","Try again when connected."],["Desafios","Challenges"],["Pesquisar materiais, canais, livros...","Search resources, channels, books..."],["Sáb","Sat"],["Tempo restante","Time remaining"],
  ["Questão 2 de 5 · 1 registradas","Question 2 of 5 · 1 saved"],["✓ 3 concluídas","✓ 3 completed"],["0 de 12 acertos","0 of 12 correct"],["Gabarito comentado (12 questões)","Explained answer key (12 questions)"],["Nível 2","Level 2"],
  ["Separe o segundo número: 17 = 2 + 15","Split the second number: 17 = 2 + 15"],["7 linhas e 7 colunas","7 rows and 7 columns"],["32 quadrados preenchidos entre 100","32 shaded squares out of 100"],["Retire 11 dos dois lados da igualdade.","Subtract 11 from both sides of the equation."],["Atividade concluída ·","Activity completed ·"],
  ["Pergunta por voz","Voice question"],["Gravar pergunta","Record question"],["Enviar pergunta","Send question"],["O ditado não pôde começar.","Dictation could not start."],["O acesso em nuvem ainda não está configurado.","Cloud sign-in is not configured yet."],

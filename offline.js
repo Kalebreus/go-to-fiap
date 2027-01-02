@@ -28,7 +28,7 @@
    const worker=navigator.serviceWorker?.controller;
    if(!worker){connection();return;}
    const channel=new MessageChannel();
-   const timer=setTimeout(()=>channel.port1.close(),5000);
+   const timer=setTimeout(()=>{channel.port1.close();if(!ready){label("Não foi possível verificar o offline","Tente novamente quando houver conexão.");retry.hidden=false;}},5000);
    channel.port1.onmessage=e=>{
      clearTimeout(timer);channel.port1.close();
      ready=!!e.data.ready;downloading=false;
@@ -66,7 +66,7 @@
  function repairCache(){
    if(repairing)return;
    const worker=navigator.serviceWorker?.controller;
-   if(!worker){location.reload();return;}
+   if(!worker){void setup();return;}
    repairing=true;lastRepair=Date.now();const channel=new MessageChannel();const finish=()=>{repairing=false;channel.port1.close();check()};const timer=setTimeout(finish,60000);channel.port1.onmessage=()=>{clearTimeout(timer);finish()};worker.postMessage({type:"CD_REPAIR"},[channel.port2]);label("Verificando arquivos…","Mantenha a conexão até concluir.");
  }
  retry.onclick=repairCache;

@@ -37,6 +37,8 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: studio/package-lock.json
+      - name: Run learning, privacy and feed regression tests
+        run: node --test tests/*.test.cjs
       - name: Build Marina studio
         run: |
           npm ci --prefix studio

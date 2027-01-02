@@ -22,7 +22,7 @@ const AUTH="clever-dolphin-auth-session-v1",WRAP="clever-dolphin-vault-session-w
 (async()=>{
  let a=tab();
  await a.run("vaultBoot()");assert.equal(a.run("vaultMode"),"guest");assert.match(a.run("renderHome()"),/Começar agora/);
- assert.match(a.run("funnelSignup()"),/Continuar sem cadastro/);assert.match(a.run("funnelSignup()"),/name="email".*name="password"/);assert.equal(a.run('funnelValidate("wrong","short").email'),"Informe um e-mail válido.");
+ assert.match(a.run("funnelSignup()"),/Continuar sem cadastro/);assert.match(a.run("funnelSignup()"),/name="email".*name="password"/);assert.equal(a.run('funnelValidate("wrong","short").email'),"Informe um e-mail válido.");assert.equal(a.run('funnelValidate("","test passphrase long 123").email'),"");assert.doesNotMatch(a.run("funnelSignup()"),/name="email"[^>]*\brequired\b/);
  a.run('funnelChoose()');assert.match(a.run("renderHome()"),/Seu treino de hoje/);assert.equal(database.size,0);
  // Starting a local profile retains work performed as a guest.
  a.run('state.attempts.push({id:"mat-1-q0",s:"mat",lid:"mat-1",ok:true,day:"2027-01-01"})');

@@ -1,6 +1,6 @@
 # Clever Dolphin — Estúdio de Estudos
 
-Plataforma educacional independente, sem vínculo com organizadores de provas. Site responsivo e bilíngue, com 92 aulas, 235 questões autorais, variações numéricas, simulados, estúdio de desafio, biblioteca, caderno de erros e painel de desempenho.
+Plataforma educacional independente, sem vínculo com organizadores de provas. Site responsivo e bilíngue, com 92 aulas, 256 questões autorais, variações numéricas, simulados, estúdio de desafio, biblioteca, caderno de erros e painel de desempenho.
 
 ## Executar localmente
 
@@ -14,9 +14,9 @@ Acesse http://localhost:8000.
 
 ## Implantação no GitHub Pages
 
-Em Settings → Pages → Build and deployment, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)` e Save.
+A publicação existente usa GitHub Actions em pushes para `main`. O workflow executa os testes, compila o estúdio e publica os arquivos estáticos pelo GitHub Pages. Não é necessário alterar a configuração de Pages.
 
-O progresso e os rascunhos permanecem no navegador (localStorage). Nenhum dado pessoal é enviado ao servidor.
+O progresso e os rascunhos protegidos permanecem no cofre criptografado local; o visitante pode estudar sem salvar. O cadastro local não exige e-mail. Por padrão nenhum dado de perfil é enviado ao servidor; recursos opcionais de ditado têm avisos próprios.
 A curadoria é carregada de `feed.json`. Atualize esse arquivo para publicar novas fontes e materiais sem mudar o código. Os exercícios são autorais, organizados por assunto e nível, e não representam provas oficiais. A biblioteca externa preserva créditos de autoria e não apresenta provas específicas como base da plataforma.
 
 ## Sala da Marina
@@ -59,6 +59,6 @@ O build do estúdio gera `studio-dist/offline-version.js` com a versão e os cam
 
 Clever Dolphin protects saved learning progress, session history, drafts, profile details and usage statistics in a password-protected local vault. It uses the browser's Web Crypto API: AES-256-GCM with a new random 96-bit nonce per write, a random 128-bit salt and PBKDF2-HMAC-SHA-256 with 600,000 iterations. The non-extractable key is held in memory while unlocked. An encrypted IndexedDB record is the canonical store; a best-effort encrypted localStorage mirror supports recovery. The initial migration checks the legacy copies and removes them only after a successful encrypted transaction. Concurrent writes use a revision check. Guest mode does not save study data or personal details.
 
-The vault is not an online account or an automatic cloud backup. Keep the password and encrypted export separately. There is no password recovery. Clear browser storage only after saving and verifying a backup. Lock the vault on shared devices; it also attempts to lock after five minutes in the background. Browser settings, public lessons and static assets are not secret or encrypted. While unlocked, malicious scripts, compromised devices, browser extensions and people with device access may still access the data. The app uses HTTPS and a restrictive content security policy; these controls are not a substitute for a security audit or server-side authentication for a future online community.
+The vault is not an online account or an automatic cloud backup. Keep the password and encrypted export separately. There is no password recovery. Clear browser storage only after saving and verifying a backup. Lock the vault on shared devices. The resume token lives in sessionStorage; some browsers can restore a previous tab/session after closing. Use the explicit lock action for reliable immediate locking. Browser settings, public lessons and static assets are not secret or encrypted. While unlocked, malicious scripts, compromised devices, browser extensions and people with device access may still access the data. The app uses HTTPS and a restrictive content security policy; these controls are not a substitute for a security audit or server-side authentication for a future online community.
 
 Run `node tests/learning.test.cjs` for the learning and cryptographic regression tests.

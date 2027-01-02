@@ -1,5 +1,5 @@
 /* The Vite build emits the exact release, bilingual packs and required studio dependencies. */
-importScripts("./studio-dist/offline-version.js");
+importScripts("./studio-dist/offline-version.js","./feed-validation.js");
 const SCOPE = self.registration.scope;
 const PREFIX = "clever-dolphin-offline-";
 const CACHE = PREFIX + OFFLINE_RELEASE;
@@ -9,7 +9,7 @@ const URLS = [...new Set(OFFLINE_FILES.map(abs))];
 const feedURL = abs("feed.json");
 const pageURL = abs("index.html");
 const total=URLS.length+1;
-async function validateFeed(res){if(!res.ok)throw Error("Radar indisponível");const data=await res.clone().json();if(!Array.isArray(data.items)||!Array.isArray(data.resources))throw Error("Curadoria inválida");return data;}
+async function validateFeed(res){if(!res.ok)throw Error("Radar indisponível");const data=await res.clone().json();return CleverFeedValidation.assertValid(data);}
 async function refreshFeedNetwork(){
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
  try{const res=await fetch(feedURL,{cache:"no-store",signal:c.signal});await validateFeed(res);await (await caches.open(DATA)).put(feedURL,res);}
@@ -77,7 +77,7 @@ async function getFeed(req){
     throw Error("Feed indisponível");
   }catch{
     const response=await cache.match(feedURL);
-    if(!response)return new Response("{}",{status:503,headers:{"Content-Type":"application/json"}});
+    if(!response||!await validateFeed(response).then(()=>true,()=>false))return new Response("{}",{status:503,headers:{"Content-Type":"application/json"}});
     const headers=new Headers(response.headers);headers.set("X-Clever-Offline","1");
     return new Response(response.body,{status:200,headers});
   }finally{clearTimeout(timeout)}

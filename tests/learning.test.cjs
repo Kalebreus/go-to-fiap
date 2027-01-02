@@ -71,6 +71,9 @@ const old={items:[{title:"ENEM 2023",source:"Inep",type:"Material"},{title:"Trei
 assert.equal(run('independentFeed('+JSON.stringify(old)+').items.length'),1);
 assert.equal(run('independentFeed('+JSON.stringify(old)+').resources.length'),1);
 assert.equal(run('resources.every(independentMaterial)'),true);
+assert.doesNotMatch(run('external("Abrir fonte","javascript:alert(1)")'),/href=/);
+assert.match(run('external("Abrir fonte","https://example.edu/material")'),/href="https:\/\/example.edu\/material"/);
+assert.equal(run('resources.some(r=>["r4","r5","r10","r12","r23"].includes(r.id))'),false);
 for(const fn of ["renderHome()","renderPractice()","renderExam()","renderAgenda()","renderRadar()","renderLibrary()","renderNews()"]){
  assert.doesNotMatch(run(fn).replaceAll("go-to-fiap","app"),/\b(?:FIAP|ENEM|INEP|FGV|VUNESP)\b/i,fn);
 }

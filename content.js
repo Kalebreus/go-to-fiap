@@ -62,14 +62,10 @@ L("mat","Subtração mental e diferença",1,"Subtrair é retirar uma quantidade 
 ["Qual é a diferença entre 38 e 50?",["8","10","12","22"],2,"38 + 2 = 40; 40 + 10 = 50. A diferença é 2 + 10 = 12."]]);
 const resources=[
 ["Site","mat","Khan Academy — Matemática","Cursos e exercícios da base ao ensino médio.","https://pt.khanacademy.org/mission/math","Khan Academy","r3"],
-["Apostila","mat","Portal da Matemática OBMEP","Videoaulas, apostilas e listas gratuitas do ensino fundamental ao médio.","https://portaldaobmep.impa.br/","IMPA","r4"],
-["Vídeo","mat","Professor Ferretto","Canal de matemática e vestibulares, com playlists por tema.","https://www.youtube.com/@professorferretto","YouTube","r5"],
 ["Vídeo","mat","Aula de matemática básica","Revisão gratuita de matemática fundamental.","https://www.youtube.com/watch?v=5u-4d3-SszU","Ferretto","r6"],
 ["Site","mat","GeoGebra","Explore gráficos, funções e geometria interativamente.","https://www.geogebra.org/graphing?lang=pt","GeoGebra","r7"],
 ["Livro","log","Lógica e conjuntos","Livro digital educacional sobre lógica e conjuntos.","https://educapes.capes.gov.br/bitstream/capes/429767/2/Logica%20e%20Conjuntos%20-%20Livro.pdf","eduCAPES","r9"],
-["Apostila","log","Introdução à lógica matemática","Módulo gratuito de lógica e demonstrações.","https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=153&tipo=7","OBMEP","r10"],
 ["Site","log","Curso em Vídeo","Cursos de algoritmo e lógica da programação; complemento.","https://www.cursoemvideo.com/","Curso em Vídeo","r11"],
-["Vídeo","log","Lógica e raciocínio no YouTube","Busca temática de videoaulas para selecionar exercícios.","https://www.youtube.com/results?search_query=raciocinio+logico+proposicoes+sequencias+vestibular","YouTube","r12"],
 ["Site","por","Khan Academy Brasil","Língua portuguesa e materiais de leitura.","https://pt.khanacademy.org/brasil","Khan Academy","r13"],
 ["Vídeo","por","Português com Letícia","Videoaulas de gramática e interpretação.","https://www.youtube.com/@PortuguescomLeticia","YouTube","r14"],
 ["Vídeo","por","Professor Noslen","Língua portuguesa, literatura e interpretação.","https://www.youtube.com/@ProfessorNoslen","YouTube","r15"],
@@ -77,7 +73,6 @@ const resources=[
 ["Livro","por","Literatura brasileira — Wikisource","Obras de domínio público para praticar leitura e análise.","https://pt.wikisource.org/wiki/Categoria:Machado_de_Assis","Wikisource","r17"],
 ["Site","tec","MIT Technology Review Brasil","Repertório sobre tecnologia, sociedade e inovação.","https://mittechreview.com.br/","MIT TR Brasil","r21"],
 ["Site","tec","Cartilha de Segurança para Internet","Material de segurança digital e boas práticas.","https://cartilha.cert.br/","CERT.br","r22"],
-["Vídeo","des","Redação e argumentação no YouTube","Busca temática de aulas e correções comentadas.","https://www.youtube.com/results?search_query=redacao+argumentacao+estrutura+proposta+solucao+vestibular","YouTube","r23"],
 ["Site","por","Agência Brasil","Leia notícias, identifique tese, dados e vocabulário.","https://agenciabrasil.ebc.com.br/","EBC","r24"],
 ["Livro","mat","Introdução à Teoria dos Números","Livro de apoio para divisibilidade, lógica e matemática.","https://educapes.capes.gov.br/bitstream/capes/432913/2/Livro%20Introduc%C3%A7%C3%A3o%20a%20Teoria%20dos%20Numeros.pdf","eduCAPES","r25"],
 ].map(r=>({id:r[6],type:r[0],s:r[1],title:r[2],desc:r[3],url:r[4],source:r[5]}));
